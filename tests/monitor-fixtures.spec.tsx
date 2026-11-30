@@ -72,23 +72,25 @@ for (const [name, v] of Object.entries(fixtureViews()))
       await expect(page.locator("#path-chart").getByText("Final estimate", {exact: true})).toHaveCount(1);
       await expect(marker).toHaveAttribute("stroke-dasharray", "3 3");
       await expect(trail).toHaveAttribute("stroke-dasharray", "4 3");
-      await expect(marker).toHaveAttribute("data-final-marker", "2026-11-16");
+      await expect(marker).toHaveAttribute("data-final-marker", "2026-11-30");
       const point = (date: string) => page.locator(`#path-chart [data-run-date="${date}"]`);
       const coords = (date: string) => point(date).locator("circle").first().evaluate(el =>
         [Number(el.getAttribute("cx")), Number(el.getAttribute("cy"))],
       );
       const before = await coords("2026-11-09");
       const first = await coords("2026-11-16");
+      const revised = await coords("2026-11-30");
       const last = await coords("2026-12-01");
       const end = Number(await page.locator("[data-evolution-zero]").getAttribute("x2"));
-      expect(Number(await marker.getAttribute("x1"))).toBe(first[0]);
+      expect(Number(await marker.getAttribute("x1"))).toBe(revised[0]);
       expect(last[1]).not.toBe(first[1]); // The revision is drawn before the flat carry.
       await expect(page.locator("#path-chart .chart-line")).toHaveAttribute(
-        "d", `M${before} L${first}`,
+        "d", `M${before} L${first} L${revised}`,
       );
-      await expect(trail).toHaveAttribute("d", `M${first} L${last} L${end},${last[1]}`);
+      await expect(trail).toHaveAttribute("d", `M${revised} L${last} L${end},${last[1]}`);
       await expect(point("2026-11-09").locator("[data-visible-point]")).toHaveCount(1);
       await expect(point("2026-11-16").locator("[data-visible-point]")).toHaveCount(1);
+      await expect(point("2026-11-30").locator("[data-visible-point]")).toHaveCount(1);
       await expect(point("2026-12-01").locator("[data-visible-point]")).toHaveCount(0);
       await expect(page.locator("#path-chart .band-fill")).toHaveCount(2);
       for (const shape of await page.locator("#path-chart .band-fill").all())

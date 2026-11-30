@@ -38,6 +38,8 @@ RAW = os.path.join(ROOT, "nowcasting_v2", "data_raw")
 # holidays — e.g. the May-2026 Labour Force release is 25 Jun, not the heuristic
 # 15 Jun). v1 runs before this generator in the weekly cron. RBA/survey series
 # have no v1 ABS entry and keep the month-shift heuristic.
+MHSI_NAME = "Household spending (real, CPI-adjusted)"
+
 ABS_DATE_MAP = {
     "emp": "employment", "ft_emp": "employment", "pt_emp": "employment",
     "ue": "unemp_rate", "ud": "unemp_rate", "hours": "hours_worked",
@@ -233,6 +235,8 @@ def main():
                     if v:
                         ind[k] = v
                 abs_synced.append(sid)
+        if sid == "household_spending":
+            ind["name"] = MHSI_NAME
         ind["series"] = new
 
     Path(IND).write_text(json.dumps(doc, indent=2))

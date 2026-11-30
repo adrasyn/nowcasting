@@ -557,14 +557,17 @@ export function Evolution({ horizons }: { horizons: MonitorHorizon[] }) {
   if (!h) return null;
   const final = h.finalEstimate ? rows.at(-1) : undefined;
   const completeMonths = h.source?.complete_months ?? [];
-  // The dashed trail starts at the first complete run and still follows any
-  // later revisions. Only the portion beyond the last run is held flat.
-  const firstComplete = final && (rows.find((r) =>
+  // Q3's 30 November re-benchmarking moved the estimate after the first
+  // complete run. Keep that revision in the solid path for this quarter only.
+  const revisedQ3 = h.quarter === "2026 Q3" ? rows.find((r) =>
+    r.run_date === "2026-11-30" && r.horizon === "current" &&
+    r.v2_run_date === r.run_date) : undefined;
+  const finalMarker = final && (revisedQ3 ?? rows.find((r) =>
     r.horizon === "current" && r.run_date === r.v2_run_date &&
     completeMonths.length === 3 && r.complete_months?.length === 3 &&
     completeMonths.every((month) => r.complete_months!.includes(month))
   ) ?? final);
-  const completeIndex = firstComplete ? rows.indexOf(firstComplete) : -1;
+  const completeIndex = finalMarker ? rows.indexOf(finalMarker) : -1;
   const solidRows = completeIndex < 0 ? rows : rows.slice(0, completeIndex + 1);
   const selected = rows[Math.min(chosen < 0 ? rows.length - 1 : chosen, rows.length - 1)],
     active = rows[hovered] ?? selected,
@@ -580,7 +583,7 @@ export function Evolution({ horizons }: { horizons: MonitorHorizon[] }) {
     xDay = (day: number) =>
       m.l + ((day - xmin) / Math.max(1, xmax - xmin)) * (w - m.l - m.r),
     x = (r: V3Vintage) => xDay(days(r)),
-    markerX = firstComplete ? x(firstComplete) : 0,
+    markerX = finalMarker ? x(finalMarker) : 0,
     releaseX = xDay(0),
     vals = rows.flatMap((r) => [
       r.qoq_growth_pct, ...(bandFor(r, 68) ?? []), ...(bandFor(r, 95) ?? []),
@@ -740,7 +743,7 @@ export function Evolution({ horizons }: { horizons: MonitorHorizon[] }) {
                 <clipPath id={`band-${id}`}>
                   <rect className="band-reveal" width={w} height={H} />
                 </clipPath>
-                {firstComplete && (
+                {finalMarker && (
                   <clipPath id={`trail-${id}`}>
                     <rect className="trail-reveal" x={markerX}
                       width={Math.max(0, releaseX - markerX)} height={H} />
@@ -787,8 +790,8 @@ export function Evolution({ horizons }: { horizons: MonitorHorizon[] }) {
                 stroke={chartColors.primary}
                 strokeWidth="1.8"
               />
-              {firstComplete && <g className="final-estimate-marker" pointerEvents="none">
-                <line data-final-marker={firstComplete.run_date} x1={markerX} x2={markerX} y1={m.t} y2={H - m.b}
+              {finalMarker && <g className="final-estimate-marker" pointerEvents="none">
+                <line data-final-marker={finalMarker.run_date} x1={markerX} x2={markerX} y1={m.t} y2={H - m.b}
                   stroke="#0a7d99" strokeDasharray="3 3" />
                 <text x={markerX > m.l + 94 ? markerX - 6 : markerX + 6}
                   y={m.t + 15} textAnchor={markerX > m.l + 94 ? "end" : "start"}

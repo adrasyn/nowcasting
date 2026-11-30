@@ -590,7 +590,7 @@ def _v3_indicators():
     return {"schema": "v3-indicators-1", "generated_at": "2026-09-12T03:30:00+00:00",
             "indicators": [
                 _ind("employment", "Employment", "Labor", "Thousands"),
-                _ind("household_spending", "Household Spending (real)",
+                _ind("household_spending", "Household spending (nominal)",
                      "Retail and Consumption", "Millions of Dollars"),
                 _ind("cpi", "Monthly CPI", "Prices", "Index"),
             ]}
@@ -659,16 +659,15 @@ def test_every_pair_in_the_registry_merges():
 
 
 def test_household_spending_is_two_series_not_one():
-    """v2's is NOMINAL and v3's is REAL. They are different numbers under one
-    name, so both are published and v2's is renamed to say which it is."""
+    """The displayed v2 values are CPI-adjusted; v3 shows the nominal feed."""
     out = merge_indicators(_v3_indicators(), _v2_indicators())
     ids = [i["id"] for i in out["indicators"]]
     assert ids.count("household_spending") == 1
-    nominal = next(i for i in out["indicators"]
-                   if i["id"] == "household_spending_nominal")
-    assert nominal["name"] == "Household spending (nominal)"
-    assert nominal["unit"] == "$m"
-    assert nominal["models"] == ["v2"]
+    adjusted = next(i for i in out["indicators"]
+                    if i["id"] == "household_spending_nominal")
+    assert adjusted["name"] == "Household spending (real, CPI-adjusted)"
+    assert adjusted["unit"] == "$m"
+    assert adjusted["models"] == ["v2"]
 
 
 def test_v2s_groups_are_mapped_onto_the_homepages_names():
@@ -774,7 +773,7 @@ def test_imports_takes_exports_date():
     assert imports["next_release_basis"] == "sibling"
 
 
-def test_household_spending_real_takes_the_nominal_sibling():
+def test_household_spending_can_use_a_same_month_sibling_date():
     rows = [_row("household_spending", series=["2026-07"]),
             _row("household_spending_nominal", series=["2026-07"],
                  next_release_estimate="2026-09-29")]
@@ -782,6 +781,14 @@ def test_household_spending_real_takes_the_nominal_sibling():
     hs = next(r for r in out if r["id"] == "household_spending")
     assert hs["next_release_estimate"] == "2026-09-29"
     assert hs["next_release_basis"] == "sibling"
+
+
+def test_household_spending_does_not_borrow_from_an_older_release():
+    rows = [_row("household_spending", series=["2026-10"]),
+            _row("household_spending_nominal", series=["2026-09"],
+                 next_release_estimate="2026-11-30")]
+    nominal, _ = fill_next_release(rows, next_gdp_release_date=None)
+    assert "next_release_estimate" not in nominal
 
 
 def test_a_missing_sibling_date_leaves_the_field_absent():

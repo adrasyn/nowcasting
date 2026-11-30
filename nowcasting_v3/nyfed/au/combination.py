@@ -561,9 +561,10 @@ V2_GROUP_MAP = {
 # v2 ids that clash with a v3 id while being a DIFFERENT series. Both are
 # published; v2's is renamed so the ids stay unique and so the page says which
 # of the two it is showing.
+# The legacy key stays stable even though the v2 display values are deflated.
 V2_RENAMED = {
     "household_spending": ("household_spending_nominal",
-                           "Household spending (nominal)"),
+                           "Household spending (real, CPI-adjusted)"),
 }
 
 # What a merged entry takes from v2: the release metadata v3's emitter does not
@@ -758,7 +759,10 @@ def fill_next_release(indicators: list[dict], *,
         basis: str | None = None
         if id_ in _SIBLING_NEXT_RELEASE:
             sibling = by_id.get(_SIBLING_NEXT_RELEASE[id_])
-            sib_date = sibling.get("next_release_estimate") if sibling else None
+            same_month = (id_ != "household_spending" or
+                          (_last_series_month(entry) is not None and sibling is not None
+                           and _last_series_month(entry) == _last_series_month(sibling)))
+            sib_date = sibling.get("next_release_estimate") if sibling and same_month else None
             if sib_date:
                 est, basis = sib_date, "sibling"
         elif id_ in _NATIONAL_ACCOUNTS_IDS:

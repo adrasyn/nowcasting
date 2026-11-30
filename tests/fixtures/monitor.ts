@@ -73,6 +73,9 @@ export function finalFixtureData() {
   early.v2_run_date = early.run_date;
   early.complete_months = h.complete_months;
   latest.vintages!.push({
+    ...early, run_date: "2026-11-30", v2_run_date: "2026-11-30",
+    qoq_growth_pct: 0.37,
+  }, {
     ...h, target_quarter: h.quarter, run_date: run, horizon: "current",
     v2_run_date: run, data_through: "2026-10",
     ci_68_low: h.ci_68_low!, ci_68_high: h.ci_68_high!,

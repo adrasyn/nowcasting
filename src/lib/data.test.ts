@@ -216,13 +216,16 @@ describe("loadDashboardData", () => {
       "nab_conditions", "building_approvals", "exports"]) {
       expect(ids).toContain(v3Id);
     }
-    // v2's household spending is NOMINAL and v3's is REAL — different numbers,
-    // so both are published and v2's says which it is.
-    expect(ids).toContain("household_spending");
-    expect(ids).toContain("household_spending_nominal");
-    expect(
-      combo.indicators.find((i) => i.id === "household_spending_nominal")!.name,
-    ).toMatch(/nominal/);
+    // The v3 display shows the raw feed, not the deflated input used in its model.
+    // The v2 display shows its CPI-adjusted proxy, under a legacy stable ID.
+    const nominal = combo.indicators.find((i) => i.id === "household_spending")!;
+    const adjusted = combo.indicators.find((i) => i.id === "household_spending_nominal")!;
+    expect(nominal.name).toBe("Household spending (nominal)");
+    expect(adjusted.name).toBe("Household spending (real, CPI-adjusted)");
+    if (nominal.series.at(-1)?.date === adjusted.series.at(-1)?.date) {
+      expect(nominal.last_release_date).toBe(adjusted.last_release_date);
+      expect(nominal.next_release_estimate).toBe(adjusted.next_release_estimate);
+    }
     // v2's group names are mapped onto the homepage's vocabulary.
     expect(combo.indicators.some((i) => i.group === "Jobs & labour")).toBe(false);
     expect(combo.indicators.some((i) => i.group === "Financial and credit")).toBe(

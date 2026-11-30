@@ -1314,7 +1314,7 @@
     },
     {
       "id": "household_spending",
-      "name": "Household Spending (real)",
+      "name": "Household spending (nominal)",
       "group": "Retail and Consumption",
       "unit": "Millions of Dollars",
       "source": "ABS",
@@ -1520,12 +1520,11 @@
           "value": 84324.6
         }
       ],
-      "last_release_date": "2026-12-04",
+      "last_release_date": "2026-11-30",
       "models": [
         "v3"
       ],
       "next_release_estimate": "2027-01-12",
-      "next_release_basis": "sibling",
       "updated_this_run": false
     },
     {
@@ -3900,7 +3899,7 @@
     },
     {
       "id": "household_spending_nominal",
-      "name": "Household spending (nominal)",
+      "name": "Household spending (real, CPI-adjusted)",
       "group": "Retail and Consumption",
       "unit": "$m",
       "source": "ABS",

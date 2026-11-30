@@ -1264,7 +1264,7 @@
     },
     {
       "id": "household_spending",
-      "name": "Household Spending (real)",
+      "name": "Household spending (nominal)",
       "group": "Retail and Consumption",
       "unit": "Millions of Dollars",
       "source": "ABS",
@@ -1470,7 +1470,8 @@
           "value": 84324.6
         }
       ],
-      "last_release_date": "2026-12-04"
+      "last_release_date": "2026-11-30",
+      "next_release_estimate": "2027-01-12"
     },
     {
       "id": "exports",

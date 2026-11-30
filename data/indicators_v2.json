@@ -1382,7 +1382,7 @@
     },
     {
       "id": "household_spending",
-      "name": "Household spending",
+      "name": "Household spending (real, CPI-adjusted)",
       "group": "Households",
       "unit": "$m",
       "source": "ABS",

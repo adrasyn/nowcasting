@@ -30,10 +30,24 @@ from nyfed.au.sources import AU_SERIES
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO.parent / "data" / "indicators_v3.json"
 SPEC = REPO / "model_spec_AU.csv"
+ABS_PANEL = OUT.with_name("indicators.json")
+MHSI_NAME = "Household spending (nominal)"
 
 # How many months of history each sparkline carries. v2's payload holds ~4
 # years; matching it keeps the two pages' sparklines visually comparable.
 N_MONTHS = 50
+
+
+def spending_release_metadata(abs_panel: dict, month: str) -> dict:
+    """Reuse the ABS publication dates only when its reference month matches."""
+    for row in abs_panel.get("indicators", []):
+        if row["id"] != "household_spending":
+            continue
+        series = row.get("series") or []
+        if series and series[-1]["date"][:7] == month:
+            fields = ("last_release_date", "next_release_estimate")
+            return {key: row[key] for key in fields if row.get(key)}
+    return {}
 
 
 def main() -> int:
@@ -46,6 +60,7 @@ def main() -> int:
     with SPEC.open(newline="") as fh:
         spec = {r["SeriesID"]: r for r in csv.DictReader(fh)}
 
+    abs_panel = json.loads(ABS_PANEL.read_text()) if ABS_PANEL.exists() else {}
     indicators = []
     for s in AU_SERIES:
         obs = vint.series.get(s.key)
@@ -55,7 +70,7 @@ def main() -> int:
         obs = obs.dropna().tail(N_MONTHS)
         row = spec.get(s.series_id, {})
         last = obs.index[-1]
-        indicators.append({
+        display = {
             "id": s.key,
             "name": s.name,
             "group": row.get("Category", "Other"),
@@ -66,13 +81,18 @@ def main() -> int:
                        "v2": "v2 panel"}.get(s.fetcher, s.fetcher),
             "series": [{"date": f"{d.year}-{d.month:02d}", "value": float(v)}
                        for d, v in obs.items()],
-            # What the freshness guard is measuring against, surfaced so a reader
-            # can see why the model would refuse rather than only that it did.
-            "last_release_date": str(
+        }
+        if s.key == "household_spending":
+            # The raw feed shown here is nominal; the model deflates it later.
+            # Its maximum publication lag is not its actual release date.
+            display["name"] = MHSI_NAME
+            display.update(spending_release_metadata(abs_panel, last.strftime("%Y-%m")))
+        else:
+            display["last_release_date"] = str(
                 vint.release_dates.get(s.key, {}).get(
                     last.strftime("%Y-%m-%d"),
-                    str((last + pd.Timedelta(days=s.publication_lag_days)).date()))),
-        })
+                    str((last + pd.Timedelta(days=s.publication_lag_days)).date())))
+        indicators.append(display)
         print(f"  {s.key:22s} {len(obs):3d} pts through {last.date()}", flush=True)
 
     payload = {

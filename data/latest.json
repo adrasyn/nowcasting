@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-23T00:15:44Z",
+  "generated_at": "2026-11-30T01:28:51Z",
   "target_quarter": "2026 Q3",
   "data_through": "2026-11",
   "next_gdp_release_date": "2026-12-02",
   "nowcast": {
-    "gdp_chain_volume_millions": 703431,
+    "gdp_chain_volume_millions": 703440,
     "qoq_growth_pct": 0.57,
     "yoy_growth_pct": 2.2,
-    "ci_68_low": 700072,
-    "ci_68_high": 703905,
-    "ci_95_low": 698232,
-    "ci_95_high": 705744
+    "ci_68_low": 700081,
+    "ci_68_high": 703914,
+    "ci_95_low": 698241,
+    "ci_95_high": 705753
   },
   "latest_actual": {
     "quarter": "2026 Q2",
@@ -19,36 +19,12 @@
     "released_days_before_next": -91
   },
   "data_updates": {
-    "run_date": "2026-11-23",
-    "nowcast_delta_pp": -0.01,
+    "run_date": "2026-11-30",
+    "nowcast_delta_pp": 0,
     "series": [
       {
-        "id": "employment",
-        "name": "Employment",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "unemp_rate",
-        "name": "Unemployment Rate",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "part_rate",
-        "name": "Participation Rate",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "hours_worked",
-        "name": "Hours Worked",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "cons_conf",
-        "name": "Consumer Confidence",
+        "id": "household_spending",
+        "name": "Household Spending",
         "prev_period": "2026-09",
         "latest_period": "2026-10"
       }

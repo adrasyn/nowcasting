@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-23T02:00:00Z",
+  "generated_at": "2026-11-30T02:00:00Z",
   "schema": "v2-staged-2",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "target_quarter": "2026 Q3",
   "data_through": "2026-11",
   "prev_level": {
@@ -16,14 +16,14 @@
       "target_quarter": "2026 Q3",
       "horizon": "current",
       "current_quarter": "2026 Q3",
-      "gdp_chain_volume_millions": 702427,
-      "qoq_growth_pct": 0.42,
-      "qoq_growth_raw_pct": 0.42,
-      "yoy_growth_pct": 2.06,
-      "ci_68_low": 700548,
-      "ci_68_high": 704307,
-      "ci_95_low": 698578,
-      "ci_95_high": 706276,
+      "gdp_chain_volume_millions": 701519,
+      "qoq_growth_pct": 0.29,
+      "qoq_growth_raw_pct": 0.29,
+      "yoy_growth_pct": 1.93,
+      "ci_68_low": 699639,
+      "ci_68_high": 703398,
+      "ci_95_low": 697670,
+      "ci_95_high": 705368,
       "n_months_in_quarter": 3,
       "estimator": "QA-UMIDAS",
       "ci_basis": "empirical pseudo-out-of-sample error dispersion, by within-quarter information stage (jt = n_months_in_quarter); post-COVID target quarters only (>= 2022-01-01). Pre-2020 errors are significantly tighter (F=2.97, p<0.0001) so pooling them would understate current uncertainty.",
@@ -46,14 +46,14 @@
       "target_quarter": "2026 Q4",
       "horizon": "next",
       "current_quarter": "2026 Q3",
-      "gdp_chain_volume_millions": 703352,
-      "qoq_growth_pct": 0.13,
-      "qoq_growth_raw_pct": 0.13,
-      "yoy_growth_pct": 1.27,
-      "ci_68_low": 701576,
-      "ci_68_high": 705128,
-      "ci_95_low": 699704,
-      "ci_95_high": 707000,
+      "gdp_chain_volume_millions": 702609,
+      "qoq_growth_pct": 0.16,
+      "qoq_growth_raw_pct": 0.16,
+      "yoy_growth_pct": 1.16,
+      "ci_68_low": 700835,
+      "ci_68_high": 704383,
+      "ci_95_low": 698965,
+      "ci_95_high": 706252,
       "n_months_in_quarter": 2,
       "estimator": "UMIDAS-full",
       "ci_basis": "empirical pseudo-out-of-sample error dispersion, by within-quarter information stage (jt = n_months_in_quarter); post-COVID target quarters only (>= 2022-01-01). Pre-2020 errors are significantly tighter (F=2.97, p<0.0001) so pooling them would understate current uncertainty.",
@@ -63,7 +63,8 @@
       "err_mae_pp": 0.21,
       "err_bias_pp": 0.14,
       "err_n": 17,
-      "ci_stage": "2"
+      "ci_stage": "2",
+      "complete_months": []
     }
   },
   "vintages": [
@@ -544,6 +545,38 @@
       "ci_95_low": 699704,
       "ci_95_high": 707000,
       "data_through": "2026-11"
+    },
+    {
+      "run_date": "2026-11-30",
+      "target_quarter": "2026 Q3",
+      "horizon": "current",
+      "point": 701519,
+      "qoq_growth_pct": 0.29,
+      "days_until_release": -2,
+      "ci_68_low": 699639,
+      "ci_68_high": 703398,
+      "ci_95_low": 697670,
+      "ci_95_high": 705368,
+      "data_through": "2026-11",
+      "complete_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    {
+      "run_date": "2026-11-30",
+      "target_quarter": "2026 Q4",
+      "horizon": "next",
+      "point": 702609,
+      "qoq_growth_pct": 0.16,
+      "days_until_release": -92,
+      "ci_68_low": 700835,
+      "ci_68_high": 704383,
+      "ci_95_low": 698965,
+      "ci_95_high": 706252,
+      "data_through": "2026-11",
+      "complete_months": []
     }
   ],
   "v1_comparison": {
@@ -551,47 +584,35 @@
     "target_quarter": "2026 Q3",
     "qoq_growth_pct": 0.57,
     "yoy_growth_pct": 2.2,
-    "gdp_chain_volume_millions": 703431,
+    "gdp_chain_volume_millions": 703440,
     "source": "data/latest.json"
   },
   "note": "STAGED v2 emit (parallel to live latest.json). Monday cadence; headline = latest Monday. Pending James approval.",
   "data_updates": {
-    "run_date": "2026-11-23",
+    "run_date": "2026-11-30",
     "nowcast_delta_pp": null,
     "series": [
       {
-        "id": "emp",
-        "name": "Employment",
+        "id": "household_spending",
+        "name": "Household spending",
         "prev_period": "2026-09",
         "latest_period": "2026-10"
       },
       {
-        "id": "ft_emp",
-        "name": "Full-time employment",
+        "id": "credit",
+        "name": "Total credit",
         "prev_period": "2026-09",
         "latest_period": "2026-10"
       },
       {
-        "id": "pt_emp",
-        "name": "Part-time employment",
+        "id": "credit_housing",
+        "name": "Housing credit",
         "prev_period": "2026-09",
         "latest_period": "2026-10"
       },
       {
-        "id": "ue",
-        "name": "Unemployment",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "ud",
-        "name": "Underemployment",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "hours",
-        "name": "Hours worked",
+        "id": "credit_business",
+        "name": "Business credit",
         "prev_period": "2026-09",
         "latest_period": "2026-10"
       }

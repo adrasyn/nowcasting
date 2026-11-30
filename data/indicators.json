@@ -1298,9 +1298,7 @@
       ],
       "last_release_date": "2026-11-19",
       "next_release_estimate": "2026-12-17",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "unemp_rate",
@@ -2600,9 +2598,7 @@
       ],
       "last_release_date": "2026-11-19",
       "next_release_estimate": "2026-12-17",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "part_rate",
@@ -3902,9 +3898,7 @@
       ],
       "last_release_date": "2026-11-19",
       "next_release_estimate": "2026-12-17",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "hours_worked",
@@ -5204,9 +5198,7 @@
       ],
       "last_release_date": "2026-11-19",
       "next_release_estimate": "2026-12-17",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "household_spending",
@@ -5217,692 +5209,698 @@
       "series": [
         {
           "date": "2012-07",
-          "value": 43706.4
+          "value": 44202.2
         },
         {
           "date": "2012-08",
-          "value": 44242.2
+          "value": 44741.1
         },
         {
           "date": "2012-09",
-          "value": 44169.6
+          "value": 44667.8
         },
         {
           "date": "2012-10",
-          "value": 44139
+          "value": 44637.1
         },
         {
           "date": "2012-11",
-          "value": 43977.1
+          "value": 44478.6
         },
         {
           "date": "2012-12",
-          "value": 44306.9
+          "value": 44814.6
         },
         {
           "date": "2013-01",
-          "value": 44651.6
+          "value": 45152
         },
         {
           "date": "2013-02",
-          "value": 44945.9
+          "value": 45433.3
         },
         {
           "date": "2013-03",
-          "value": 44720.4
+          "value": 45201.2
         },
         {
           "date": "2013-04",
-          "value": 44761.9
+          "value": 45230.8
         },
         {
           "date": "2013-05",
-          "value": 45110.1
+          "value": 45578.7
         },
         {
           "date": "2013-06",
-          "value": 44975.4
+          "value": 45427.4
         },
         {
           "date": "2013-07",
-          "value": 45301.6
+          "value": 45745.7
         },
         {
           "date": "2013-08",
-          "value": 45574.7
+          "value": 46006.3
         },
         {
           "date": "2013-09",
-          "value": 45540.2
+          "value": 45970.9
         },
         {
           "date": "2013-10",
-          "value": 45286.8
+          "value": 45711.4
         },
         {
           "date": "2013-11",
-          "value": 45767.4
+          "value": 46185.6
         },
         {
           "date": "2013-12",
-          "value": 46306.6
+          "value": 46738.2
         },
         {
           "date": "2014-01",
-          "value": 46405.1
+          "value": 46841.7
         },
         {
           "date": "2014-02",
-          "value": 46271.8
+          "value": 46716.3
         },
         {
           "date": "2014-03",
-          "value": 46781.9
+          "value": 47244.7
         },
         {
           "date": "2014-04",
-          "value": 46794.9
+          "value": 47284
         },
         {
           "date": "2014-05",
-          "value": 46768.2
+          "value": 47290
         },
         {
           "date": "2014-06",
-          "value": 46754.6
+          "value": 47310.8
         },
         {
           "date": "2014-07",
-          "value": 47339.9
+          "value": 47940.6
         },
         {
           "date": "2014-08",
-          "value": 46932.6
+          "value": 47561.8
         },
         {
           "date": "2014-09",
-          "value": 47390.2
+          "value": 48060
         },
         {
           "date": "2014-10",
-          "value": 47590.4
+          "value": 48287.1
         },
         {
           "date": "2014-11",
-          "value": 47489.2
+          "value": 48222.9
         },
         {
           "date": "2014-12",
-          "value": 47425.5
+          "value": 48201
         },
         {
           "date": "2015-01",
-          "value": 47384.5
+          "value": 48166
         },
         {
           "date": "2015-02",
-          "value": 48276.1
+          "value": 49090.2
         },
         {
           "date": "2015-03",
-          "value": 48350.9
+          "value": 49180.3
         },
         {
           "date": "2015-04",
-          "value": 48319.3
+          "value": 49163.2
         },
         {
           "date": "2015-05",
-          "value": 48348.7
+          "value": 49210.9
         },
         {
           "date": "2015-06",
-          "value": 48924.7
+          "value": 49802
         },
         {
           "date": "2015-07",
-          "value": 49179.4
+          "value": 50071.2
         },
         {
           "date": "2015-08",
-          "value": 49134.8
+          "value": 50037.9
         },
         {
           "date": "2015-09",
-          "value": 49237.3
+          "value": 50139.6
         },
         {
           "date": "2015-10",
-          "value": 49708.3
+          "value": 50602.5
         },
         {
           "date": "2015-11",
-          "value": 49257.4
+          "value": 50160
         },
         {
           "date": "2015-12",
-          "value": 49190.9
+          "value": 50102.4
         },
         {
           "date": "2016-01",
-          "value": 49387.6
+          "value": 50281.3
         },
         {
           "date": "2016-02",
-          "value": 49453.6
+          "value": 50330.7
         },
         {
           "date": "2016-03",
-          "value": 49614.6
+          "value": 50527
         },
         {
           "date": "2016-04",
-          "value": 50286.2
+          "value": 51181.1
         },
         {
           "date": "2016-05",
-          "value": 50328.2
+          "value": 51254
         },
         {
           "date": "2016-06",
-          "value": 50686.9
+          "value": 51593.9
         },
         {
           "date": "2016-07",
-          "value": 50366.5
+          "value": 51265.5
         },
         {
           "date": "2016-08",
-          "value": 50683
+          "value": 51577.7
         },
         {
           "date": "2016-09",
-          "value": 50572.1
+          "value": 51466.2
         },
         {
           "date": "2016-10",
-          "value": 50876.5
+          "value": 51781.1
         },
         {
           "date": "2016-11",
-          "value": 50868.2
+          "value": 51781.8
         },
         {
           "date": "2016-12",
-          "value": 51418.8
+          "value": 52353.5
         },
         {
           "date": "2017-01",
-          "value": 51565.6
+          "value": 52502.7
         },
         {
           "date": "2017-02",
-          "value": 51487.6
+          "value": 52439.8
         },
         {
           "date": "2017-03",
-          "value": 51441.9
+          "value": 52380.5
         },
         {
           "date": "2017-04",
-          "value": 51711.5
+          "value": 52671.1
         },
         {
           "date": "2017-05",
-          "value": 52037.2
+          "value": 53004.2
         },
         {
           "date": "2017-06",
-          "value": 52130.8
+          "value": 53116
         },
         {
           "date": "2017-07",
-          "value": 52007.7
+          "value": 53027.2
         },
         {
           "date": "2017-08",
-          "value": 51893.3
+          "value": 52929.4
         },
         {
           "date": "2017-09",
-          "value": 52286.5
+          "value": 53351.6
         },
         {
           "date": "2017-10",
-          "value": 52628.6
+          "value": 53716
         },
         {
           "date": "2017-11",
-          "value": 53415.5
+          "value": 54505.4
         },
         {
           "date": "2017-12",
-          "value": 53582.5
+          "value": 54704.4
         },
         {
           "date": "2018-01",
-          "value": 53208.8
+          "value": 54292.8
         },
         {
           "date": "2018-02",
-          "value": 54148.6
+          "value": 55239
         },
         {
           "date": "2018-03",
-          "value": 53611.2
+          "value": 54662
         },
         {
           "date": "2018-04",
-          "value": 54159.3
+          "value": 55173.7
         },
         {
           "date": "2018-05",
-          "value": 54863.1
+          "value": 55831.3
         },
         {
           "date": "2018-06",
-          "value": 55499.3
+          "value": 56433.8
         },
         {
           "date": "2018-07",
-          "value": 54914.6
+          "value": 55790.4
         },
         {
           "date": "2018-08",
-          "value": 55203.5
+          "value": 56032.7
         },
         {
           "date": "2018-09",
-          "value": 55263.9
+          "value": 56083.5
         },
         {
           "date": "2018-10",
-          "value": 55573.8
+          "value": 56379.8
         },
         {
           "date": "2018-11",
-          "value": 55938.1
+          "value": 56745.4
         },
         {
           "date": "2018-12",
-          "value": 55867.5
+          "value": 56719.4
         },
         {
           "date": "2019-01",
-          "value": 55754.9
+          "value": 56602.8
         },
         {
           "date": "2019-02",
-          "value": 55248
+          "value": 56117.7
         },
         {
           "date": "2019-03",
-          "value": 55628.8
+          "value": 56501.6
         },
         {
           "date": "2019-04",
-          "value": 54714.3
+          "value": 55626.1
         },
         {
           "date": "2019-05",
-          "value": 55031.9
+          "value": 56045
         },
         {
           "date": "2019-06",
-          "value": 54820
+          "value": 55874.5
         },
         {
           "date": "2019-07",
-          "value": 55021.3
+          "value": 56176.3
         },
         {
           "date": "2019-08",
-          "value": 55193.5
+          "value": 56413.4
         },
         {
           "date": "2019-09",
-          "value": 54878.4
+          "value": 56117.7
         },
         {
           "date": "2019-10",
-          "value": 55048.6
+          "value": 56367.4
         },
         {
           "date": "2019-11",
-          "value": 54605
+          "value": 55923.6
         },
         {
           "date": "2019-12",
-          "value": 55318.5
+          "value": 56648.6
         },
         {
           "date": "2020-01",
-          "value": 55410.8
+          "value": 56835.4
         },
         {
           "date": "2020-02",
-          "value": 53902.9
+          "value": 55257.8
         },
         {
           "date": "2020-03",
-          "value": 52287.7
+          "value": 53468.7
         },
         {
           "date": "2020-04",
-          "value": 41836.1
+          "value": 42692.3
         },
         {
           "date": "2020-05",
-          "value": 49182.4
+          "value": 50250.5
         },
         {
           "date": "2020-06",
-          "value": 52509.1
+          "value": 53779
         },
         {
           "date": "2020-07",
-          "value": 54925.4
+          "value": 56222.1
         },
         {
           "date": "2020-08",
-          "value": 51773.6
+          "value": 52918.8
         },
         {
           "date": "2020-09",
-          "value": 51734.4
+          "value": 52891.2
         },
         {
           "date": "2020-10",
-          "value": 52746.3
+          "value": 53908.3
         },
         {
           "date": "2020-11",
-          "value": 54487.7
+          "value": 55645.4
         },
         {
           "date": "2020-12",
-          "value": 54901.6
+          "value": 56082.7
         },
         {
           "date": "2021-01",
-          "value": 54359.6
+          "value": 55489.8
         },
         {
           "date": "2021-02",
-          "value": 53691.8
+          "value": 54806
         },
         {
           "date": "2021-03",
-          "value": 54939.2
+          "value": 56046.9
         },
         {
           "date": "2021-04",
-          "value": 55427.6
+          "value": 56514.4
         },
         {
           "date": "2021-05",
-          "value": 55552.2
+          "value": 56619.4
         },
         {
           "date": "2021-06",
-          "value": 54500.6
+          "value": 55556.9
         },
         {
           "date": "2021-07",
-          "value": 52806.3
+          "value": 53817.2
         },
         {
           "date": "2021-08",
-          "value": 51548.5
+          "value": 52523.3
         },
         {
           "date": "2021-09",
-          "value": 53043.4
+          "value": 54012.5
         },
         {
           "date": "2021-10",
-          "value": 56258.7
+          "value": 57286.6
         },
         {
           "date": "2021-11",
-          "value": 58898.5
+          "value": 59941.3
         },
         {
           "date": "2021-12",
-          "value": 59506.9
+          "value": 60562
         },
         {
           "date": "2022-01",
-          "value": 59275.1
+          "value": 60268.9
         },
         {
           "date": "2022-02",
-          "value": 61871
+          "value": 62946.2
         },
         {
           "date": "2022-03",
-          "value": 63046.6
+          "value": 64182.6
         },
         {
           "date": "2022-04",
-          "value": 64557.4
+          "value": 65686.6
         },
         {
           "date": "2022-05",
-          "value": 65386.1
+          "value": 66547.3
         },
         {
           "date": "2022-06",
-          "value": 66099.1
+          "value": 67323.1
         },
         {
           "date": "2022-07",
-          "value": 67409.7
+          "value": 68668
         },
         {
           "date": "2022-08",
-          "value": 67641.3
+          "value": 68940.7
         },
         {
           "date": "2022-09",
-          "value": 68563.8
+          "value": 69910.6
         },
         {
           "date": "2022-10",
-          "value": 69645.1
+          "value": 71074.1
         },
         {
           "date": "2022-11",
-          "value": 69263
+          "value": 70669.8
         },
         {
           "date": "2022-12",
-          "value": 69428.2
+          "value": 70862.1
         },
         {
           "date": "2023-01",
-          "value": 70438
+          "value": 71865.3
         },
         {
           "date": "2023-02",
-          "value": 70572
+          "value": 72073.7
         },
         {
           "date": "2023-03",
-          "value": 70360.4
+          "value": 71834.8
         },
         {
           "date": "2023-04",
-          "value": 71190.2
+          "value": 72660.2
         },
         {
           "date": "2023-05",
-          "value": 71176.8
+          "value": 72652.4
         },
         {
           "date": "2023-06",
-          "value": 71111.4
+          "value": 72598.7
         },
         {
           "date": "2023-07",
-          "value": 71255
+          "value": 72718.9
         },
         {
           "date": "2023-08",
-          "value": 71847.7
+          "value": 73267.9
         },
         {
           "date": "2023-09",
-          "value": 72973.1
+          "value": 74363.3
         },
         {
           "date": "2023-10",
-          "value": 72080.5
+          "value": 73556.9
         },
         {
           "date": "2023-11",
-          "value": 72543.5
+          "value": 73993.5
         },
         {
           "date": "2023-12",
-          "value": 72087
+          "value": 73497.6
         },
         {
           "date": "2024-01",
-          "value": 73336.6
+          "value": 74717.2
         },
         {
           "date": "2024-02",
-          "value": 73043.2
+          "value": 74501.1
         },
         {
           "date": "2024-03",
-          "value": 72682.4
+          "value": 74076.8
         },
         {
           "date": "2024-04",
-          "value": 73069.2
+          "value": 74507.5
         },
         {
           "date": "2024-05",
-          "value": 73169.5
+          "value": 74556.7
         },
         {
           "date": "2024-06",
-          "value": 73211.7
+          "value": 74643.9
         },
         {
           "date": "2024-07",
-          "value": 72968.5
+          "value": 74391.3
         },
         {
           "date": "2024-08",
-          "value": 73621.2
+          "value": 75042.1
         },
         {
           "date": "2024-09",
-          "value": 73574.6
+          "value": 74935.3
         },
         {
           "date": "2024-10",
-          "value": 74241.5
+          "value": 75798.9
         },
         {
           "date": "2024-11",
-          "value": 74654.4
+          "value": 76155.7
         },
         {
           "date": "2024-12",
-          "value": 74990.4
+          "value": 76514.5
         },
         {
           "date": "2025-01",
-          "value": 75446.7
+          "value": 76970.8
         },
         {
           "date": "2025-02",
-          "value": 75619
+          "value": 77177.3
         },
         {
           "date": "2025-03",
-          "value": 75702.3
+          "value": 77287.4
         },
         {
           "date": "2025-04",
-          "value": 75828.7
+          "value": 77350.7
         },
         {
           "date": "2025-05",
-          "value": 76518.3
+          "value": 78134.8
         },
         {
           "date": "2025-06",
-          "value": 76741.1
+          "value": 78293.1
         },
         {
           "date": "2025-07",
-          "value": 76904.2
+          "value": 78476.4
         },
         {
           "date": "2025-08",
-          "value": 77065.4
+          "value": 78584.3
         },
         {
           "date": "2025-09",
-          "value": 77384
+          "value": 78897.1
         },
         {
           "date": "2025-10",
-          "value": 78238.9
+          "value": 80002.1
         },
         {
           "date": "2025-11",
-          "value": 79061.9
+          "value": 80706
         },
         {
           "date": "2025-12",
-          "value": 78691.9
+          "value": 80336.4
         },
         {
           "date": "2026-01",
-          "value": 78910.5
+          "value": 80621.2
         },
         {
           "date": "2026-02",
-          "value": 79142.3
+          "value": 80817.7
         },
         {
           "date": "2026-03",
-          "value": 80500.7
+          "value": 82206.6
         },
         {
           "date": "2026-04",
-          "value": 79699.8
+          "value": 81420.7
         },
         {
           "date": "2026-05",
-          "value": 80668
+          "value": 82381.6
         },
         {
           "date": "2026-06",
-          "value": 81342
+          "value": 83056.3
         },
         {
           "date": "2026-07",
-          "value": 82173.2
+          "value": 83866.2
         },
         {
           "date": "2026-08",
-          "value": 82077.6
+          "value": 83805.1
         },
         {
           "date": "2026-09",
-          "value": 82610.8
+          "value": 84265.3
+        },
+        {
+          "date": "2026-10",
+          "value": 84324.6
         }
       ],
-      "last_release_date": "2026-11-04",
-      "next_release_estimate": "2026-11-30",
-      "updated_this_run": false
+      "last_release_date": "2026-11-30",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
+      "prev_period": "2026-09",
+      "latest_period": "2026-10"
     },
     {
       "id": "cons_conf",
@@ -7202,9 +7200,7 @@
       ],
       "last_release_date": "2026-11-05",
       "next_release_estimate": "2026-12-05",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "building_approvals",

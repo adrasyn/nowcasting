@@ -476,5 +476,37 @@
     "ci_95_low": 699704,
     "ci_95_high": 707000,
     "data_through": "2026-11"
+  },
+  {
+    "run_date": "2026-11-30",
+    "target_quarter": "2026 Q3",
+    "horizon": "current",
+    "point": 701519,
+    "qoq_growth_pct": 0.29,
+    "days_until_release": -2,
+    "ci_68_low": 699639,
+    "ci_68_high": 703398,
+    "ci_95_low": 697670,
+    "ci_95_high": 705368,
+    "data_through": "2026-11",
+    "complete_months": [
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ]
+  },
+  {
+    "run_date": "2026-11-30",
+    "target_quarter": "2026 Q4",
+    "horizon": "next",
+    "point": 702609,
+    "qoq_growth_pct": 0.16,
+    "days_until_release": -92,
+    "ci_68_low": 700835,
+    "ci_68_high": 704383,
+    "ci_95_low": 698965,
+    "ci_95_high": 706252,
+    "data_through": "2026-11",
+    "complete_months": []
   }
 ]

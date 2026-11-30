@@ -343,3 +343,28 @@ def test_the_slack_cannot_swallow_a_missed_release():
             f"days old against a {source.max_age_days}-day budget, and would "
             "never be caught"
         )
+
+
+def test_anz_job_ads_accepts_september_only_until_the_delayed_release():
+    source = next(s for s in AU_SERIES if s.key == "job_ads")
+    september = _series("2026-09-01").reindex(
+        pd.date_range("2026-08-01", "2026-11-01", freq="MS")
+    )
+    asof = pd.Timestamp("2026-11-30")
+    assert series_age_days(september, asof) == 90
+    assert source.max_age_days == 89
+    check_freshness({"job_ads": september}, asof, sources=(source,))
+    check_freshness(
+        {"job_ads": september}, pd.Timestamp("2026-12-06"), sources=(source,)
+    )
+    with pytest.raises(StaleSeriesError):
+        check_freshness(
+            {"job_ads": september}, pd.Timestamp("2026-12-07"), sources=(source,)
+        )
+    with pytest.raises(StaleSeriesError):
+        check_freshness({"job_ads": _series("2026-08-01")}, asof, sources=(source,))
+    check_freshness(
+        {"job_ads": _series("2026-11-01")},
+        pd.Timestamp("2026-12-07"),
+        sources=(source,),
+    )

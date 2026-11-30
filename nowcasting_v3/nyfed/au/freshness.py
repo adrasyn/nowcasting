@@ -20,6 +20,16 @@ import pandas as pd
 from nyfed.au.sources import AU_SERIES, SeriesSource
 
 
+# ANZ's October and November 2026 observations are both scheduled for
+# 7 December: https://www.anz.com.au/newsroom/media/release-dates/
+# Admit only the last published September observation until then. This is a
+# release-calendar exception, not a change to observation dates, the normal
+# budget, or the lag used to build historical vintages.
+_RELEASE_GAPS = {
+    ("job_ads", pd.Timestamp("2026-09-01")): pd.Timestamp("2026-12-07"),
+}
+
+
 class StaleSeriesError(Exception):
     """Raised when any panel input is older than its declared budget."""
 
@@ -60,6 +70,8 @@ def check_freshness(
             continue
         age = series_age_days(s, asof)
         if age > source.max_age_days:
-            stale.append((source.key, age, source.max_age_days))
+            scheduled_release = _RELEASE_GAPS.get((source.key, s.last_valid_index()))
+            if scheduled_release is None or asof >= scheduled_release:
+                stale.append((source.key, age, source.max_age_days))
     if stale:
         raise StaleSeriesError(stale)

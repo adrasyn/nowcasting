@@ -146,9 +146,17 @@ test("desktop draw starts after layout and finishes with exact unmasked data", a
   page,
 }, info) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
+  const final = production.current.finalEstimate;
+  if (final) {
+    // Simulate the first visit after the ABS release but before the next
+    // published snapshot. Hydration must preserve the certified estimate.
+    await page.clock.setFixedTime(new Date(Date.parse(final.release_at) + 60_000));
+  }
   await page.goto("/");
   await initialized(page);
-  if (production.current.finalEstimate) {
+  if (final) {
+    await expect(page.locator(".estimate.current .final-estimate-strip")).toBeVisible();
+    await expect(page.locator(chart + " [data-final-marker]")).toHaveCount(1);
     const sequence = await page.locator(chart).evaluate((svg) => new Promise((resolve) => {
       const line = svg.querySelector<SVGPathElement>(".chart-line")!;
       const reveal = svg.querySelector<SVGRectElement>(".trail-reveal")!;

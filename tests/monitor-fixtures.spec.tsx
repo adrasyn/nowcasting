@@ -19,7 +19,8 @@ for (const [name, v] of Object.entries(fixtureViews()))
         "</style>" +
         fixtureHtml[name],
     );
-    for (const width of name === "final" ? [320, 390, 1440] : [375, 390, 1440]) {
+    const keepsFinal = name === "final" || name === "afterRelease";
+    for (const width of keepsFinal ? [320, 390, 1440] : [375, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(
         await page.evaluate(
@@ -47,7 +48,7 @@ for (const [name, v] of Object.entries(fixtureViews()))
     const strip = page.locator(".final-estimate-strip");
     const marker = page.locator("[data-final-marker]");
     const trail = page.locator("[data-final-trail]");
-    if (name === "final") {
+    if (keepsFinal) {
       await expect(page.locator(".estimate.current > .final-estimate-strip")).toHaveCount(1);
       await expect(page.getByText("Months of data", {exact: true}).first()).toBeVisible();
       for (const width of [320, 390, 1440]) {

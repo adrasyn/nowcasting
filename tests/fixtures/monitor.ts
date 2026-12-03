@@ -206,12 +206,12 @@ export function fixtureViews() {
     ],
   };
   const final = finalFixtureData();
-  const expired = buildMonitorView(final, "2026-12-02T00:30:00Z");
+  const afterRelease = buildMonitorView(final, "2026-12-02T00:30:00Z");
   const rolled = finalFixtureData();
   addActual(rolled, "2026 Q3");
   return {
     final: buildMonitorView(final, finalBuiltAt),
-    expired,
+    afterRelease,
     rolled: buildMonitorView(rolled, "2026-12-02T01:00:00Z"),
     component: view(component),
     v3: view(v3),

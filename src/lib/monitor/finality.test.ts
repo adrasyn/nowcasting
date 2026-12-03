@@ -16,6 +16,18 @@ describe("final estimate publication", () => {
     expect(view.current.finalEstimate).toEqual(d.latestCombo!.final_estimate);
     expect(view.next.finalEstimate).toBeUndefined();
   });
+  it("keeps the certified estimate after release until the published quarter advances", () => {
+    const d = finalFixtureData();
+    const afterRelease = "2026-12-03T00:00:00Z";
+    const beforeRollover = buildMonitorView(d, afterRelease);
+    expect(beforeRollover.current.quarter).toBe("2026 Q3");
+    expect(beforeRollover.current.finalEstimate).toEqual(d.latestCombo!.final_estimate);
+    d.gdp.series.push({quarter: "2026 Q3", value: 704000, qoq_pct: 0.5, yoy_pct: 2});
+    const afterRollover = buildMonitorView(d, "2026-12-07T00:00:00Z");
+    expect(afterRollover.current.quarter).toBe("2026 Q4");
+    expect(afterRollover.current.finalEstimate).toBeUndefined();
+    expect(afterRollover.next.finalEstimate).toBeUndefined();
+  });
   it("can update a complete estimate without changing the earlier chart dot", () => {
     const d = finalFixtureData(), latest = d.latestCombo!, h = latest.horizons[0];
     const first = buildMonitorView(d, finalBuiltAt).current;

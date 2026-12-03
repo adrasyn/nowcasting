@@ -589,23 +589,10 @@ export default function Monitor({
     [v],
   );
   const [today, setToday] = useState(v.builtAt);
-  const final = v.current.finalEstimate;
-  useEffect(() => {
-    const updateClock = () => setToday(new Date().toISOString());
-    updateClock();
-    if (!final) return;
-    const remaining = Date.parse(final.release_at) - Date.now();
-    const timer = remaining > 0 ? window.setTimeout(updateClock, remaining) : undefined;
-    // A suspended mobile tab may not have run the release-time timer yet.
-    document.addEventListener("visibilitychange", updateClock);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", updateClock);
-    };
-  }, [final]);
-  const showFinal = final && Date.parse(today) >= Date.parse(final.generated_at) &&
-    Date.parse(today) < Date.parse(final.release_at);
-  const current = showFinal ? v.current : { ...v.current, finalEstimate: undefined };
+  useEffect(() => setToday(new Date().toISOString()), []);
+  // Keep the certified pre-release estimate visible until the published
+  // snapshot advances to the next quarter, not just until ABS release time.
+  const current = v.current;
   const age = v.asOf
     ? (Date.parse(today) - Date.parse(v.asOf)) / 86400000
     : null;
@@ -640,7 +627,7 @@ export default function Monitor({
       )}
       <div className="overview-grid">
         <section id="readout" aria-label="Quarterly GDP nowcasts">
-          <div className="estimate-ledger" data-final={showFinal ? "true" : undefined}>
+          <div className="estimate-ledger" data-final={current.finalEstimate ? "true" : undefined}>
             <QuarterCard h={current} group={group} bound={bound} />
             <QuarterCard h={v.next} group={group} bound={bound} />
           </div>

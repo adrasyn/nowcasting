@@ -37,12 +37,12 @@
       "provisional": false
     },
     "2026-10-01": {
-      "value": 67.7,
-      "source_marker": "**",
-      "provisional": true
+      "value": 69.0,
+      "source_marker": "",
+      "provisional": false
     },
     "2026-11-01": {
-      "value": 65.3,
+      "value": 66.4,
       "source_marker": "**",
       "provisional": true
     }
@@ -101,14 +101,64 @@
         ],
         "checked_at": "2026-11-18T12:11:09Z"
       }
+    },
+    {
+      "source_url": "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings",
+      "source_sha256": "015cef66cd7098aa69793e46f5f9cf3e2cbd6f539012b5c18084f2e757a597a4",
+      "source_path": "nowcasting_v2/data_sources/anz_sent/015cef66cd7098aa69793e46f5f9cf3e2cbd6f539012b5c18084f2e757a597a4.txt",
+      "source_format": "browser-extracted-monthly-table",
+      "retrieved_at": "2026-12-05T22:02:34Z",
+      "release_date": null,
+      "changes": [
+        {
+          "date": "2026-10-01",
+          "old": 67.7,
+          "value": 69.0,
+          "source_marker": "",
+          "provisional": false
+        },
+        {
+          "date": "2026-11-01",
+          "old": 65.3,
+          "value": 66.4,
+          "source_marker": "**",
+          "provisional": true
+        }
+      ],
+      "audit": {
+        "compared": 582,
+        "differences": [
+          {
+            "date": "2026-05-01",
+            "stored": 66.5,
+            "source": 66.0
+          },
+          {
+            "date": "2026-07-01",
+            "stored": 75.0,
+            "source": 75.4
+          },
+          {
+            "date": "2026-10-01",
+            "stored": 67.7,
+            "source": 69.0
+          },
+          {
+            "date": "2026-11-01",
+            "stored": 65.3,
+            "source": 66.4
+          }
+        ],
+        "checked_at": "2026-12-05T22:02:34Z"
+      }
     }
   ],
   "latest_source": {
     "source_url": "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings",
-    "source_sha256": "ea95cbaa557127edafc79d85380086eb93ce8fe07a709a0b0bf606aaaec17c8b",
-    "source_path": "nowcasting_v2/data_sources/anz_sent/ea95cbaa557127edafc79d85380086eb93ce8fe07a709a0b0bf606aaaec17c8b.txt",
+    "source_sha256": "015cef66cd7098aa69793e46f5f9cf3e2cbd6f539012b5c18084f2e757a597a4",
+    "source_path": "nowcasting_v2/data_sources/anz_sent/015cef66cd7098aa69793e46f5f9cf3e2cbd6f539012b5c18084f2e757a597a4.txt",
     "source_format": "browser-extracted-monthly-table",
-    "retrieved_at": "2026-11-18T12:11:09Z",
+    "retrieved_at": "2026-12-05T22:02:34Z",
     "release_date": null
   },
   "legacy_sha256": "ba88f92b14b75878e5a34b8f5747ed1970206d80c5fd2333434980065d8747bb"

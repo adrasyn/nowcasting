@@ -1,10 +1,214 @@
 {
   "schema": "combo-1",
-  "status": "refused",
+  "status": "ok",
+  "basis": "abs_first_print",
+  "target": "first_print",
   "method": "equal-weight average of v2 and v3",
-  "generated_at": "2026-12-07T02:00:08+00:00",
+  "generated_at": "2026-12-07T04:35:59+00:00",
   "as_of": "2026-12-07",
-  "refusal_reason": "stale input",
-  "refusal_detail": "ANZ-Indeed Job Ads is 97 days old, against a 89-day budget",
-  "horizons": []
+  "target_quarter": "2026 Q4",
+  "data_through": "2026-11",
+  "prev_level": {
+    "value": 720867,
+    "quarter": "2026 Q3"
+  },
+  "horizons": [
+    {
+      "quarter": "2026 Q4",
+      "kind": "nowcast",
+      "qoq_growth_pct": 0.2112,
+      "model_qoq_growth_pct": 0.2112,
+      "annualised_growth_pct": 0.8475,
+      "ci_68_low": 0.0673,
+      "ci_68_high": 0.3551,
+      "ci_95_low": -0.1401,
+      "ci_95_high": 0.5625,
+      "components": {
+        "v2": 0.02,
+        "v3": 0.4024
+      },
+      "months_with_data": 2,
+      "complete_months": [
+        "2026-10"
+      ],
+      "release_date": "2027-03-03",
+      "gdp_chain_volume_millions": 722389
+    },
+    {
+      "quarter": "2027 Q1",
+      "kind": "forecast",
+      "qoq_growth_pct": 0.4844,
+      "annualised_growth_pct": 2.2667,
+      "months_with_data": 0,
+      "v3_months_with_data": 0,
+      "components": {
+        "v2": null,
+        "v3": 0.4844
+      },
+      "source": "v3 only; no v2 figure for this quarter yet",
+      "ci_68_low": 0.0734,
+      "ci_68_high": 0.919,
+      "ci_95_low": -0.3317,
+      "ci_95_high": 1.3718,
+      "release_date": "2027-06-02"
+    }
+  ],
+  "vintages": [
+    {
+      "run_date": "2026-11-09",
+      "target_quarter": "2026 Q4",
+      "kind": "forecast",
+      "horizon": "next",
+      "qoq_growth_pct": 0.3878,
+      "v2_qoq_growth_pct": 0.33,
+      "v2_run_date": "2026-11-09",
+      "v3_qoq_growth_pct": 0.4456,
+      "months_with_data": 1,
+      "data_through": "2026-10",
+      "ci_68_low": 0.1939,
+      "ci_68_high": 0.5817,
+      "ci_95_low": -0.0121,
+      "ci_95_high": 0.7877
+    },
+    {
+      "run_date": "2026-11-16",
+      "target_quarter": "2026 Q4",
+      "kind": "forecast",
+      "horizon": "next",
+      "qoq_growth_pct": 0.2525,
+      "v2_qoq_growth_pct": 0.06,
+      "v2_run_date": "2026-11-16",
+      "v3_qoq_growth_pct": 0.4449,
+      "months_with_data": 1,
+      "data_through": "2026-10",
+      "ci_68_low": 0.0586,
+      "ci_68_high": 0.4464,
+      "ci_95_low": -0.1474,
+      "ci_95_high": 0.6524
+    },
+    {
+      "run_date": "2026-11-23",
+      "target_quarter": "2026 Q4",
+      "kind": "forecast",
+      "horizon": "next",
+      "qoq_growth_pct": 0.2866,
+      "v2_qoq_growth_pct": 0.13,
+      "v2_run_date": "2026-11-23",
+      "v3_qoq_growth_pct": 0.4432,
+      "months_with_data": 1,
+      "data_through": "2026-10",
+      "ci_68_low": 0.0927,
+      "ci_68_high": 0.4805,
+      "ci_95_low": -0.1133,
+      "ci_95_high": 0.6865
+    },
+    {
+      "run_date": "2026-11-30",
+      "target_quarter": "2026 Q4",
+      "kind": "forecast",
+      "horizon": "next",
+      "qoq_growth_pct": 0.3003,
+      "v2_qoq_growth_pct": 0.16,
+      "v2_run_date": "2026-11-30",
+      "v3_qoq_growth_pct": 0.4405,
+      "months_with_data": 1,
+      "data_through": "2026-10",
+      "complete_months": [],
+      "ci_68_low": 0.1064,
+      "ci_68_high": 0.4942,
+      "ci_95_low": -0.0996,
+      "ci_95_high": 0.7002
+    },
+    {
+      "run_date": "2026-12-07",
+      "target_quarter": "2026 Q4",
+      "kind": "nowcast",
+      "horizon": "current",
+      "qoq_growth_pct": 0.2112,
+      "v2_qoq_growth_pct": 0.02,
+      "v2_run_date": "2026-12-07",
+      "v3_qoq_growth_pct": 0.4024,
+      "months_with_data": 2,
+      "data_through": "2026-11",
+      "complete_months": [
+        "2026-10"
+      ],
+      "ci_68_low": 0.0673,
+      "ci_68_high": 0.3551,
+      "ci_95_low": -0.1401,
+      "ci_95_high": 0.5625
+    }
+  ],
+  "next_gdp_release_date": "2027-03-03",
+  "bias_correction": {
+    "pp": 0.0775,
+    "n": 8,
+    "window_quarters": 8,
+    "min_quarters": 4,
+    "first_quarter": "2024Q4",
+    "last_quarter": "2026Q3",
+    "basis": "mean of the model's final nowcast minus the ABS first print over the last 8 printed quarters"
+  },
+  "ci_basis": "error band: empirical absolute-error quantiles of the equal-weight v2+v3 average against the ABS's initial estimate, weekly vintages, targets 2022Q4 onward, centred on the point. Not a posterior and not a confidence interval.",
+  "band_pp": {
+    "current": {
+      "p68": 0.1439,
+      "p95": 0.3513,
+      "n": 181,
+      "mae": 0.1291,
+      "bias": 0.0592
+    },
+    "next": {
+      "p68": 0.1939,
+      "p95": 0.3999,
+      "n": 51,
+      "mae": 0.1601,
+      "bias": 0.0975
+    }
+  },
+  "components": {
+    "v2": {
+      "as_of": "2026-12-07",
+      "run_date": "2026-12-07",
+      "schema": "v2-staged-2"
+    },
+    "v3": {
+      "as_of": "2026-12-07",
+      "schema": "v3-preview-3"
+    }
+  },
+  "panel": {
+    "n_series": 14,
+    "n_months": 567,
+    "first_month": "1980-01",
+    "series": [
+      "employment",
+      "unemployment_rate",
+      "job_ads",
+      "aig_pmi",
+      "nab_conditions",
+      "building_approvals",
+      "household_spending",
+      "exports",
+      "imports",
+      "commodity_prices",
+      "cpi",
+      "unit_labour_cost",
+      "gdi",
+      "gdp"
+    ],
+    "deflator_skipped": {}
+  },
+  "diagnostics": {
+    "gdp_global_loading": 0.9284,
+    "collapse_floor": 0.5,
+    "n_gs": 10000,
+    "n_burn": 8000,
+    "seed": 4
+  },
+  "estimate": {
+    "estimated_at": "2026-09-11T03:43:25+00:00",
+    "asof": "2026-09-11",
+    "age_days": 87
+  }
 }

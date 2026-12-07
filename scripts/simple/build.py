@@ -9,6 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import html
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -139,6 +140,10 @@ def build_site(data_dir, output, commit=''):
         perf = read('performance_v3.json', {'errors': []})
     errors = perf.get('errors', [])
     history = read('nowcast_history_combo.json' if combo else 'nowcast_history_v3.json', {'runs': []}).get('runs', [])
+    weekly = [r for r in history if r.get('months_with_data') != 0
+              and isinstance(r.get('qoq_growth_pct'), (int, float))
+              and math.isfinite(r['qoq_growth_pct'])]
+    weekly_quarters = sorted({r['target_quarter'] for r in weekly}, reverse=True)[:2]
     gdp = read('gdp.json', {'series': []})['series']
     as_of = latest.get('as_of') or latest.get('generated_at', '')[:10]
     output.mkdir(parents=True, exist_ok=True)
@@ -214,11 +219,11 @@ def build_site(data_dir, output, commit=''):
         (esc(i['target_quarter']), num(i['qoq_nowcast_pct']), num(i['qoq_actual_pct']), num(i['qoq_error_pp'])) for i in errors], 'track-record'))
     parts.append('<h3>Weekly nowcasts</h3><p>Growth (%); 68% and 95% '
                  + ('historical error bands.' if combo else 'model probability bands.') + '</p>')
-    for q in dict.fromkeys(i['target_quarter'] for i in history):
+    for q in weekly_quarters:
         parts.append('<h4>'+esc(q)+'</h4>')
         parts.append(table(['Date', 'Growth %', '68% band', '95% band'], [
             (i['run_date'], num(i['qoq_growth_pct']), num(i['ci_68_low'])+' to '+num(i['ci_68_high']),
-             num(i['ci_95_low'])+' to '+num(i['ci_95_high'])) for i in history if i['target_quarter'] == q], 'weekly-'+q.replace(' ', '')))
+             num(i['ci_95_low'])+' to '+num(i['ci_95_high'])) for i in sorted(weekly, key=lambda row: row['run_date'], reverse=True) if i['target_quarter'] == q], 'weekly-'+q.replace(' ', '')))
     parts.append('<h3>GDP observations</h3><p>Chain-volume $m. Growth: quarterly and annual (%). '
                  'Revised observations; track record above uses first releases. - = unavailable.</p>')
     parts.append(table(['Quarter', '$m', 'Quarter %', 'Year %'], [
@@ -243,7 +248,7 @@ def build_site(data_dir, output, commit=''):
     (output/'index.html').write_text(''.join(parts))
     return {'as_of': as_of, 'commit': commit, 'combo': combo, 'source_files': fingerprints,
             'series': len(indicators), 'observations': observations, 'gdp_rows': len(gdp),
-            'weekly_rows': len(history), 'track_record_rows': len(errors), 'yoy': yoy, 'charts': geometry}
+            'weekly_rows': sum(i['target_quarter'] in weekly_quarters for i in weekly), 'track_record_rows': len(errors), 'yoy': yoy, 'charts': geometry}
 
 
 if __name__ == '__main__':

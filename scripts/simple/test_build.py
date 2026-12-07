@@ -88,7 +88,14 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.parsed.tables['estimates'][2],['Growth y/y']+expected)
         self.assertEqual(len(self.parsed.tables['track-record'])-1,len(self.read('performance_combo.json')['errors']))
         self.assertEqual(len(self.parsed.tables['gdp-history'])-1,len(gdp))
-        self.assertEqual(sum(len(t)-1 for name,t in self.parsed.tables.items() if name.startswith('weekly-')),len(self.read('nowcast_history_combo.json')['runs']))
+        runs = [r for r in self.read('nowcast_history_combo.json')['runs']
+                if r.get('months_with_data') != 0]
+        quarters = sorted({r['target_quarter'] for r in runs}, reverse=True)[:2]
+        self.assertEqual([name for name in self.parsed.tables if name.startswith('weekly-')],
+                         ['weekly-'+q.replace(' ', '') for q in quarters])
+        self.assertEqual(result['weekly_rows'], sum(r['target_quarter'] in quarters for r in runs))
+        self.assertEqual(sum(len(t)-1 for name,t in self.parsed.tables.items() if name.startswith('weekly-')),
+                         result['weekly_rows'])
         self.assertGreater(result['observations'],1900)
         self.assert_blank_future(result)
     def use_pre_rollover(self):

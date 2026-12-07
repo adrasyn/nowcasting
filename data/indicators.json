@@ -8498,9 +8498,7 @@
       ],
       "last_release_date": "2026-12-01",
       "next_release_estimate": "2026-12-08",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "bus_conf",
@@ -11084,9 +11082,7 @@
       ],
       "last_release_date": "2026-12-03",
       "next_release_estimate": "2027-01-11",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "services_exp",
@@ -11526,9 +11522,7 @@
       ],
       "last_release_date": "2026-12-02",
       "next_release_estimate": "2027-03-02",
-      "updated_this_run": true,
-      "prev_period": "2026-06",
-      "latest_period": "2026-09"
+      "updated_this_run": false
     },
     {
       "id": "goods_imp",
@@ -12828,9 +12822,7 @@
       ],
       "last_release_date": "2026-12-03",
       "next_release_estimate": "2027-01-11",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
-      "latest_period": "2026-10"
+      "updated_this_run": false
     },
     {
       "id": "services_imp",
@@ -13270,9 +13262,7 @@
       ],
       "last_release_date": "2026-12-02",
       "next_release_estimate": "2027-03-02",
-      "updated_this_run": true,
-      "prev_period": "2026-06",
-      "latest_period": "2026-09"
+      "updated_this_run": false
     }
   ]
 }

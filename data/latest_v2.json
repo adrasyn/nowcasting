@@ -581,64 +581,10 @@
     "nowcast_delta_pp": -0.14,
     "series": [
       {
-        "id": "export",
-        "name": "Exports",
+        "id": "anz_ads",
+        "name": "Job ads",
         "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "building_app",
-        "name": "Building approvals",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "fcmygbag3",
-        "name": "3yr govt bond yield",
-        "prev_period": "2026-10",
         "latest_period": "2026-11"
-      },
-      {
-        "id": "fcmygbag5",
-        "name": "5yr govt bond yield",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "fcmygbag10",
-        "name": "10yr govt bond yield",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "scrigbag3",
-        "name": "3yr yield spread",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "scrigbag5",
-        "name": "5yr yield spread",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "scrigbag10",
-        "name": "10yr yield spread",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "firmmbab90",
-        "name": "Bank bill rate",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "credit_card",
-        "name": "Credit card spending",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
       }
     ]
   }

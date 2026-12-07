@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:13:05Z",
+  "generated_at": "2026-12-07T04:30:59Z",
   "target_quarter": "2026 Q4",
   "data_through": "2026-12",
   "next_gdp_release_date": "2027-03-03",
@@ -20,38 +20,7 @@
   },
   "data_updates": {
     "run_date": "2026-12-07",
-    "nowcast_delta_pp": null,
-    "series": [
-      {
-        "id": "building_approvals",
-        "name": "Building Approvals",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "goods_exp",
-        "name": "Goods Exports",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "services_exp",
-        "name": "Services Exports",
-        "prev_period": "2026-06",
-        "latest_period": "2026-09"
-      },
-      {
-        "id": "goods_imp",
-        "name": "Goods Imports",
-        "prev_period": "2026-09",
-        "latest_period": "2026-10"
-      },
-      {
-        "id": "services_imp",
-        "name": "Services Imports",
-        "prev_period": "2026-06",
-        "latest_period": "2026-09"
-      }
-    ]
+    "nowcast_delta_pp": 0,
+    "series": []
   }
 }

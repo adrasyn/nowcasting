@@ -25,6 +25,15 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn('run_id: context.runId, name', lookup)
         self.assertIn('a.id === artifactId && a.name === name && !a.expired', lookup)
 
+    def test_paired_refresh_cannot_be_evicted_or_published_halfway(self):
+        for name in ["nowcast-weekly.yml", "nowcast-v3-weekly.yml", "nowcast-v3-estimate.yml"]:
+            workflow = (ROOT/".github/workflows"/name).read_text()
+            self.assertIn("group: nowcast-weekly\n  queue: max", workflow)
+            self.assertIn("cancel-in-progress: false", workflow)
+        deploy = (ROOT/".github/workflows/deploy.yml").read_text()
+        self.assertIn('anchor.get("value") == actual["value"]', deploy)
+        self.assertIn("steps.model_gate.outputs.ready == 'true'", deploy)
+
     def test_model_dispatches_are_unchanged(self):
         for name in ['nowcast-weekly.yml', 'nowcast-v3-weekly.yml']:
             self.assertIn('gh workflow run deploy.yml --ref main', (ROOT/'.github/workflows'/name).read_text())

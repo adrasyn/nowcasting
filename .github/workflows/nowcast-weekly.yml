@@ -40,6 +40,7 @@ permissions:
 
 concurrency:
   group: nowcast-weekly
+  queue: max  # Do not evict a paired model job when a probe queues.
   cancel-in-progress: false
 
 jobs:

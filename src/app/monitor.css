@@ -636,10 +636,10 @@
   font-size: 11px;
   font-weight: 500;
   color: var(--teal);
-  margin: 12px 0 5px;
+  margin: 0 0 5px;
 }
-.nowcast-monitor .weekly-label:first-child {
-  margin-top: 0;
+.nowcast-monitor #weekly-tables > div + div {
+  margin-top: 20px;
 }
 .nowcast-monitor .accuracy {
   display: grid;
@@ -1822,9 +1822,6 @@
 }
 .nowcast-monitor .estimate-number {
   font-size: clamp(40px, 4.15vw, 60px);
-}
-.nowcast-monitor .weekly-label {
-  margin-top: 12px;
 }
 .nowcast-monitor .table-scroll {
   max-width: 100%;

@@ -13,6 +13,7 @@ import {
   quarterIndex,
   quarterLabel,
   quarterMonths,
+  recentWeeklyRuns,
   signed,
 } from "@/lib/monitor";
 import {
@@ -401,7 +402,8 @@ function GdpHistory({ view: v }: { view: MonitorView }) {
     </div>
   );
 }
-function WeeklyHistory({ rows }: { rows: V3Vintage[] }) {
+function WeeklyHistory({ history }: { history: V3Vintage[] }) {
+  const rows = recentWeeklyRuns(history);
   const quarters = [...new Set(rows.map((r) => r.target_quarter))];
   return (
     <div id="weekly-tables">
@@ -548,9 +550,9 @@ function Methodology({ view: v }: { view: MonitorView }) {
             Updated dates are recorded source release dates; Checked dates are
             source retrieval dates, not publication dates. Next-release dates
             are estimates. Observation periods are shown separately. The
-            indicator panel, scores and full weekly archive follow the selected
-            model; a missing section is reported rather than borrowed from
-            another model.
+            indicator panel, scores and weekly estimates follow the selected
+            model. The weekly tables show the latest two quarters with published
+            estimates. Older estimates are in the data archive.
           </p>
           <p>
             <a href="https://github.com/adrasyn/nowcasting/tree/main/docs">
@@ -684,7 +686,7 @@ export default function Monitor({
             <div className="history-heading">
               <h3 id="weekly-title">Weekly nowcasts</h3>
             </div>
-            <WeeklyHistory rows={v.history} />
+            <WeeklyHistory history={v.history} />
           </section>
           <section className="record" aria-labelledby="record-title">
             <div className="history-heading">

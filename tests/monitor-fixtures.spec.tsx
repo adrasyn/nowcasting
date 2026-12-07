@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { test, expect } from "@playwright/test";
 import { fixturePath } from "./fixtures/path";
 import { fixtureViews } from "./fixtures/monitor";
-import { percentage } from "../src/lib/monitor";
+import { percentage, recentWeeklyRuns } from "../src/lib/monitor";
 // Real payload shape, changed only in isolated test memory. These fixtures are
 // never put in data/ or exported by the application. SSR checks cover all text,
 // tables and chart geometry; the live-data browser tests cover hydration/actions.
@@ -133,7 +133,7 @@ for (const [name, v] of Object.entries(fixtureViews()))
     if (name === "refused") {
       await expect(page.locator(".data-warning")).toContainText("Test refusal");
       expect(await page.locator("#weekly-tables tbody tr").count()).toBe(
-        v.history.length,
+        recentWeeklyRuns(v.history).length,
       );
     }
     expect(errors).toEqual([]);

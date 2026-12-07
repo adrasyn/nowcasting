@@ -4,6 +4,7 @@ import { loadDashboardData } from "./data";
 import {
   archiveRuns,
   buildMonitorView,
+  recentWeeklyRuns,
   releaseFor,
   shiftQuarter,
 } from "./monitor";
@@ -146,6 +147,17 @@ describe("production monitor data contract", () => {
     expect(v.current.delta).toBeCloseTo(0.53 - 0.4377);
     expect(v.history).toHaveLength(7);
     expect(archiveRuns(v.history, [v.history[0]])).toHaveLength(7);
+  });
+  it("rolls weekly history forward only when the next quarter has an estimate with data", () => {
+    const seed = fixtureViews().weekly.history[0];
+    const rows = ["2026 Q3", "2026 Q2", "2026 Q4", "2027 Q1"].map((target_quarter, i) => ({
+      ...seed, target_quarter, months_with_data: i === 3 ? 0 : 1,
+    }));
+    const quarters = () => recentWeeklyRuns(rows).map((r) => r.target_quarter);
+    expect(quarters()).toEqual(["2026 Q4", "2026 Q3"]);
+    rows[3].months_with_data = 1;
+    expect(quarters()).toEqual(["2027 Q1", "2026 Q4"]);
+    expect(rows).toHaveLength(4);
   });
   it("sorts the displayed date, keeping ANZ checked provenance and provisional observation intact", () => {
     const d = fresh(),

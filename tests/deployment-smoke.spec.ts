@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import type { Page } from "@playwright/test";
 import { loadDashboardData } from "../src/lib/data";
-import { buildMonitorView, percentage } from "../src/lib/monitor";
+import { buildMonitorView, recentWeeklyRuns, percentage } from "../src/lib/monitor";
 
 const data = loadDashboardData(), view = buildMonitorView(data);
 const commit = process.env.NOWCAST_EXPECTED_COMMIT ??
@@ -20,17 +20,30 @@ async function estimates(page: Page) {
     await expect(card).toHaveAttribute("data-state", h.state);
   }
 }
+async function weeklyHistory(page: Page) {
+  const weekly = recentWeeklyRuns(view.history);
+  await expect(page.locator("#weekly-tables tbody tr")).toHaveCount(weekly.length);
+  expect(await page.locator("[data-history-quarter]").evaluateAll(
+    tables => tables.map(table => table.getAttribute("data-history-quarter")),
+  )).toEqual([...new Set(weekly.map(row => row.target_quarter))]);
+  if (await page.locator(".weekly-label").count() === 2) {
+    expect(await page.locator(".weekly-label").nth(1).evaluate(label => {
+      const previous = label.parentElement!.previousElementSibling!;
+      return label.getBoundingClientRect().top - previous.getBoundingClientRect().bottom;
+    })).toBeGreaterThanOrEqual(16);
+  }
+}
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
-test("publish: exact candidate, current estimates and complete history", async ({ page }) => {
+test("publish: exact candidate, current estimates and recent weekly history", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   expect((await page.goto("/"))?.status()).toBe(200);
   await identity(page);
   await estimates(page);
   await expect(page.locator(".series-row")).toHaveCount(inputs.length);
-  await expect(page.locator("#weekly-tables tbody tr")).toHaveCount(view.history.length);
+  await weeklyHistory(page);
   await expect(page.locator("#record-table tbody tr")).toHaveCount(view.performance?.errors.length ?? 0);
 });
 
@@ -109,6 +122,6 @@ test("publish: no-JavaScript estimates and history remain complete", async ({ br
   await identity(page);
   await estimates(page);
   await expect(page.locator(".series-row")).toHaveCount(inputs.length);
-  await expect(page.locator("#weekly-tables tbody tr")).toHaveCount(view.history.length);
+  await weeklyHistory(page);
   await page.close();
 });

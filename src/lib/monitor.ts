@@ -152,6 +152,12 @@ export function archiveRuns(
       b.run_date.localeCompare(a.run_date),
   );
 }
+// The display rolls forward only when the archive has an estimate with data.
+export function recentWeeklyRuns(history: V3Vintage[]): V3Vintage[] {
+  const runs = archiveRuns(history, []).filter((r) => r.months_with_data !== 0);
+  const quarters = new Set([...new Set(runs.map((r) => r.target_quarter))].slice(0, 2));
+  return runs.filter((r) => quarters.has(r.target_quarter));
+}
 export function horizonRuns(
   history: V3Vintage[],
   quarter: string | null,

@@ -2,10 +2,9 @@ import { test, expect } from "@playwright/test";
 import combo from "../data/latest_combo.json";
 import comboIndicators from "../data/indicators_combo.json";
 import v2Indicators from "../data/indicators_v2.json";
-import history from "../data/nowcast_history_combo.json";
 import performance from "../data/performance_combo.json";
 import { loadDashboardData } from "../src/lib/data";
-import { buildMonitorView, percentage, monthLabel } from "../src/lib/monitor";
+import { buildMonitorView, recentWeeklyRuns, percentage, monthLabel } from "../src/lib/monitor";
 import {
   indicatorChart,
   latestValue,
@@ -15,7 +14,7 @@ import {
 import { compareDisplayedUpdates } from "../src/lib/monitor/indicatorDates.mjs";
 import type { Indicator } from "../src/lib/types";
 const view = buildMonitorView(loadDashboardData());
-test("homepage publishes current real data, complete history, inline methodology and exact values", async ({
+test("homepage publishes current real data, recent weekly history, inline methodology and exact values", async ({
   page,
 }) => {
   await page.goto("/");
@@ -31,7 +30,7 @@ test("homepage publishes current real data, complete history, inline methodology
     comboIndicators.indicators.length,
   );
   await expect(page.locator("#weekly-tables tbody tr")).toHaveCount(
-    history.runs.length,
+    recentWeeklyRuns(view.history).length,
   );
   await expect(page.locator("#record-table tbody tr")).toHaveCount(
     performance.errors.length,

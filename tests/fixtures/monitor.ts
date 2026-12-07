@@ -10,6 +10,7 @@ export function fixtureData() {
     as_of: "2026-11-16",
     generated_at: "2026-11-16T10:00:00Z",
     target_quarter: "2026 Q3",
+    prev_level: undefined,
     horizons: [
       {
         ...h("2026 Q3", "nowcast", 0.4377, "2026-12-02"),

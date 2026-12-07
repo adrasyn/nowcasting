@@ -498,6 +498,9 @@ def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES) -> Vintage:
     """Retrieve every registered series and every deflator tier. Networked."""
     series = {s.key: _with_retries(s.key, lambda s=s: _fetch_one(s)) for s in sources}
     release_dates = {}
+    ads_meta = Path(__file__).resolve().parents[3] / "nowcasting_v2" / "data_raw" / "anz_ads.releases.json"
+    if "job_ads" in series and ads_meta.exists():
+        release_dates["job_ads"] = json.loads(ads_meta.read_text())["first_released"]
     trade = set(series) & {"exports", "imports"}
     if trade:
         month, issued = _with_retries("trade release date", fetch_trade_release)

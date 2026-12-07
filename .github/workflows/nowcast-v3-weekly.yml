@@ -7,24 +7,15 @@ name: Weekly Nowcast (v3)
 # once a quarter. The split is the NY Fed's own cadence.
 #
 # SEPARATE WORKFLOW FROM THE R PIPELINE, NOT A JOB INSIDE IT. That one runs on
-# windows-latest for rtools; this is Python on Linux. Keeping them apart means a
-# v3 failure cannot take down the published v2 nowcast, which is what the
-# homepage still serves.
+# windows-latest for rtools; this is Python on Linux. The R job dispatches
+# this workflow only after it commits the matching v2 vintage.
+# This workflow is the publication point for the combined headline.
 #
 # SHARED CONCURRENCY GROUP WITH THE R PIPELINE. Both workflows commit to main.
 # Without this they can interleave and one loses its rebase — the exact failure
 # that took the site offline for three weeks in August.
 
 on:
-  schedule:
-    # 20:30 UTC SUNDAY = 06:30 AEST Monday (07:30 AEDT during daylight saving),
-    # an hour and a half after the R pipeline starts, so the two rarely queue
-    # behind each other even though the group would serialise them if they did.
-    # This job takes about 40 minutes, so the combination -- the figure the
-    # homepage publishes -- is live by roughly 07:15 AEST / 08:15 AEDT, which
-    # leaves margin for GitHub's habitual cron delay and still lands the whole
-    # sequence before 9 am Sydney.
-    - cron: "30 20 * * 0"
   workflow_dispatch:
     inputs:
       final_day:
@@ -239,6 +230,15 @@ jobs:
         run: |
           echo "::error::record_first_print.py failed; the nowcast ran on the misses file as it stood and the job is failed so someone looks"
           exit 1
+
+      - name: Alert when no combined estimate could publish
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path("../data/latest_combo.json").read_text())
+          if d["status"] != "ok":
+              raise SystemExit(f"Combination refused: {d.get('refusal_detail') or d.get('refusal_reason')}")
+          PY
 
       - name: Alert on failure
         if: failure()

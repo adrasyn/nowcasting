@@ -162,6 +162,11 @@ def build_site(data_dir, output, commit=''):
     a = next((h for h in horizons if h['kind'] == 'nowcast'), None)
     b = next((h for h in horizons if h['kind'] == 'forecast'), None)
     yoy = []
+    anchor = latest.get('prev_level') or {}
+    # A release can re-reference every chain-volume level. Never divide a
+    # model level by an actual on a different basis.
+    same_basis = any(row['quarter'] == anchor.get('quarter') and
+                     row['value'] == anchor.get('value') for row in gdp)
     if a:
         shown = [a] + ([b] if b else [])
         level = a.get('gdp_chain_volume_millions')
@@ -169,7 +174,7 @@ def build_site(data_dir, output, commit=''):
         # Match the live next-quarter component: a zero-month trend anchor is not
         # published as an observed-data forecast. Retain its quarter and coverage.
         has_data = [h is a or h.get('months_with_data') != 0 for h in shown]
-        yoy = [year_on_year(h, lv, gdp) if ready else None for h, lv, ready in zip(shown, levels, has_data)]
+        yoy = [year_on_year(h, lv, gdp) if ready and same_basis else None for h, lv, ready in zip(shown, levels, has_data)]
         pct = lambda x: fixed(x)+'%' if x is not None else '-'
         rows = [['Growth q/q'] + [pct(h['qoq_growth_pct']) if ready else 'No data' for h, ready in zip(shown, has_data)], ['Growth y/y'] + [pct(v) for v in yoy]]
         for n in [68, 95]:
@@ -179,7 +184,9 @@ def build_site(data_dir, output, commit=''):
             else '—' for h in shown],
                  ['ABS release'] + [date(h.get('release_date') or (latest.get('next_gdp_release_date') if h is a else None)) for h in shown]]
         parts.append(table([''] + [quarter(h['quarter'])+'\n'+h['kind'] for h in shown], rows, 'estimates'))
-        if b and b.get('months_with_data') != 0:
+        if not same_basis:
+            parts.append('<p>Year-on-year growth unavailable: the estimate and ABS levels are from different releases.</p>')
+        if b and same_basis and b.get('months_with_data') != 0:
             parts.append(f"<p>{b['quarter'].split()[1]} y/y uses {a['quarter'].split()[1]}'s nowcast.</p>")
     else:
         parts.append('<p>No nowcast published. '+esc(latest.get('refusal_detail') or latest.get('refusal_reason') or 'Estimate unavailable.')+'</p>')

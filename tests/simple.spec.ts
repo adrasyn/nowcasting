@@ -12,10 +12,17 @@ test("/simple is current static HTML, with only its two GIF requests", async ({ 
   expect(response?.status()).toBe(200);
   const html = await response!.text();
   expect(html).not.toMatch(/<script|<style|<svg|_next\//);
-  expect(requests.sort()).toEqual(["/simple/", "/simple/nowcast.gif", "/simple/record.gif"]);
+  const gifs = [...html.matchAll(/<img[^>]+src="(\/simple\/[^"?]+\.gif)/g)]
+    .map((match) => match[1]);
+  expect(requests.sort()).toEqual(["/simple/", ...gifs].sort());
   await expect(page.getByRole("heading", { name: "Australian GDP nowcast", exact: true })).toBeVisible();
   const nowcast = latest.horizons.find((h: { kind: string }) => h.kind === "nowcast");
-  await expect(page.locator("#estimates")).toContainText(`${nowcast.qoq_growth_pct.toFixed(2)}%`);
+  if (latest.status === "ok") {
+    await expect(page.locator("#estimates")).toContainText(`${nowcast.qoq_growth_pct.toFixed(2)}%`);
+  } else {
+    expect(gifs).not.toContain("/simple/nowcast.gif");
+    await expect(page.getByText(/No nowcast published/)).toBeVisible();
+  }
   expect(await page.locator("pre").count()).toBe(indicators.indicators.length);
   const anz = page.locator("#latest-indicators tr").filter({ hasText: "Consumer confidence (ANZ)" });
   const source = indicators.indicators.find((i: { id: string }) => i.id === "anz_sent");

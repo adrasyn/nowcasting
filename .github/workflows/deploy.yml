@@ -77,7 +77,8 @@ jobs:
           mkdir -p ci-artifact/fixtures
           npm test
           python -m unittest discover -s scripts/simple -p 'test_*.py'
-          python -m unittest discover -s nowcasting_v2/scrapers -p 'test_anz_monthly.py'
+          python -m pip install openpyxl==3.1.5
+          python -m unittest discover -s nowcasting_v2/scrapers -p 'test_anz*.py'
           python -m unittest discover -s scripts/ci -p 'test_*.py'
       - name: Build this candidate once
         run: npm run build

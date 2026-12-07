@@ -3,16 +3,10 @@ name: Weekly Nowcast
 on:
   schedule:
     # 19:00 UTC SUNDAY = 05:00 AEST Monday (06:00 AEDT during daylight saving).
-    # The whole Monday sequence -- this job, the v3 job at 20:30 UTC, the
-    # combination and the deploy -- has to be finished before 9 am Sydney, so
-    # the v2 half starts first and the v3 half follows it. The run is Sunday in
-    # UTC and Monday in Sydney, which is why the job sets TZ below: R's
-    # Sys.Date() has to see the Monday or emit_v2_json.R computes last week's
-    # vintage.
-    # It no longer waits behind Monday's 11:30 AEST ABS release window: those
-    # drops are picked up by the following week's run, and a published figure
-    # before the working day starts is worth more than half a day of freshness.
+    # The R workflow dispatches v3 after v2 commits; only that paired run
+    # deploys the headline. Sydney afternoon catches late ANZ releases.
     - cron: "0 19 * * 0"
+    - cron: "17 4 * * 1"
     # Tuesday 21:00 UTC in Mar/Jun/Sep/Dec — gated below so it only actually runs
     # when tomorrow is the first Wednesday of the month (i.e. the ABS GDP release day).
     - cron: "0 21 * 3,6,9,12 2"
@@ -20,6 +14,9 @@ on:
     # 16:17 AEDT), after the ABS morning releases. Most gates are no-ops.
     - cron: "17 5 * 3,6,9,12 *"
     - cron: "17 5 28-31 2,5,8,11 *"
+  push:
+    branches: [main]
+    paths: ['nowcasting_v2/data_raw/anz_ads.releases.json']
   workflow_dispatch:
     inputs:
       finalize:
@@ -54,18 +51,36 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.check.outputs.run }}
+      survey: ${{ steps.check.outputs.survey }}
       final_day: ${{ steps.check.outputs.final_day }}
     steps:
       - uses: actions/checkout@v5
-        if: startsWith(github.event.schedule, '17 5 ') || inputs.finalize
+        if: startsWith(github.event.schedule, '17 5 ') || inputs.finalize || github.event.schedule == '17 4 * * 1'
       - id: check
         shell: bash
         env:
+          EVENT: ${{ github.event_name }}
           TRIGGER_SCHEDULE: ${{ github.event.schedule }}
           FINAL_RETRY: ${{ inputs.finalize }}
           REPLAY_AS_OF: ${{ inputs.replay_as_of }}
           REPLAY_DATA_REF: ${{ inputs.replay_data_ref }}
         run: |
+          if [[ "$EVENT" == push && "$(TZ=Australia/Sydney date +%u)" != 1 ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$TRIGGER_SCHEDULE" == "17 4 * * 1" ]]; then
+            python -m pip install openpyxl==3.1.5
+            python nowcasting_v2/scrapers/anz_job_ads.py
+            if git diff --quiet -- nowcasting_v2/data_raw/anz_ads.releases.json &&
+               [ -z "$(git ls-files --others --exclude-standard nowcasting_v2/data_raw/anz_ads.releases.json)" ]; then
+              echo "run=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=true" >> "$GITHUB_OUTPUT"
+              echo "survey=true" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           if [[ "$TRIGGER_SCHEDULE" == "17 5 "* || "$FINAL_RETRY" == "true" ]]; then
             if [[ -n "$REPLAY_AS_OF" || -n "$REPLAY_DATA_REF" ]]; then
               echo "::error::A replay cannot certify a final estimate."
@@ -111,6 +126,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Refresh published ANZ Job Ads
+        if: inputs.replay_as_of == '' && needs.gate.outputs.final_day == '' && github.event.schedule != '0 21 * 3,6,9,12 2'
+        # Keep the previous input if the source is down; the model freshness
+        # guard remains authoritative. The afternoon probe alerts on failure.
+        continue-on-error: ${{ needs.gate.outputs.survey != 'true' }}
+        run: |
+          python -m pip install openpyxl==3.1.5 tzdata
+          python nowcasting_v2/scrapers/anz_job_ads.py
 
       - name: Validate replay request
         env:
@@ -346,8 +370,17 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Trigger deploy
-        if: success() && steps.commit.outputs.changed == 'true' && needs.gate.outputs.final_day == ''
+      - name: Publish the paired Monday vintage through v3
+        if: success() && steps.v2.outcome == 'success' && needs.gate.outputs.final_day == '' && inputs.replay_as_of == '' && github.event.schedule != '0 21 * 3,6,9,12 2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(date +%u)" = 1 ]; then
+            gh workflow run nowcast-v3-weekly.yml --ref main
+          fi
+
+      - name: Deploy an explicit replay
+        if: success() && steps.commit.outputs.changed == 'true' && inputs.replay_as_of != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main

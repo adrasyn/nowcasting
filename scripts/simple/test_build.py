@@ -80,7 +80,11 @@ class BuildTests(unittest.TestCase):
         a,b = latest['horizons']; levels = {r['quarter']:r['value'] for r in gdp}
         expected=[]
         for h,level in [(a,a['gdp_chain_volume_millions']),(b,a['gdp_chain_volume_millions']*(1+b['qoq_growth_pct']/100))]:
-            year,q=h['quarter'].split(); expected.append(f"{(level/levels[f'{int(year)-1} {q}']-1)*100:.2f}%")
+            if h['kind'] == 'forecast' and h.get('months_with_data') == 0:
+                expected.append('-')
+            else:
+                year,q=h['quarter'].split()
+                expected.append(f"{(level/levels[f'{int(year)-1} {q}']-1)*100:.2f}%")
         self.assertEqual(self.parsed.tables['estimates'][2],['Growth y/y']+expected)
         self.assertEqual(len(self.parsed.tables['track-record'])-1,len(self.read('performance_combo.json')['errors']))
         self.assertEqual(len(self.parsed.tables['gdp-history'])-1,len(gdp))
@@ -141,9 +145,11 @@ class BuildTests(unittest.TestCase):
     def test_no_data_forecast_is_withheld_like_main_page(self):
         self.use_pre_rollover()
         c=self.read('latest_combo.json'); c['horizons'][1]['months_with_data']=0
-        self.write('latest_combo.json',c); self.generate()
+        self.write('latest_combo.json',c); result = self.generate()
         self.assertEqual(self.parsed.tables['estimates'][1][-1],'No data')
         self.assertEqual(self.parsed.tables['estimates'][2][-1],'-')
+        self.assertIsNotNone(result['yoy'][0])
+        self.assertIsNone(result['yoy'][1])
         self.assertNotIn('y/y uses',self.html)
 
     def test_refusal_removes_old_nowcast_and_image(self):

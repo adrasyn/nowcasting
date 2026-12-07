@@ -1,21 +1,21 @@
 {
-  "mae_millions": 1962,
-  "mae_pct": 0.28,
-  "bias_millions": 1962,
-  "bias_pct": 0.28,
+  "mae_millions": 16895,
+  "mae_pct": 2.35,
+  "bias_millions": -16895,
+  "bias_pct": -2.35,
   "rba_comparison": {
     "n": 1,
-    "avg_edge_pp": -0.04
+    "avg_edge_pp": 2.42
   },
   "errors": [
     {
       "target_quarter": "2026 Q1",
       "final_nowcast": 699137,
-      "actual": 696539,
-      "error_millions": 2598,
-      "error_pct": 0.37,
-      "yoy_nowcast": 2.89,
-      "yoy_actual": 2.5,
+      "actual": 714740,
+      "error_millions": -15603,
+      "error_pct": -2.18,
+      "yoy_nowcast": 0.1,
+      "yoy_actual": 2.33,
       "yoy_rba": null,
       "somp_release": null,
       "edge_pp": null
@@ -23,14 +23,26 @@
     {
       "target_quarter": "2026 Q2",
       "final_nowcast": 700788,
-      "actual": 699461,
-      "error_millions": 1327,
-      "error_pct": 0.19,
-      "yoy_nowcast": 2.33,
-      "yoy_actual": 2.14,
+      "actual": 718443,
+      "error_millions": -17655,
+      "error_pct": -2.46,
+      "yoy_nowcast": -0.52,
+      "yoy_actual": 1.99,
       "yoy_rba": 1.9,
       "somp_release": "2026-05",
-      "edge_pp": -0.04
+      "edge_pp": 2.42
+    },
+    {
+      "target_quarter": "2026 Q3",
+      "final_nowcast": 703440,
+      "actual": 720867,
+      "error_millions": -17427,
+      "error_pct": -2.42,
+      "yoy_nowcast": -0.55,
+      "yoy_actual": 1.91,
+      "yoy_rba": null,
+      "somp_release": null,
+      "edge_pp": null
     }
   ]
 }

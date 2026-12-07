@@ -1606,8 +1606,8 @@
       ],
       "last_release_date": "2026-11-30",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
+      "updated_this_run": false,
+      "prev_period": "2026-10",
       "latest_period": "2026-10"
     },
     {
@@ -1619,27 +1619,27 @@
       "series": [
         {
           "date": "2022-05",
-          "value": 51319.0
+          "value": 51286.0
         },
         {
           "date": "2022-06",
-          "value": 55121.0
+          "value": 55154.0
         },
         {
           "date": "2022-07",
-          "value": 49080.0
+          "value": 49086.0
         },
         {
           "date": "2022-08",
-          "value": 50810.0
+          "value": 50852.0
         },
         {
           "date": "2022-09",
-          "value": 53782.0
+          "value": 53800.0
         },
         {
           "date": "2022-10",
-          "value": 52550.0
+          "value": 52540.0
         },
         {
           "date": "2022-11",
@@ -1647,11 +1647,11 @@
         },
         {
           "date": "2022-12",
-          "value": 48971.0
+          "value": 48959.0
         },
         {
           "date": "2023-01",
-          "value": 49595.0
+          "value": 49576.0
         },
         {
           "date": "2023-02",
@@ -1659,51 +1659,51 @@
         },
         {
           "date": "2023-03",
-          "value": 49988.0
+          "value": 49962.0
         },
         {
           "date": "2023-04",
-          "value": 45923.0
+          "value": 45920.0
         },
         {
           "date": "2023-05",
-          "value": 47186.0
+          "value": 47163.0
         },
         {
           "date": "2023-06",
-          "value": 44989.0
+          "value": 45019.0
         },
         {
           "date": "2023-07",
-          "value": 44513.0
+          "value": 44487.0
         },
         {
           "date": "2023-08",
-          "value": 46799.0
+          "value": 46853.0
         },
         {
           "date": "2023-09",
-          "value": 45177.0
+          "value": 45204.0
         },
         {
           "date": "2023-10",
-          "value": 46202.0
+          "value": 46233.0
         },
         {
           "date": "2023-11",
-          "value": 45687.0
+          "value": 45672.0
         },
         {
           "date": "2023-12",
-          "value": 44640.0
+          "value": 44620.0
         },
         {
           "date": "2024-01",
-          "value": 45471.0
+          "value": 45460.0
         },
         {
           "date": "2024-02",
-          "value": 45673.0
+          "value": 45678.0
         },
         {
           "date": "2024-03",
@@ -1711,130 +1711,134 @@
         },
         {
           "date": "2024-04",
-          "value": 42732.0
+          "value": 42680.0
         },
         {
           "date": "2024-05",
-          "value": 43092.0
+          "value": 43068.0
         },
         {
           "date": "2024-06",
-          "value": 42912.0
+          "value": 42988.0
         },
         {
           "date": "2024-07",
-          "value": 42917.0
+          "value": 42894.0
         },
         {
           "date": "2024-08",
-          "value": 42902.0
+          "value": 42928.0
         },
         {
           "date": "2024-09",
-          "value": 40220.0
+          "value": 40194.0
         },
         {
           "date": "2024-10",
-          "value": 41174.0
-        },
-        {
-          "date": "2024-11",
-          "value": 42730.0
-        },
-        {
-          "date": "2024-12",
-          "value": 42693.0
-        },
-        {
-          "date": "2025-01",
-          "value": 43537.0
-        },
-        {
-          "date": "2025-02",
-          "value": 41984.0
-        },
-        {
-          "date": "2025-03",
-          "value": 45035.0
-        },
-        {
-          "date": "2025-04",
-          "value": 42938.0
-        },
-        {
-          "date": "2025-05",
-          "value": 42017.0
-        },
-        {
-          "date": "2025-06",
-          "value": 44129.0
-        },
-        {
-          "date": "2025-07",
-          "value": 45251.0
-        },
-        {
-          "date": "2025-08",
           "value": 41258.0
         },
         {
+          "date": "2024-11",
+          "value": 42712.0
+        },
+        {
+          "date": "2024-12",
+          "value": 42647.0
+        },
+        {
+          "date": "2025-01",
+          "value": 43519.0
+        },
+        {
+          "date": "2025-02",
+          "value": 42002.0
+        },
+        {
+          "date": "2025-03",
+          "value": 45011.0
+        },
+        {
+          "date": "2025-04",
+          "value": 42945.0
+        },
+        {
+          "date": "2025-05",
+          "value": 41978.0
+        },
+        {
+          "date": "2025-06",
+          "value": 44154.0
+        },
+        {
+          "date": "2025-07",
+          "value": 45252.0
+        },
+        {
+          "date": "2025-08",
+          "value": 41294.0
+        },
+        {
           "date": "2025-09",
-          "value": 43869.0
+          "value": 43829.0
         },
         {
           "date": "2025-10",
-          "value": 45767.0
+          "value": 45880.0
         },
         {
           "date": "2025-11",
-          "value": 44042.0
+          "value": 44051.0
         },
         {
           "date": "2025-12",
-          "value": 44201.0
+          "value": 44161.0
         },
         {
           "date": "2026-01",
-          "value": 43680.0
+          "value": 43649.0
         },
         {
           "date": "2026-02",
-          "value": 45265.0
+          "value": 45286.0
         },
         {
           "date": "2026-03",
-          "value": 43418.0
+          "value": 43417.0
         },
         {
           "date": "2026-04",
-          "value": 47161.0
+          "value": 47156.0
         },
         {
           "date": "2026-05",
-          "value": 43327.0
+          "value": 43326.0
         },
         {
           "date": "2026-06",
-          "value": 47586.0
+          "value": 47627.0
         },
         {
           "date": "2026-07",
-          "value": 45908.0
+          "value": 45891.0
         },
         {
           "date": "2026-08",
-          "value": 47344.0
+          "value": 47378.0
         },
         {
           "date": "2026-09",
-          "value": 48434.0
+          "value": 48472.0
+        },
+        {
+          "date": "2026-10",
+          "value": 48037.0
         }
       ],
-      "last_release_date": "2026-11-05",
-      "next_release_estimate": "2026-12-03",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-03",
+      "next_release_estimate": "2027-01-11",
+      "updated_this_run": true,
       "prev_period": "2026-09",
-      "latest_period": "2026-09"
+      "latest_period": "2026-10"
     },
     {
       "id": "building_app",
@@ -1845,222 +1849,226 @@
       "series": [
         {
           "date": "2022-05",
-          "value": 16710.0
+          "value": 16699.0
         },
         {
           "date": "2022-06",
-          "value": 16198.0
+          "value": 16199.0
         },
         {
           "date": "2022-07",
-          "value": 14309.0
+          "value": 14332.0
         },
         {
           "date": "2022-08",
-          "value": 17122.0
+          "value": 16987.0
         },
         {
           "date": "2022-09",
-          "value": 17083.0
+          "value": 17092.0
         },
         {
           "date": "2022-10",
-          "value": 15601.0
+          "value": 15454.0
         },
         {
           "date": "2022-11",
-          "value": 15150.0
+          "value": 15187.0
         },
         {
           "date": "2022-12",
-          "value": 16971.0
+          "value": 17022.0
         },
         {
           "date": "2023-01",
-          "value": 12348.0
+          "value": 12357.0
         },
         {
           "date": "2023-02",
-          "value": 13582.0
+          "value": 13593.0
         },
         {
           "date": "2023-03",
-          "value": 13327.0
+          "value": 13340.0
         },
         {
           "date": "2023-04",
-          "value": 13277.0
+          "value": 13287.0
         },
         {
           "date": "2023-05",
-          "value": 15808.0
+          "value": 15761.0
         },
         {
           "date": "2023-06",
-          "value": 13626.0
+          "value": 13655.0
         },
         {
           "date": "2023-07",
-          "value": 12915.0
+          "value": 12888.0
         },
         {
           "date": "2023-08",
-          "value": 13361.0
+          "value": 13255.0
         },
         {
           "date": "2023-09",
-          "value": 14129.0
+          "value": 14128.0
         },
         {
           "date": "2023-10",
-          "value": 14513.0
+          "value": 14502.0
         },
         {
           "date": "2023-11",
-          "value": 14730.0
+          "value": 14751.0
         },
         {
           "date": "2023-12",
-          "value": 13855.0
+          "value": 13913.0
         },
         {
           "date": "2024-01",
-          "value": 13190.0
+          "value": 13216.0
         },
         {
           "date": "2024-02",
-          "value": 13092.0
+          "value": 13148.0
         },
         {
           "date": "2024-03",
-          "value": 13542.0
+          "value": 13555.0
         },
         {
           "date": "2024-04",
-          "value": 13789.0
+          "value": 13819.0
         },
         {
           "date": "2024-05",
-          "value": 14786.0
+          "value": 14794.0
         },
         {
           "date": "2024-06",
-          "value": 13187.0
+          "value": 13186.0
         },
         {
           "date": "2024-07",
-          "value": 15165.0
+          "value": 15124.0
         },
         {
           "date": "2024-08",
-          "value": 14388.0
+          "value": 14337.0
         },
         {
           "date": "2024-09",
-          "value": 15222.0
+          "value": 15081.0
         },
         {
           "date": "2024-10",
-          "value": 16301.0
+          "value": 16388.0
         },
         {
           "date": "2024-11",
-          "value": 15536.0
+          "value": 15624.0
         },
         {
           "date": "2024-12",
-          "value": 15520.0
+          "value": 15524.0
         },
         {
           "date": "2025-01",
-          "value": 15635.0
+          "value": 15660.0
         },
         {
           "date": "2025-02",
-          "value": 16778.0
+          "value": 16808.0
         },
         {
           "date": "2025-03",
-          "value": 15616.0
+          "value": 15636.0
         },
         {
           "date": "2025-04",
-          "value": 15520.0
+          "value": 15510.0
         },
         {
           "date": "2025-05",
-          "value": 16159.0
+          "value": 16212.0
         },
         {
           "date": "2025-06",
-          "value": 16736.0
+          "value": 16712.0
         },
         {
           "date": "2025-07",
-          "value": 16298.0
+          "value": 16273.0
         },
         {
           "date": "2025-08",
-          "value": 15231.0
+          "value": 15087.0
         },
         {
           "date": "2025-09",
-          "value": 18085.0
+          "value": 17995.0
         },
         {
           "date": "2025-10",
-          "value": 16391.0
+          "value": 16493.0
         },
         {
           "date": "2025-11",
-          "value": 18908.0
+          "value": 18995.0
         },
         {
           "date": "2025-12",
-          "value": 15973.0
+          "value": 16012.0
         },
         {
           "date": "2026-01",
-          "value": 13817.0
+          "value": 13945.0
         },
         {
           "date": "2026-02",
-          "value": 19923.0
+          "value": 19953.0
         },
         {
           "date": "2026-03",
-          "value": 17217.0
+          "value": 17218.0
         },
         {
           "date": "2026-04",
-          "value": 17461.0
+          "value": 17504.0
         },
         {
           "date": "2026-05",
-          "value": 17239.0
+          "value": 17204.0
         },
         {
           "date": "2026-06",
-          "value": 18336.0
+          "value": 18361.0
         },
         {
           "date": "2026-07",
-          "value": 18025.0
+          "value": 18020.0
         },
         {
           "date": "2026-08",
-          "value": 17080.0
+          "value": 16959.0
         },
         {
           "date": "2026-09",
-          "value": 17948.0
+          "value": 17534.0
+        },
+        {
+          "date": "2026-10",
+          "value": 17336.0
         }
       ],
-      "last_release_date": "2026-11-09",
-      "next_release_estimate": "2026-12-01",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-01",
+      "next_release_estimate": "2026-12-08",
+      "updated_this_run": true,
       "prev_period": "2026-09",
-      "latest_period": "2026-09"
+      "latest_period": "2026-10"
     },
     {
       "id": "credit",
@@ -2288,8 +2296,8 @@
       ],
       "last_release_date": "2026-11-30",
       "next_release_estimate": "2026-12-30",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
+      "updated_this_run": false,
+      "prev_period": "2026-10",
       "latest_period": "2026-10"
     },
     {
@@ -2518,8 +2526,8 @@
       ],
       "last_release_date": "2026-11-30",
       "next_release_estimate": "2026-12-30",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
+      "updated_this_run": false,
+      "prev_period": "2026-10",
       "latest_period": "2026-10"
     },
     {
@@ -2748,8 +2756,8 @@
       ],
       "last_release_date": "2026-11-30",
       "next_release_estimate": "2026-12-30",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
+      "updated_this_run": false,
+      "prev_period": "2026-10",
       "latest_period": "2026-10"
     },
     {
@@ -2974,13 +2982,17 @@
         {
           "date": "2026-10",
           "value": 4.879
+        },
+        {
+          "date": "2026-11",
+          "value": 4.653
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "fcmygbag5",
@@ -3204,13 +3216,17 @@
         {
           "date": "2026-10",
           "value": 4.937
+        },
+        {
+          "date": "2026-11",
+          "value": 4.684
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "fcmygbag10",
@@ -3434,13 +3450,17 @@
         {
           "date": "2026-10",
           "value": 5.265
+        },
+        {
+          "date": "2026-11",
+          "value": 4.993
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "scrigbag3",
@@ -3664,13 +3684,17 @@
         {
           "date": "2026-10",
           "value": 0.079
+        },
+        {
+          "date": "2026-11",
+          "value": -0.277
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "scrigbag5",
@@ -3894,13 +3918,17 @@
         {
           "date": "2026-10",
           "value": 0.137
+        },
+        {
+          "date": "2026-11",
+          "value": -0.246
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "scrigbag10",
@@ -4124,13 +4152,17 @@
         {
           "date": "2026-10",
           "value": 0.465
+        },
+        {
+          "date": "2026-11",
+          "value": 0.063
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "firmmbab90",
@@ -4350,13 +4382,17 @@
         {
           "date": "2026-10",
           "value": 4.8
+        },
+        {
+          "date": "2026-11",
+          "value": 4.93
         }
       ],
-      "last_release_date": "2026-11-02",
-      "next_release_estimate": "2026-12-02",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-02",
+      "next_release_estimate": "2027-01-02",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "credit_card",
@@ -4367,226 +4403,230 @@
       "series": [
         {
           "date": "2022-04",
-          "value": 30596.6
+          "value": 30585.1
         },
         {
           "date": "2022-05",
-          "value": 30943.3
+          "value": 30931.1
         },
         {
           "date": "2022-06",
-          "value": 31617.2
+          "value": 31615.7
         },
         {
           "date": "2022-07",
-          "value": 31769.2
+          "value": 31702.0
         },
         {
           "date": "2022-08",
-          "value": 31844.4
+          "value": 31717.0
         },
         {
           "date": "2022-09",
-          "value": 32373.7
+          "value": 32273.6
         },
         {
           "date": "2022-10",
-          "value": 33032.6
+          "value": 33223.6
         },
         {
           "date": "2022-11",
-          "value": 32655.9
+          "value": 32587.8
         },
         {
           "date": "2022-12",
-          "value": 32617.3
+          "value": 32652.5
         },
         {
           "date": "2023-01",
-          "value": 32718.2
+          "value": 32751.3
         },
         {
           "date": "2023-02",
-          "value": 33163.8
+          "value": 33196.6
         },
         {
           "date": "2023-03",
-          "value": 32858.5
+          "value": 32934.1
         },
         {
           "date": "2023-04",
-          "value": 33743.1
+          "value": 33752.9
         },
         {
           "date": "2023-05",
-          "value": 33370.9
+          "value": 33365.1
         },
         {
           "date": "2023-06",
-          "value": 33599.7
+          "value": 33572.8
         },
         {
           "date": "2023-07",
-          "value": 34347.1
+          "value": 34254.4
         },
         {
           "date": "2023-08",
-          "value": 33812.1
+          "value": 33748.8
         },
         {
           "date": "2023-09",
-          "value": 34579.7
+          "value": 34524.8
         },
         {
           "date": "2023-10",
-          "value": 34094.5
+          "value": 34211.9
         },
         {
           "date": "2023-11",
-          "value": 34362.2
+          "value": 34317.2
         },
         {
           "date": "2023-12",
-          "value": 34474.0
+          "value": 34532.4
         },
         {
           "date": "2024-01",
-          "value": 34959.3
+          "value": 34962.8
         },
         {
           "date": "2024-02",
-          "value": 35069.6
+          "value": 35060.3
         },
         {
           "date": "2024-03",
-          "value": 35068.0
+          "value": 35119.0
         },
         {
           "date": "2024-04",
-          "value": 35260.3
+          "value": 35222.1
         },
         {
           "date": "2024-05",
-          "value": 35264.1
+          "value": 35289.3
         },
         {
           "date": "2024-06",
-          "value": 35902.8
+          "value": 35927.5
         },
         {
           "date": "2024-07",
-          "value": 35598.1
+          "value": 35561.7
         },
         {
           "date": "2024-08",
-          "value": 35961.3
+          "value": 35932.9
         },
         {
           "date": "2024-09",
-          "value": 36074.8
+          "value": 36087.5
         },
         {
           "date": "2024-10",
-          "value": 36012.5
+          "value": 36022.9
         },
         {
           "date": "2024-11",
-          "value": 36385.4
+          "value": 36341.9
         },
         {
           "date": "2024-12",
-          "value": 36787.7
+          "value": 36770.4
         },
         {
           "date": "2025-01",
-          "value": 36799.7
+          "value": 36784.2
         },
         {
           "date": "2025-02",
-          "value": 37339.6
+          "value": 37341.2
         },
         {
           "date": "2025-03",
-          "value": 37515.8
+          "value": 37499.6
         },
         {
           "date": "2025-04",
-          "value": 37918.8
+          "value": 37990.2
         },
         {
           "date": "2025-05",
-          "value": 38206.7
+          "value": 38166.4
         },
         {
           "date": "2025-06",
-          "value": 38542.8
+          "value": 38579.4
         },
         {
           "date": "2025-07",
-          "value": 38507.7
+          "value": 38521.0
         },
         {
           "date": "2025-08",
-          "value": 38980.3
+          "value": 39084.7
         },
         {
           "date": "2025-09",
-          "value": 39108.8
+          "value": 39176.7
         },
         {
           "date": "2025-10",
-          "value": 39220.4
+          "value": 39085.4
         },
         {
           "date": "2025-11",
-          "value": 39948.7
+          "value": 39933.9
         },
         {
           "date": "2025-12",
-          "value": 38738.7
+          "value": 38708.5
         },
         {
           "date": "2026-01",
-          "value": 40459.6
+          "value": 40329.4
         },
         {
           "date": "2026-02",
-          "value": 39634.3
+          "value": 39629.6
         },
         {
           "date": "2026-03",
-          "value": 40732.4
+          "value": 40706.4
         },
         {
           "date": "2026-04",
-          "value": 39507.9
+          "value": 39591.7
         },
         {
           "date": "2026-05",
-          "value": 40719.5
+          "value": 40750.2
         },
         {
           "date": "2026-06",
-          "value": 40048.4
+          "value": 40060.0
         },
         {
           "date": "2026-07",
-          "value": 40667.7
+          "value": 40737.8
         },
         {
           "date": "2026-08",
-          "value": 41272.2
+          "value": 41375.9
         },
         {
           "date": "2026-09",
-          "value": 41176.6
+          "value": 41435.4
+        },
+        {
+          "date": "2026-10",
+          "value": 42978.0
         }
       ],
-      "last_release_date": "2026-10-30",
-      "next_release_estimate": "2026-11-30",
-      "updated_this_run": false,
+      "last_release_date": "2026-11-30",
+      "next_release_estimate": "2026-12-30",
+      "updated_this_run": true,
       "prev_period": "2026-09",
-      "latest_period": "2026-09"
+      "latest_period": "2026-10"
     },
     {
       "id": "nab_conf",
@@ -6629,12 +6669,11 @@
         },
         {
           "date": "2026-10",
-          "value": 67.7,
-          "provisional": true
+          "value": 69.0
         },
         {
           "date": "2026-11",
-          "value": 65.3,
+          "value": 66.4,
           "provisional": true
         }
       ],
@@ -6642,7 +6681,7 @@
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "source_url": "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings",
-      "source_checked_at": "2026-11-18T12:11:09Z",
+      "source_checked_at": "2026-12-05T22:02:34Z",
       "data_note": "Monthly average; provisional observations are labelled. Historical vintages are preserved."
     },
     {

@@ -1,32 +1,56 @@
 {
-  "generated_at": "2026-11-30T01:28:51Z",
-  "target_quarter": "2026 Q3",
-  "data_through": "2026-11",
-  "next_gdp_release_date": "2026-12-02",
+  "generated_at": "2026-12-07T01:13:05Z",
+  "target_quarter": "2026 Q4",
+  "data_through": "2026-12",
+  "next_gdp_release_date": "2027-03-03",
   "nowcast": {
-    "gdp_chain_volume_millions": 703440,
-    "qoq_growth_pct": 0.57,
-    "yoy_growth_pct": 2.2,
-    "ci_68_low": 700081,
-    "ci_68_high": 703914,
-    "ci_95_low": 698241,
-    "ci_95_high": 705753
+    "gdp_chain_volume_millions": 722716,
+    "qoq_growth_pct": 0.26,
+    "yoy_growth_pct": 1.38,
+    "ci_68_low": 719254,
+    "ci_68_high": 723204,
+    "ci_95_low": 717358,
+    "ci_95_high": 725100
   },
   "latest_actual": {
-    "quarter": "2026 Q2",
-    "gdp_chain_volume_millions": 699461,
-    "qoq_growth_pct": 0.42,
+    "quarter": "2026 Q3",
+    "gdp_chain_volume_millions": 720867,
+    "qoq_growth_pct": 0.34,
     "released_days_before_next": -91
   },
   "data_updates": {
-    "run_date": "2026-11-30",
-    "nowcast_delta_pp": 0,
+    "run_date": "2026-12-07",
+    "nowcast_delta_pp": null,
     "series": [
       {
-        "id": "household_spending",
-        "name": "Household Spending",
+        "id": "building_approvals",
+        "name": "Building Approvals",
         "prev_period": "2026-09",
         "latest_period": "2026-10"
+      },
+      {
+        "id": "goods_exp",
+        "name": "Goods Exports",
+        "prev_period": "2026-09",
+        "latest_period": "2026-10"
+      },
+      {
+        "id": "services_exp",
+        "name": "Services Exports",
+        "prev_period": "2026-06",
+        "latest_period": "2026-09"
+      },
+      {
+        "id": "goods_imp",
+        "name": "Goods Imports",
+        "prev_period": "2026-09",
+        "latest_period": "2026-10"
+      },
+      {
+        "id": "services_imp",
+        "name": "Services Imports",
+        "prev_period": "2026-06",
+        "latest_period": "2026-09"
       }
     ]
   }

@@ -20,6 +20,15 @@ function addActual(d: DashboardData, q: string, value = 704000) {
   d.gdp.series.push({ quarter: q, value, qoq_pct: 0.5, yoy_pct: 2 });
 }
 describe("production monitor data contract", () => {
+  it("does not combine forecast levels with rebased actuals", () => {
+    const d = fresh();
+    const latest = d.latestCombo!;
+    const anchor = d.gdp.series.at(-1)!;
+    latest.prev_level = { quarter: anchor.quarter, value: anchor.value + 20000 };
+    expect(view(d).current.yoy).toBeNull();
+    expect(view(d).current.qoq).not.toBeNull();
+  });
+
   it("uses the production bundle, accurate quarterly keyed y/y, all saved vintages and first-print scores", () => {
     const d = fresh(),
       v = view(d);

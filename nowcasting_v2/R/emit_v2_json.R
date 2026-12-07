@@ -81,13 +81,33 @@ CI_QA     <- "../pipeline/seed/ci_params_v2.json"
 .lag_acc <- function(id) if (id %in% names(.LAG_ACC)) .LAG_ACC[[id]] else 30L
 
 # Truncate the panel to data published by as_of, using the accurate lags above.
-.truncate_acc <- function(wide, as_of_date) {
+.anz_ads_meta <- function(path = "data_raw/anz_ads.releases.json") {
+  if (file.exists(path)) jsonlite::fromJSON(path, simplifyVector = FALSE) else list()
+}
+
+.truncate_acc <- function(wide, as_of_date, anz = .anz_ads_meta()) {
   as_of_date <- as.Date(as_of_date)
   ids <- setdiff(names(wide), "date")
   ref_end <- lubridate::ceiling_date(wide$date, unit = "month") - lubridate::days(1)
   out <- wide
   for (id in ids) {
     rel <- ref_end + lubridate::days(.lag_acc(id))
+    if (id == "anz_ads") {
+      first <- anz$first_released
+      key <- format(wide$date, "%Y-%m-%d")
+      hit <- match(names(first), key)
+      valid <- !is.na(hit)
+      if (any(valid)) rel[hit[valid]] <- as.Date(unlist(first, use.names = FALSE)[valid])
+      # Undo later seasonal revisions when reconstructing an older vintage.
+      for (edition in rev(anz$releases)) {
+        if (as.Date(edition$issued) <= as_of_date) next
+        for (month in names(edition$changes)) {
+          i <- match(month, key)
+          before <- edition$changes[[month]]$before
+          if (!is.na(i)) out[[id]][i] <- if (is.null(before)) NA_real_ else before
+        }
+      }
+    }
     out[[id]][rel > as_of_date] <- NA_real_
   }
   out

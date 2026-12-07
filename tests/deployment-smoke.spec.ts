@@ -74,7 +74,17 @@ test("publish: simple page stays static and serves its two GIFs", async ({ page 
   expect(response?.status()).toBe(200);
   await identity(page);
   expect(await response!.text()).not.toMatch(/<script|<style|<svg|_next\//);
-  expect(requests.sort()).toEqual(["/simple/", "/simple/nowcast.gif", "/simple/record.gif"]);
+  const html = await response!.text();
+  const gifs = [...html.matchAll(/<img[^>]+src="(\/simple\/[^"?]+\.gif)/g)]
+    .map((match) => match[1]);
+  expect(requests.sort()).toEqual(["/simple/", ...gifs].sort());
+  if (view.current.state === "refused") {
+    expect(gifs).not.toContain("/simple/nowcast.gif");
+    await expect(page.getByText(/No nowcast published/)).toBeVisible();
+  } else if (view.current.state === "ready" && view.current.runs.length) {
+    expect(gifs).toContain("/simple/nowcast.gif");
+  }
+  if (view.performance?.errors.length) expect(gifs).toContain("/simple/record.gif");
   await expect(page.getByRole("heading", { name: "Australian GDP nowcast", exact: true })).toBeVisible();
   await expect(page.locator("pre")).toHaveCount(
     (data.indicatorsCombo ?? data.indicatorsV3)?.indicators.length ?? 0,

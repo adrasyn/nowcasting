@@ -1,0 +1,36 @@
+{
+  "first_released": {
+    "2026-10-01": "2026-12-07",
+    "2026-11-01": "2026-12-07"
+  },
+  "releases": [
+    {
+      "changes": {
+        "2026-07-01": {
+          "after": 118.9970442612232,
+          "before": 117.1
+        },
+        "2026-08-01": {
+          "after": 121.62932957831512,
+          "before": 122.3
+        },
+        "2026-09-01": {
+          "after": 122.38293714228085,
+          "before": 125.3
+        },
+        "2026-10-01": {
+          "after": 127.36967709827256,
+          "before": null
+        },
+        "2026-11-01": {
+          "after": 123.33652822204537,
+          "before": null
+        }
+      },
+      "issued": "2026-12-07",
+      "release": "https://www.anz.com.au/newsroom/media/2026/december/job-ads-eased/",
+      "sha256": "1c54d3d4b389b2acb1a9876c5a76bb1ca27c97eb47cb94136bb523bc6453311e",
+      "workbook": "https://www.anz.com.au/content/dam/anzcomau/mediacentre/images/jobads/2026/december/ANZ-Indeed%20Australian%20Job%20Ads%20data_Nov26__2.xlsx"
+    }
+  ]
+}

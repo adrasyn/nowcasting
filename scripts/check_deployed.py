@@ -81,7 +81,10 @@ def verify(base, commit, data, manifest=None):
     for path in sorted(assets):
         if not fetch(path):
             raise ValueError(f'Empty asset: {path}')
-    for path in ['/v2', '/v3', '/simple/nowcast.gif', '/simple/record.gif']:
+    gifs = {g.decode() for g in re.findall(rb'<img[^>]+src="(/simple/[^"?]+\.gif)', simple)}
+    gifs.update('/' + n for n in (manifest or {}).get('files', {})
+                if n.startswith('simple/') and n.endswith('.gif'))
+    for path in ['/v2', '/v3', *sorted(gifs)]:
         body = fetch(path)
         if path.endswith('.gif') and not body.startswith(b'GIF'):
             raise ValueError(f'Invalid GIF: {path}')

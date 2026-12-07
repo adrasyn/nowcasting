@@ -1,7 +1,7 @@
 # Run from nowcasting_v2/: Rscript tests/test_emit_clock.R
 # Load only the calendar/cutoff helpers; no model fit or published-file writes.
 suppressMessages(library(lubridate))
-helpers <- c("GDP_LAG", ".LAG_ACC", ".lag_acc", ".truncate_acc", ".mondays_to_date")
+helpers <- c("GDP_LAG", ".LAG_ACC", ".lag_acc", ".anz_ads_meta", ".truncate_acc", ".mondays_to_date")
 for (expr in parse("R/emit_v2_json.R")) {
   if (is.call(expr) && identical(expr[[1]], as.name("<-")) &&
       as.character(expr[[2]]) %in% helpers) eval(expr)
@@ -42,3 +42,13 @@ for (id in c("fcmygbag3", "fcmygbag5", "fcmygbag10")) {
 }
 stopifnot(is.na(corrected$nab_cond[2]))
 cat("PASS: Sydney Monday cadence, pinned replay date, and publication cutoff\n")
+
+# Both months arrived on 7 December, with a revised September observation.
+ads <- data.frame(date = as.Date(c("2026-09-01", "2026-10-01", "2026-11-01")),
+                  anz_ads = c(122.4, 127.4, 123.3))
+meta <- list(first_released = list(`2026-10-01` = "2026-12-07", `2026-11-01` = "2026-12-07"),
+             releases = list(list(issued = "2026-12-07", changes = list(
+               `2026-09-01` = list(before = 125.3), `2026-10-01` = list(before = NULL),
+               `2026-11-01` = list(before = NULL)))))
+stopifnot(identical(.truncate_acc(ads, "2026-12-06", meta)$anz_ads, c(125.3, NA_real_, NA_real_)))
+stopifnot(identical(.truncate_acc(ads, "2026-12-07", meta)$anz_ads, ads$anz_ads))

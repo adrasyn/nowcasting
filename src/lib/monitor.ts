@@ -189,6 +189,10 @@ export function buildMonitorView(
       (r) => quarterIndex(r.quarter) !== null && finite(r.value) && r.value > 0,
     )
     .sort((a, b) => quarterIndex(a.quarter)! - quarterIndex(b.quarter)!);
+  const anchor = latest?.prev_level;
+  // ABS can re-reference the chain-volume levels when it publishes a quarter.
+  const sameBasis = !anchor || gdp.some((r) =>
+    r.quarter === anchor.quarter && r.value === anchor.value);
   const actualQuarter = gdp.at(-1)?.quarter ?? null;
   const horizons = Array.isArray(latest?.horizons) ? latest.horizons : [];
   const sourceCurrent = horizons.find(
@@ -270,7 +274,7 @@ export function buildMonitorView(
               : "waiting",
       qoq: usable?.qoq_growth_pct ?? null,
       yoy:
-        finite(level) && finite(yearBase) && yearBase > 0
+        sameBasis && finite(level) && finite(yearBase) && yearBase > 0
           ? (level / yearBase - 1) * 100
           : null,
       level,

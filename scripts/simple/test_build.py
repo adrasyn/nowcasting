@@ -56,6 +56,11 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(sentinel.read_text(), 'MAIN UNCHANGED')
         self.assertEqual(before, {p.name:p.read_bytes() for p in self.data.iterdir()})
         self.assertEqual(result['as_of'], latest['as_of'])
+        if latest['status'] != 'ok':
+            self.assertFalse((self.out/'nowcast.gif').exists())
+            self.assertIn('No nowcast published.', self.html)
+            self.assertNotIn('estimates', self.parsed.tables)
+            return
         self.assertEqual(set(p.name for p in self.out.iterdir()), {'index.html','nowcast.gif','record.gif'})
         for name in ['nowcast.gif','record.gif']:
             digest=hashlib.sha256((self.out/name).read_bytes()).hexdigest()[:12]
@@ -81,8 +86,25 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(len(self.parsed.tables['gdp-history'])-1,len(gdp))
         self.assertEqual(sum(len(t)-1 for name,t in self.parsed.tables.items() if name.startswith('weekly-')),len(self.read('nowcast_history_combo.json')['runs']))
         self.assertGreater(result['observations'],1900)
-        self.assertGreater(result['yoy'][0],0)
         self.assert_blank_future(result)
+    def use_pre_rollover(self):
+        for model, target in [('combo', 'latest_combo.json'), ('gdp', 'gdp.json')]:
+            shutil.copyfile(Path(__file__).parent / 'fixtures' / f'pre-rollover-{model}.json', self.data / target)
+
+    def test_mixed_gdp_bases_hide_yoy_but_allow_same_basis_negative_growth(self):
+        self.use_pre_rollover()
+        gdp = self.read('gdp.json')
+        gdp['series'][-1]['value'] += 20_000
+        self.write('gdp.json', gdp)
+        result = self.generate()
+        self.assertIsNone(result['yoy'][0])
+        self.assertIn('different releases', self.html)
+        self.use_pre_rollover()
+        gdp = self.read('gdp.json')
+        next(r for r in gdp['series'] if r['quarter'] == '2025 Q3')['value'] = 730_000
+        self.write('gdp.json', gdp)
+        self.assertLess(self.generate()['yoy'][0], 0)
+
     def assert_blank_future(self,result):
         g=result['charts']['nowcast.gif']; axis=g['date_axis']; L,T,R,B=g['plot_bounds']; hi,lo=axis['domain'][1],axis['domain'][0]
         source=g['source_points']
@@ -98,6 +120,7 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(all(im.getpixel((x,y))==(255,255,255) for x in range(last+1,rx) for y in range(T,B)))
         self.assertEqual(axis['last_observed_date'],source[-1]['run_date'])
     def test_new_quarter_observation_and_model_basis_refresh(self):
+        self.use_pre_rollover()
         self.generate(); old=(self.out/'nowcast.gif').read_bytes()
         c=self.read('latest_combo.json'); c['as_of']='2027-02-01'; c['next_gdp_release_date']='1900-01-01'
         a,b=c['horizons']; a.update(quarter='2026 Q4',release_date='2027-03-03',qoq_growth_pct=.55,gdp_chain_volume_millions=705000)
@@ -116,6 +139,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(result['charts']['nowcast.gif']['date_axis']['release_date'],'2027-03-03')
         self.assert_blank_future(result)
     def test_no_data_forecast_is_withheld_like_main_page(self):
+        self.use_pre_rollover()
         c=self.read('latest_combo.json'); c['horizons'][1]['months_with_data']=0
         self.write('latest_combo.json',c); self.generate()
         self.assertEqual(self.parsed.tables['estimates'][1][-1],'No data')
@@ -123,11 +147,14 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('y/y uses',self.html)
 
     def test_refusal_removes_old_nowcast_and_image(self):
+        self.use_pre_rollover()
         self.generate(); c=self.read('latest_combo.json'); c.update(status='refused',refusal_detail='Test refusal: data stale')
         self.write('latest_combo.json',c); self.generate()
         self.assertNotIn('id="estimates"',self.html); self.assertNotIn('src="/simple/nowcast.gif',self.html)
         self.assertFalse((self.out/'nowcast.gif').exists()); self.assertIn('Test refusal: data stale',self.html)
     def test_v3_fallback_and_optional_forecast(self):
+        self.use_pre_rollover()
+        shutil.copyfile(self.data/'latest_combo.json', self.data/'latest_v3.json')
         (self.data/'latest_combo.json').unlink(); (self.data/'indicators_combo.json').unlink(); (self.data/'performance_combo.json').unlink()
         c=self.read('latest_v3.json'); c['horizons']=[h for h in c['horizons'] if h['kind']=='nowcast']; self.write('latest_v3.json',c)
         result=self.generate(); self.assertFalse(result['combo'])

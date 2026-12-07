@@ -77,7 +77,8 @@ jobs:
           mkdir -p ci-artifact/fixtures
           npm test
           python -m unittest discover -s scripts/simple -p 'test_*.py'
-          python -m unittest discover -s nowcasting_v2/scrapers -p 'test_anz_monthly.py'
+          python -m pip install openpyxl==3.1.5
+          python -m unittest discover -s nowcasting_v2/scrapers -p 'test_anz*.py'
           python -m unittest discover -s scripts/ci -p 'test_*.py'
       - name: Build this candidate once
         run: npm run build
@@ -156,18 +157,37 @@ jobs:
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: python3 scripts/ci/workflow_policy.py gate
-      - name: Retrieve this production candidate
+      - name: Wait for a coherent model pair on ordinary code pushes
         if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+        id: model_gate
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          combo = json.loads(Path("data/latest_combo.json").read_text())
+          anchor = combo.get("prev_level") or {}
+          actual = json.loads(Path("data/gdp.json").read_text())["series"][-1]
+          coherent = (combo["status"] == "ok" and
+                      anchor.get("quarter") == actual["quarter"] and
+                      anchor.get("value") == actual["value"])
+          # A model dispatch can deliberately publish an explicit refusal.
+          # An ordinary code push cannot deploy an intermediate model state.
+          ready = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or coherent
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"ready={str(ready).lower()}", file=out)
+          PY
+      - name: Retrieve this production candidate
+        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main' && steps.model_gate.outputs.ready == 'true'
         uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ needs.candidate.outputs.artifact_id }}
           merge-multiple: true
       - name: Verify exact candidate identity and bytes
-        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main' && steps.model_gate.outputs.ready == 'true'
         run: python3 scripts/ci/candidate.py verify --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
       - name: Upload the smoke-tested export to Pages
         id: pages_upload
-        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main' && steps.model_gate.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           name: pages-${{ github.run_id }}-${{ github.run_attempt }}
@@ -175,7 +195,7 @@ jobs:
       # Upload completion can precede artifact registration. Pages searches
       # its own Actions index by name; don't immediately call it after upload.
       - name: Wait for this run's Pages artifact
-        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main' && steps.model_gate.outputs.ready == 'true'
         timeout-minutes: 2
         uses: actions/github-script@v7
         env:
@@ -208,10 +228,10 @@ jobs:
             }
             throw new Error(`Artifact ${artifactId} (${name}) never registered for this run`);
       - name: Deploy to GitHub Pages
-        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main' && steps.model_gate.outputs.ready == 'true'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify live build, routes and exact export bytes
-        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main'
+        if: success() && needs.candidate.outputs.publish == 'true' && github.ref == 'refs/heads/main' && steps.model_gate.outputs.ready == 'true'
         run: python3 scripts/check_deployed.py --base https://nowcast.wlsn.me/ --commit "$GITHUB_SHA" --manifest ci-artifact/manifest.json --attempts 12

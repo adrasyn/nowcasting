@@ -431,6 +431,7 @@ class Vintage:
     # ISO observation date -> actual publication date, where fetched from ABS.
     # Old recordings have no calendar; their conservative lag remains intact.
     release_dates: dict[str, dict[str, str]] = field(default_factory=dict)
+    job_ads_releases: list[dict] = field(default_factory=list)
 
     def as_of(self, asof) -> "Vintage":
         """This vintage as it stood on ``asof``, cut by RELEASE date.
@@ -441,9 +442,12 @@ class Vintage:
         reaches the model is what a person at a desk that day could have seen.
         """
         asof = pd.Timestamp(asof)
+        series = self.series
+        if "job_ads" in series and self.job_ads_releases:
+            series = {**series, "job_ads": _rewind_job_ads(series["job_ads"], asof, self.job_ads_releases)}
         return Vintage(
             series=_as_of(
-                self.series, asof,
+                series, asof,
                 {s.key: s.publication_lag_days for s in AU_SERIES},
                 self.release_dates,
             ),
@@ -453,6 +457,7 @@ class Vintage:
             ),
             recorded_at=self.recorded_at,
             release_dates=self.release_dates,
+            job_ads_releases=self.job_ads_releases,
         )
 
 
@@ -498,6 +503,12 @@ def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES) -> Vintage:
     """Retrieve every registered series and every deflator tier. Networked."""
     series = {s.key: _with_retries(s.key, lambda s=s: _fetch_one(s)) for s in sources}
     release_dates = {}
+    job_ads_releases = []
+    ads_meta = Path(__file__).resolve().parents[3] / "nowcasting_v2" / "data_raw" / "anz_ads.releases.json"
+    if "job_ads" in series and ads_meta.exists():
+        metadata = json.loads(ads_meta.read_text())
+        release_dates["job_ads"] = metadata["first_released"]
+        job_ads_releases = metadata["releases"]
     trade = set(series) & {"exports", "imports"}
     if trade:
         month, issued = _with_retries("trade release date", fetch_trade_release)
@@ -513,6 +524,7 @@ def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES) -> Vintage:
         deflator_sources=_with_retries("deflator tiers", fetch_deflator_sources),
         recorded_at=datetime.now(UTC).isoformat(timespec="seconds"),
         release_dates=release_dates,
+        job_ads_releases=job_ads_releases,
     )
 
 
@@ -562,6 +574,7 @@ def save_vintage(vintage: Vintage, directory: str | Path) -> Path:
             {
                 "recorded_at": vintage.recorded_at,
                 "release_dates": vintage.release_dates,
+                "job_ads_releases": vintage.job_ads_releases,
                 "locators": {s.key: s.locator for s in AU_SERIES},
                 "deflator_locators": {d.key: d.locator for d in DEFLATOR_SOURCES},
             },
@@ -612,12 +625,31 @@ def load_vintage(directory: str | Path) -> Vintage:
         ),
         recorded_at=manifest.get("recorded_at"),
         release_dates=manifest.get("release_dates", {}),
+        job_ads_releases=manifest.get("job_ads_releases", []),
     )
 
 
 # --------------------------------------------------------------------------- #
 # The build
 # --------------------------------------------------------------------------- #
+
+
+def _rewind_job_ads(series: pd.Series, asof: pd.Timestamp, editions: list[dict]) -> pd.Series:
+    """Replay ANZ seasonal revisions as they were known at the cutoff."""
+    out = series.copy()
+    for edition in reversed(editions):
+        if pd.Timestamp(edition["issued"]) <= asof:
+            continue
+        for month, change in edition["changes"].items():
+            period = pd.Timestamp(month)
+            if period not in out.index:
+                continue
+            before = change["before"]
+            if before is None:
+                out = out.drop(period)
+            else:
+                out.loc[period] = before
+    return out
 
 
 def _as_of(
@@ -698,7 +730,8 @@ def build_panel(
             load_first_release(), v.series["gdp"].dropna()
         )
         v = Vintage(series=series_fp, deflator_sources=v.deflator_sources,
-                    recorded_at=v.recorded_at, release_dates=v.release_dates)
+                    recorded_at=v.recorded_at, release_dates=v.release_dates,
+                    job_ads_releases=v.job_ads_releases)
 
     vintage_asof = v.as_of(asof_ts)
     series, deflator_sources = vintage_asof.series, vintage_asof.deflator_sources

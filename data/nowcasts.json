@@ -611,6 +611,18 @@
       "ci_95_high": 725100,
       "data_through": "2026-12",
       "days_until_release": -86
+    },
+    {
+      "run_date": "2026-12-14",
+      "target_quarter": "2026 Q4",
+      "point": 722398,
+      "qoq_growth_pct": 0.21,
+      "ci_68_low": 718936,
+      "ci_68_high": 722886,
+      "ci_95_low": 717039,
+      "ci_95_high": 724782,
+      "data_through": "2026-12",
+      "days_until_release": -79
     }
   ]
 }

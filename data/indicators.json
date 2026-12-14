@@ -8496,8 +8496,8 @@
           "value": 17336
         }
       ],
-      "last_release_date": "2026-12-01",
-      "next_release_estimate": "2026-12-08",
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-11",
       "updated_this_run": false
     },
     {
@@ -9778,11 +9778,17 @@
         {
           "date": "2026-10",
           "value": -15
+        },
+        {
+          "date": "2026-11",
+          "value": -19
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
+      "prev_period": "2026-10",
+      "latest_period": "2026-11"
     },
     {
       "id": "goods_exp",

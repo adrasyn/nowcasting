@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:22:55Z",
+  "generated_at": "2026-12-14T08:46:47Z",
   "target_quarter": "2026 Q4",
   "data_through": "2026-12",
   "next_gdp_release_date": "2027-03-03",
@@ -20,14 +20,7 @@
   },
   "data_updates": {
     "run_date": "2026-12-14",
-    "nowcast_delta_pp": -0.05,
-    "series": [
-      {
-        "id": "bus_conf",
-        "name": "Business Confidence",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      }
-    ]
+    "nowcast_delta_pp": 0,
+    "series": []
   }
 }

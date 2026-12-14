@@ -595,49 +595,6 @@
   "data_updates": {
     "run_date": "2026-12-14",
     "nowcast_delta_pp": -0.19,
-    "series": [
-      {
-        "id": "nab_conf",
-        "name": "Business confidence",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "nab_cond",
-        "name": "Business conditions",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "nab_trade",
-        "name": "Trading conditions",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "nab_profit",
-        "name": "Profitability",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "nab_emp",
-        "name": "Hiring intentions",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "nab_forward",
-        "name": "Forward orders",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "nab_cu",
-        "name": "Capacity use",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      }
-    ]
+    "series": []
   }
 }

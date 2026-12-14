@@ -1,8 +1,8 @@
 {
   "schema": "combo-indicators-1",
-  "generated_at": "2026-12-07T04:35:47+00:00",
+  "generated_at": "2026-12-14T01:31:13+00:00",
   "sources": {
-    "v3": "2026-12-07T04:35:47+00:00",
+    "v3": "2026-12-14T01:31:13+00:00",
     "v2": null
   },
   "indicators": [
@@ -656,8 +656,8 @@
         "v3"
       ],
       "next_release_estimate": "2027-01-11",
-      "updated_this_run": true,
-      "prev_period": "2026-09",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -884,10 +884,6 @@
       "source": "v2 panel",
       "series": [
         {
-          "date": "2022-09",
-          "value": 25.0
-        },
-        {
           "date": "2022-10",
           "value": 22.0
         },
@@ -1082,17 +1078,21 @@
         {
           "date": "2026-10",
           "value": -2.0
+        },
+        {
+          "date": "2026-11",
+          "value": -11.0
         }
       ],
-      "last_release_date": "2026-11-13",
+      "last_release_date": "2026-12-14",
       "models": [
         "v2",
         "v3"
       ],
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "building_approvals",
@@ -1307,7 +1307,7 @@
         "v2",
         "v3"
       ],
-      "next_release_estimate": "2026-12-08",
+      "next_release_estimate": "2027-01-11",
       "updated_this_run": false,
       "prev_period": "2026-10",
       "latest_period": "2026-10"
@@ -6943,13 +6943,17 @@
         {
           "date": "2026-10",
           "value": -15.0
+        },
+        {
+          "date": "2026-11",
+          "value": -19.0
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10",
+      "latest_period": "2026-11",
       "models": [
         "v2"
       ]
@@ -7140,13 +7144,17 @@
         {
           "date": "2026-10",
           "value": -1.0
+        },
+        {
+          "date": "2026-11",
+          "value": -9.0
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10",
+      "latest_period": "2026-11",
       "models": [
         "v2"
       ]
@@ -7337,13 +7345,17 @@
         {
           "date": "2026-10",
           "value": -8.0
+        },
+        {
+          "date": "2026-11",
+          "value": -18.0
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10",
+      "latest_period": "2026-11",
       "models": [
         "v2"
       ]
@@ -7534,13 +7546,17 @@
         {
           "date": "2026-10",
           "value": 4.0
+        },
+        {
+          "date": "2026-11",
+          "value": -5.0
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10",
+      "latest_period": "2026-11",
       "models": [
         "v2"
       ]
@@ -7731,13 +7747,17 @@
         {
           "date": "2026-10",
           "value": -12.0
+        },
+        {
+          "date": "2026-11",
+          "value": -10.0
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10",
+      "latest_period": "2026-11",
       "models": [
         "v2"
       ]
@@ -8089,13 +8109,17 @@
         {
           "date": "2026-10",
           "value": 82.1
+        },
+        {
+          "date": "2026-11",
+          "value": 81.8
         }
       ],
-      "last_release_date": "2026-11-10",
-      "next_release_estimate": "2026-12-08",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-08",
+      "next_release_estimate": "2027-01-12",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10",
+      "latest_period": "2026-11",
       "models": [
         "v2"
       ]

@@ -3,8 +3,8 @@
   "status": "ok",
   "basis": "abs_first_print",
   "target": "first_print",
-  "generated_at": "2026-12-07T04:33:02+00:00",
-  "as_of": "2026-12-07",
+  "generated_at": "2026-12-14T01:25:13+00:00",
+  "as_of": "2026-12-14",
   "target_quarter": "2026 Q4",
   "data_through": "2026-11",
   "prev_level": {
@@ -15,16 +15,16 @@
     {
       "quarter": "2026 Q4",
       "kind": "nowcast",
-      "qoq_growth_pct": 0.4024,
-      "model_qoq_growth_pct": 0.4799,
-      "annualised_growth_pct": 1.9336,
-      "ci_68_low": -0.0381,
-      "ci_68_high": 0.8029,
-      "ci_95_low": -0.4125,
-      "ci_95_high": 1.1992,
+      "qoq_growth_pct": 0.2422,
+      "model_qoq_growth_pct": 0.3197,
+      "annualised_growth_pct": 1.2848,
+      "ci_68_low": -0.1881,
+      "ci_68_high": 0.6483,
+      "ci_95_low": -0.5832,
+      "ci_95_high": 1.0551,
       "months_with_data": 2,
       "release_date": "2027-03-03",
-      "gdp_chain_volume_millions": 723768,
+      "gdp_chain_volume_millions": 722613,
       "complete_months": [
         "2026-10"
       ]
@@ -32,13 +32,13 @@
     {
       "quarter": "2027 Q1",
       "kind": "forecast",
-      "qoq_growth_pct": 0.4844,
-      "model_qoq_growth_pct": 0.5619,
-      "annualised_growth_pct": 2.2667,
-      "ci_68_low": 0.0734,
-      "ci_68_high": 0.919,
-      "ci_95_low": -0.3317,
-      "ci_95_high": 1.3718,
+      "qoq_growth_pct": 0.3849,
+      "model_qoq_growth_pct": 0.4624,
+      "annualised_growth_pct": 1.8623,
+      "ci_68_low": -0.0598,
+      "ci_68_high": 0.8253,
+      "ci_95_low": -0.4651,
+      "ci_95_high": 1.2994,
       "months_with_data": 0,
       "release_date": "2027-06-02",
       "complete_months": []
@@ -128,6 +128,25 @@
         "2026-10"
       ],
       "estimate_asof": "2026-09-11"
+    },
+    {
+      "run_date": "2026-12-14",
+      "target_quarter": "2026 Q4",
+      "kind": "nowcast",
+      "qoq_growth_pct": 0.2422,
+      "model_qoq_growth_pct": 0.3197,
+      "bias_correction_pp": 0.0775,
+      "target": "first_print",
+      "ci_95_low": -0.5832,
+      "ci_68_low": -0.1881,
+      "ci_68_high": 0.6483,
+      "ci_95_high": 1.0551,
+      "data_through": "2026-11",
+      "months_with_data": 2,
+      "complete_months": [
+        "2026-10"
+      ],
+      "estimate_asof": "2026-12-11"
     }
   ],
   "next_gdp_release_date": "2027-03-03",
@@ -164,15 +183,15 @@
     "deflator_skipped": {}
   },
   "diagnostics": {
-    "gdp_global_loading": 0.9284,
+    "gdp_global_loading": 1.2878,
     "collapse_floor": 0.5,
     "n_gs": 10000,
     "n_burn": 8000,
     "seed": 4
   },
   "estimate": {
-    "estimated_at": "2026-09-11T03:43:25+00:00",
-    "asof": "2026-09-11",
-    "age_days": 87
+    "estimated_at": "2026-12-11T00:36:54+00:00",
+    "asof": "2026-12-11",
+    "age_days": 3
   }
 }

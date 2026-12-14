@@ -4,8 +4,8 @@
   "basis": "abs_first_print",
   "target": "first_print",
   "method": "equal-weight average of v2 and v3",
-  "generated_at": "2026-12-07T04:35:59+00:00",
-  "as_of": "2026-12-07",
+  "generated_at": "2026-12-14T01:31:33+00:00",
+  "as_of": "2026-12-14",
   "target_quarter": "2026 Q4",
   "data_through": "2026-11",
   "prev_level": {
@@ -16,40 +16,40 @@
     {
       "quarter": "2026 Q4",
       "kind": "nowcast",
-      "qoq_growth_pct": 0.2112,
-      "model_qoq_growth_pct": 0.2112,
-      "annualised_growth_pct": 0.8475,
-      "ci_68_low": 0.0673,
-      "ci_68_high": 0.3551,
-      "ci_95_low": -0.1401,
-      "ci_95_high": 0.5625,
+      "qoq_growth_pct": 0.0361,
+      "model_qoq_growth_pct": 0.0361,
+      "annualised_growth_pct": 0.1445,
+      "ci_68_low": -0.1078,
+      "ci_68_high": 0.18,
+      "ci_95_low": -0.3152,
+      "ci_95_high": 0.3874,
       "components": {
-        "v2": 0.02,
-        "v3": 0.4024
+        "v2": -0.17,
+        "v3": 0.2422
       },
       "months_with_data": 2,
       "complete_months": [
         "2026-10"
       ],
       "release_date": "2027-03-03",
-      "gdp_chain_volume_millions": 722389
+      "gdp_chain_volume_millions": 721127
     },
     {
       "quarter": "2027 Q1",
       "kind": "forecast",
-      "qoq_growth_pct": 0.4844,
-      "annualised_growth_pct": 2.2667,
+      "qoq_growth_pct": 0.3849,
+      "annualised_growth_pct": 1.8623,
       "months_with_data": 0,
       "v3_months_with_data": 0,
       "components": {
         "v2": null,
-        "v3": 0.4844
+        "v3": 0.3849
       },
       "source": "v3 only; no v2 figure for this quarter yet",
-      "ci_68_low": 0.0734,
-      "ci_68_high": 0.919,
-      "ci_95_low": -0.3317,
-      "ci_95_high": 1.3718,
+      "ci_68_low": -0.0598,
+      "ci_68_high": 0.8253,
+      "ci_95_low": -0.4651,
+      "ci_95_high": 1.2994,
       "release_date": "2027-06-02"
     }
   ],
@@ -137,6 +137,25 @@
       "ci_68_high": 0.3551,
       "ci_95_low": -0.1401,
       "ci_95_high": 0.5625
+    },
+    {
+      "run_date": "2026-12-14",
+      "target_quarter": "2026 Q4",
+      "kind": "nowcast",
+      "horizon": "current",
+      "qoq_growth_pct": 0.0361,
+      "v2_qoq_growth_pct": -0.17,
+      "v2_run_date": "2026-12-14",
+      "v3_qoq_growth_pct": 0.2422,
+      "months_with_data": 2,
+      "data_through": "2026-11",
+      "complete_months": [
+        "2026-10"
+      ],
+      "ci_68_low": -0.1078,
+      "ci_68_high": 0.18,
+      "ci_95_low": -0.3152,
+      "ci_95_high": 0.3874
     }
   ],
   "next_gdp_release_date": "2027-03-03",
@@ -168,12 +187,12 @@
   },
   "components": {
     "v2": {
-      "as_of": "2026-12-07",
-      "run_date": "2026-12-07",
+      "as_of": "2026-12-14",
+      "run_date": "2026-12-14",
       "schema": "v2-staged-2"
     },
     "v3": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-14",
       "schema": "v3-preview-3"
     }
   },
@@ -200,15 +219,15 @@
     "deflator_skipped": {}
   },
   "diagnostics": {
-    "gdp_global_loading": 0.9284,
+    "gdp_global_loading": 1.2878,
     "collapse_floor": 0.5,
     "n_gs": 10000,
     "n_burn": 8000,
     "seed": 4
   },
   "estimate": {
-    "estimated_at": "2026-09-11T03:43:25+00:00",
-    "asof": "2026-09-11",
-    "age_days": 87
+    "estimated_at": "2026-12-11T00:36:54+00:00",
+    "asof": "2026-12-11",
+    "age_days": 3
   }
 }

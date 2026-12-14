@@ -1,6 +1,6 @@
 {
   "schema": "v3-indicators-1",
-  "generated_at": "2026-12-07T04:35:47+00:00",
+  "generated_at": "2026-12-14T01:31:13+00:00",
   "indicators": [
     {
       "id": "employment",
@@ -850,10 +850,6 @@
       "source": "v2 panel",
       "series": [
         {
-          "date": "2022-09",
-          "value": 25.0
-        },
-        {
           "date": "2022-10",
           "value": 22.0
         },
@@ -1048,9 +1044,13 @@
         {
           "date": "2026-10",
           "value": -2.0
+        },
+        {
+          "date": "2026-11",
+          "value": -11.0
         }
       ],
-      "last_release_date": "2026-11-13"
+      "last_release_date": "2026-12-14"
     },
     {
       "id": "building_approvals",

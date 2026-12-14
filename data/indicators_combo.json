@@ -1,8 +1,8 @@
 {
   "schema": "combo-indicators-1",
-  "generated_at": "2026-12-14T01:31:13+00:00",
+  "generated_at": "2026-12-14T08:51:32+00:00",
   "sources": {
-    "v3": "2026-12-14T01:31:13+00:00",
+    "v3": "2026-12-14T08:51:32+00:00",
     "v2": null
   },
   "indicators": [
@@ -1090,8 +1090,8 @@
         "v3"
       ],
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -6951,8 +6951,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
@@ -7152,8 +7152,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
@@ -7353,8 +7353,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
@@ -7554,8 +7554,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
@@ -7755,8 +7755,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
@@ -8117,8 +8117,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"

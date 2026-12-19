@@ -42,8 +42,13 @@
       "provisional": false
     },
     "2026-11-01": {
-      "value": 66.4,
-      "source_marker": "**",
+      "value": 66.0,
+      "source_marker": "",
+      "provisional": false
+    },
+    "2026-12-01": {
+      "value": 67.9,
+      "source_marker": "",
       "provisional": true
     }
   },
@@ -151,14 +156,59 @@
         ],
         "checked_at": "2026-12-05T22:02:34Z"
       }
+    },
+    {
+      "source_url": "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings",
+      "source_sha256": "6c33d02335f0af395419b9c144cc572b039123ea3a6b312b52787a91e01e2e72",
+      "source_path": "nowcasting_v2/data_sources/anz_sent/6c33d02335f0af395419b9c144cc572b039123ea3a6b312b52787a91e01e2e72.txt",
+      "source_format": "browser-extracted-monthly-table",
+      "retrieved_at": "2026-12-19T22:02:11Z",
+      "release_date": null,
+      "changes": [
+        {
+          "date": "2026-11-01",
+          "old": 66.4,
+          "value": 66.0,
+          "source_marker": "",
+          "provisional": false
+        },
+        {
+          "date": "2026-12-01",
+          "old": null,
+          "value": 67.9,
+          "source_marker": "",
+          "provisional": true
+        }
+      ],
+      "audit": {
+        "compared": 582,
+        "differences": [
+          {
+            "date": "2026-05-01",
+            "stored": 66.5,
+            "source": 66.0
+          },
+          {
+            "date": "2026-07-01",
+            "stored": 75.0,
+            "source": 75.4
+          },
+          {
+            "date": "2026-11-01",
+            "stored": 66.4,
+            "source": 66.0
+          }
+        ],
+        "checked_at": "2026-12-19T22:02:11Z"
+      }
     }
   ],
   "latest_source": {
     "source_url": "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings",
-    "source_sha256": "015cef66cd7098aa69793e46f5f9cf3e2cbd6f539012b5c18084f2e757a597a4",
-    "source_path": "nowcasting_v2/data_sources/anz_sent/015cef66cd7098aa69793e46f5f9cf3e2cbd6f539012b5c18084f2e757a597a4.txt",
+    "source_sha256": "6c33d02335f0af395419b9c144cc572b039123ea3a6b312b52787a91e01e2e72",
+    "source_path": "nowcasting_v2/data_sources/anz_sent/6c33d02335f0af395419b9c144cc572b039123ea3a6b312b52787a91e01e2e72.txt",
     "source_format": "browser-extracted-monthly-table",
-    "retrieved_at": "2026-12-05T22:02:34Z",
+    "retrieved_at": "2026-12-19T22:02:11Z",
     "release_date": null
   },
   "legacy_sha256": "ba88f92b14b75878e5a34b8f5747ed1970206d80c5fd2333434980065d8747bb"

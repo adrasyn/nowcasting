@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T02:00:00Z",
+  "generated_at": "2026-12-21T02:00:00Z",
   "schema": "v2-staged-2",
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-21",
   "target_quarter": "2026 Q4",
-  "data_through": "2026-11",
+  "data_through": "2026-12",
   "prev_level": {
     "value": 720867,
     "date": "2026 Q3",
@@ -16,24 +16,24 @@
       "target_quarter": "2026 Q4",
       "horizon": "current",
       "current_quarter": "2026 Q4",
-      "gdp_chain_volume_millions": 719648,
-      "qoq_growth_pct": -0.17,
-      "qoq_growth_raw_pct": -0.17,
-      "yoy_growth_pct": 0.95,
-      "ci_68_low": 717373,
-      "ci_68_high": 721924,
-      "ci_95_low": 714988,
-      "ci_95_high": 724308,
-      "n_months_in_quarter": 2,
-      "estimator": "UMIDAS-full",
+      "gdp_chain_volume_millions": 721608,
+      "qoq_growth_pct": 0.1,
+      "qoq_growth_raw_pct": 0.1,
+      "yoy_growth_pct": 1.23,
+      "ci_68_low": 719671,
+      "ci_68_high": 723545,
+      "ci_95_low": 717641,
+      "ci_95_high": 725574,
+      "n_months_in_quarter": 3,
+      "estimator": "QA-UMIDAS",
       "ci_basis": "empirical pseudo-out-of-sample error dispersion, by within-quarter information stage (jt = n_months_in_quarter); post-COVID target quarters only (>= 2022-01-01). Pre-2020 errors are significantly tighter (F=2.97, p<0.0001) so pooling them would understate current uncertainty.",
       "ci_n": 18,
-      "ci_sd_pp": 0.3064,
+      "ci_sd_pp": 0.2608,
       "ci_bias_pp": 0,
       "err_mae_pp": 0.21,
-      "err_bias_pp": 0,
+      "err_bias_pp": 0.13,
       "err_n": 18,
-      "ci_stage": "2",
+      "ci_stage": "3",
       "complete_months": [
         "2026-10"
       ]
@@ -581,20 +581,85 @@
       "complete_months": [
         "2026-10"
       ]
+    },
+    {
+      "run_date": "2026-12-21",
+      "target_quarter": "2026 Q4",
+      "horizon": "current",
+      "point": 721608,
+      "qoq_growth_pct": 0.1,
+      "days_until_release": -72,
+      "ci_68_low": 719671,
+      "ci_68_high": 723545,
+      "ci_95_low": 717641,
+      "ci_95_high": 725574,
+      "data_through": "2026-12",
+      "complete_months": [
+        "2026-10"
+      ]
     }
   ],
   "v1_comparison": {
     "model_name": "v1 (13-series DFM)",
     "target_quarter": "2026 Q4",
-    "qoq_growth_pct": 0.21,
-    "yoy_growth_pct": 1.33,
-    "gdp_chain_volume_millions": 722398,
+    "qoq_growth_pct": 0.17,
+    "yoy_growth_pct": 1.29,
+    "gdp_chain_volume_millions": 722071,
     "source": "data/latest.json"
   },
   "note": "STAGED v2 emit (parallel to live latest.json). Monday cadence; headline = latest Monday. Pending James approval.",
   "data_updates": {
-    "run_date": "2026-12-14",
-    "nowcast_delta_pp": -0.19,
-    "series": []
+    "run_date": "2026-12-21",
+    "nowcast_delta_pp": 0.27,
+    "series": [
+      {
+        "id": "emp",
+        "name": "Employment",
+        "prev_period": "2026-10",
+        "latest_period": "2026-11"
+      },
+      {
+        "id": "ft_emp",
+        "name": "Full-time employment",
+        "prev_period": "2026-10",
+        "latest_period": "2026-11"
+      },
+      {
+        "id": "pt_emp",
+        "name": "Part-time employment",
+        "prev_period": "2026-10",
+        "latest_period": "2026-11"
+      },
+      {
+        "id": "ue",
+        "name": "Unemployment",
+        "prev_period": "2026-10",
+        "latest_period": "2026-11"
+      },
+      {
+        "id": "ud",
+        "name": "Underemployment",
+        "prev_period": "2026-10",
+        "latest_period": "2026-11"
+      },
+      {
+        "id": "hours",
+        "name": "Hours worked",
+        "prev_period": "2026-10",
+        "latest_period": "2026-11"
+      },
+      {
+        "id": "anz_sent",
+        "name": "Consumer confidence (ANZ)",
+        "prev_period": "2026-11",
+        "latest_period": "2026-12"
+      },
+      {
+        "id": "wmi_sent",
+        "name": "Consumer sentiment (Westpac)",
+        "prev_period": "2026-11",
+        "latest_period": "2026-12"
+      }
+    ]
   }
 }

@@ -1,0 +1,28 @@
+name: Recover 21 December nowcast
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-nowcast-20261221.yml']
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dispatch only the missing Monday combination
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test "$(TZ=Australia/Sydney date +%F)" = "2026-12-21"
+          test "$(jq -r .as_of data/latest_v2.json)" = "2026-12-21"
+          if [[ "$(jq -r .as_of data/latest_combo.json)" == "2026-12-21" ]]; then
+            echo "Monday combination is already on main; no recovery needed."
+            exit 0
+          fi
+          gh workflow run nowcast-v3-weekly.yml --ref main

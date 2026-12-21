@@ -598,6 +598,25 @@
       "ci_68_high": 0.18,
       "ci_95_low": -0.3152,
       "ci_95_high": 0.3874
+    },
+    {
+      "run_date": "2026-12-21",
+      "target_quarter": "2026 Q4",
+      "kind": "nowcast",
+      "horizon": "current",
+      "qoq_growth_pct": 0.1705,
+      "v2_qoq_growth_pct": 0.1,
+      "v2_run_date": "2026-12-21",
+      "v3_qoq_growth_pct": 0.241,
+      "months_with_data": 2,
+      "data_through": "2026-11",
+      "complete_months": [
+        "2026-10"
+      ],
+      "ci_68_low": 0.0266,
+      "ci_68_high": 0.3144,
+      "ci_95_low": -0.1808,
+      "ci_95_high": 0.5218
     }
   ]
 }

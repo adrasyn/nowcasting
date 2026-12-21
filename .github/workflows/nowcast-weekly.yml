@@ -376,9 +376,25 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "$(date +%u)" = 1 ]; then
-            gh workflow run nowcast-v3-weekly.yml --ref main
+          # Windows Git Bash date can return Sunday UTC despite TZ being set.
+          # Name the zone explicitly, and verify the model vintage before handing off.
+          sydney_day=$(node -p 'new Intl.DateTimeFormat("sv-SE", {timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date())')
+          sydney_weekday=$(node -p 'new Date(process.argv[1] + "T00:00:00Z").getUTCDay()' "$sydney_day")
+          if [ "$sydney_weekday" != 1 ]; then
+            echo "No weekly handoff on Sydney date $sydney_day"
+            if [ "${{ github.event.schedule }}" = "0 19 * * 0" ]; then
+              echo "::error::Scheduled Monday nowcast did not run on Monday in Sydney."
+              exit 1
+            fi
+            exit 0
           fi
+          v2_day=$(node -p 'require("./data/latest_v2.json").as_of')
+          if [ "$v2_day" != "$sydney_day" ]; then
+            echo "::error::Expected a v2 vintage for $sydney_day; found $v2_day."
+            exit 1
+          fi
+          echo "Dispatching the combined nowcast for $sydney_day"
+          gh workflow run nowcast-v3-weekly.yml --ref main
 
       - name: Deploy an explicit replay
         if: success() && steps.commit.outputs.changed == 'true' && inputs.replay_as_of != ''

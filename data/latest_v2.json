@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-21T02:00:00Z",
+  "generated_at": "2026-12-28T02:00:00Z",
   "schema": "v2-staged-2",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-28",
   "target_quarter": "2026 Q4",
   "data_through": "2026-12",
   "prev_level": {
@@ -597,6 +597,22 @@
       "complete_months": [
         "2026-10"
       ]
+    },
+    {
+      "run_date": "2026-12-28",
+      "target_quarter": "2026 Q4",
+      "horizon": "current",
+      "point": 721608,
+      "qoq_growth_pct": 0.1,
+      "days_until_release": -65,
+      "ci_68_low": 719671,
+      "ci_68_high": 723545,
+      "ci_95_low": 717641,
+      "ci_95_high": 725574,
+      "data_through": "2026-12",
+      "complete_months": [
+        "2026-10"
+      ]
     }
   ],
   "v1_comparison": {
@@ -609,56 +625,26 @@
   },
   "note": "STAGED v2 emit (parallel to live latest.json). Monday cadence; headline = latest Monday. Pending James approval.",
   "data_updates": {
-    "run_date": "2026-12-21",
-    "nowcast_delta_pp": 0.27,
+    "run_date": "2026-12-28",
+    "nowcast_delta_pp": 0.0,
     "series": [
       {
-        "id": "emp",
-        "name": "Employment",
+        "id": "credit",
+        "name": "Total credit",
         "prev_period": "2026-10",
         "latest_period": "2026-11"
       },
       {
-        "id": "ft_emp",
-        "name": "Full-time employment",
+        "id": "credit_housing",
+        "name": "Housing credit",
         "prev_period": "2026-10",
         "latest_period": "2026-11"
       },
       {
-        "id": "pt_emp",
-        "name": "Part-time employment",
+        "id": "credit_business",
+        "name": "Business credit",
         "prev_period": "2026-10",
         "latest_period": "2026-11"
-      },
-      {
-        "id": "ue",
-        "name": "Unemployment",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "ud",
-        "name": "Underemployment",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "hours",
-        "name": "Hours worked",
-        "prev_period": "2026-10",
-        "latest_period": "2026-11"
-      },
-      {
-        "id": "anz_sent",
-        "name": "Consumer confidence (ANZ)",
-        "prev_period": "2026-11",
-        "latest_period": "2026-12"
-      },
-      {
-        "id": "wmi_sent",
-        "name": "Consumer sentiment (Westpac)",
-        "prev_period": "2026-11",
-        "latest_period": "2026-12"
       }
     ]
   }

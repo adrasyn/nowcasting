@@ -556,5 +556,21 @@
     "complete_months": [
       "2026-10"
     ]
+  },
+  {
+    "run_date": "2026-12-28",
+    "target_quarter": "2026 Q4",
+    "horizon": "current",
+    "point": 721608,
+    "qoq_growth_pct": 0.1,
+    "days_until_release": -65,
+    "ci_68_low": 719671,
+    "ci_68_high": 723545,
+    "ci_95_low": 717641,
+    "ci_95_high": 725574,
+    "data_through": "2026-12",
+    "complete_months": [
+      "2026-10"
+    ]
   }
 ]

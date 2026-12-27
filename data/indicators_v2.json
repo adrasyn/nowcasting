@@ -230,8 +230,8 @@
       ],
       "last_release_date": "2026-12-17",
       "next_release_estimate": "2027-01-21",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -464,8 +464,8 @@
       ],
       "last_release_date": "2026-12-17",
       "next_release_estimate": "2027-01-21",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -698,8 +698,8 @@
       ],
       "last_release_date": "2026-12-17",
       "next_release_estimate": "2027-01-21",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -932,8 +932,8 @@
       ],
       "last_release_date": "2026-12-17",
       "next_release_estimate": "2027-01-21",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -1166,8 +1166,8 @@
       ],
       "last_release_date": "2026-12-17",
       "next_release_estimate": "2027-01-21",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -1400,8 +1400,8 @@
       ],
       "last_release_date": "2026-12-17",
       "next_release_estimate": "2027-01-21",
-      "updated_this_run": true,
-      "prev_period": "2026-10",
+      "updated_this_run": false,
+      "prev_period": "2026-11",
       "latest_period": "2026-11"
     },
     {
@@ -2247,15 +2247,15 @@
         },
         {
           "date": "2025-05",
-          "value": 3933.0
+          "value": 3933.6
         },
         {
           "date": "2025-06",
-          "value": 3958.5
+          "value": 3959.1
         },
         {
           "date": "2025-07",
-          "value": 3977.9
+          "value": 3978.7
         },
         {
           "date": "2025-08",
@@ -2275,19 +2275,19 @@
         },
         {
           "date": "2025-12",
-          "value": 4112.5
+          "value": 4112.3
         },
         {
           "date": "2026-01",
-          "value": 4125.6
+          "value": 4125.4
         },
         {
           "date": "2026-02",
-          "value": 4147.3
+          "value": 4147.1
         },
         {
           "date": "2026-03",
-          "value": 4183.3
+          "value": 4183.1
         },
         {
           "date": "2026-04",
@@ -2299,7 +2299,7 @@
         },
         {
           "date": "2026-06",
-          "value": 4291.9
+          "value": 4291.8
         },
         {
           "date": "2026-07",
@@ -2316,13 +2316,17 @@
         {
           "date": "2026-10",
           "value": 4386.2
+        },
+        {
+          "date": "2026-11",
+          "value": 4410.8
         }
       ],
-      "last_release_date": "2026-11-30",
-      "next_release_estimate": "2026-12-30",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-30",
+      "next_release_estimate": "2027-01-30",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "credit_housing",
@@ -2546,13 +2550,17 @@
         {
           "date": "2026-10",
           "value": 2657.7
+        },
+        {
+          "date": "2026-11",
+          "value": 2666.8
         }
       ],
-      "last_release_date": "2026-11-30",
-      "next_release_estimate": "2026-12-30",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-30",
+      "next_release_estimate": "2027-01-30",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "credit_business",
@@ -2707,19 +2715,19 @@
         },
         {
           "date": "2025-05",
-          "value": 1350.4
+          "value": 1351.0
         },
         {
           "date": "2025-06",
-          "value": 1360.0
+          "value": 1360.6
         },
         {
           "date": "2025-07",
-          "value": 1373.0
+          "value": 1373.7
         },
         {
           "date": "2025-08",
-          "value": 1383.3
+          "value": 1383.2
         },
         {
           "date": "2025-09",
@@ -2735,19 +2743,19 @@
         },
         {
           "date": "2025-12",
-          "value": 1424.8
+          "value": 1424.6
         },
         {
           "date": "2026-01",
-          "value": 1425.7
+          "value": 1425.6
         },
         {
           "date": "2026-02",
-          "value": 1434.2
+          "value": 1434.0
         },
         {
           "date": "2026-03",
-          "value": 1448.6
+          "value": 1448.5
         },
         {
           "date": "2026-04",
@@ -2776,13 +2784,17 @@
         {
           "date": "2026-10",
           "value": 1559.1
+        },
+        {
+          "date": "2026-11",
+          "value": 1571.4
         }
       ],
-      "last_release_date": "2026-11-30",
-      "next_release_estimate": "2026-12-30",
-      "updated_this_run": false,
+      "last_release_date": "2026-12-30",
+      "next_release_estimate": "2027-01-30",
+      "updated_this_run": true,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-11"
     },
     {
       "id": "fcmygbag3",
@@ -6741,8 +6753,8 @@
           "provisional": true
         }
       ],
-      "updated_this_run": true,
-      "prev_period": "2026-11",
+      "updated_this_run": false,
+      "prev_period": "2026-12",
       "latest_period": "2026-12",
       "source_url": "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings",
       "source_checked_at": "2026-12-19T22:02:11Z",
@@ -6978,8 +6990,8 @@
       ],
       "last_release_date": "2026-12-08",
       "next_release_estimate": "2027-01-12",
-      "updated_this_run": true,
-      "prev_period": "2026-11",
+      "updated_this_run": false,
+      "prev_period": "2026-12",
       "latest_period": "2026-12"
     }
   ]

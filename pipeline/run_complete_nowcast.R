@@ -48,6 +48,7 @@ source("03c_nab_business_confidence.R")
 source("03d_sync_nab_from_v2.R")
 source("03_data_ingestion.R")
 source("03b_fetch_fred_data.R")
+source("abs_fetch_retry.R")
 
 # NAB first — fails fast if stale.
 # New months are pulled from the v2 survey scrape (nowcasting_v2/data_raw/nab_conf.csv,
@@ -60,7 +61,7 @@ cat("  → Loading NAB Business Confidence (1)...\n")
 manual_data <- fetch_all_manual_indicators()
 
 cat("\n  → Loading ABS indicators (11)...\n")
-abs_data <- fetch_all_abs_indicators(use_cache = FALSE)
+abs_data <- retry_abs_fetch(function() fetch_all_abs_indicators(use_cache = FALSE))
 
 cat("\n  → Loading FRED indicators (1)...\n")
 fred_data <- fetch_all_fred_indicators(use_cache = FALSE)

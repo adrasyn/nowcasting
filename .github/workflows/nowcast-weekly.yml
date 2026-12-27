@@ -208,7 +208,9 @@ jobs:
         id: nowcast
         if: inputs.replay_as_of == '' && needs.gate.outputs.final_day == ''
         working-directory: pipeline
-        run: Rscript run_complete_nowcast.R
+        run: |
+          Rscript --vanilla tests/test_abs_fetch_retry.R
+          Rscript run_complete_nowcast.R
 
       - name: Load recorded inputs for the Monday correction
         if: inputs.replay_as_of != ''

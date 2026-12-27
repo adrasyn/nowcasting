@@ -241,12 +241,13 @@ fetch_all_abs_indicators <- function(use_cache = TRUE,
   expected_ids <- indicators$indicator_id[!is.na(indicators$abs_series_id)]
   missing_ids  <- setdiff(expected_ids, names(indicator_data))
   if (length(missing_ids) > 0L) {
-    stop(glue(
+    detail <- glue(
       "ABS fetch incomplete: got {length(indicator_data)} of {length(expected_ids)} indicators. ",
       "Missing: {paste(missing_ids, collapse = ', ')}. ",
       "Refusing to build a master dataset with fewer series than configured — ",
       "the model would estimate on the smaller panel without complaint."
-    ))
+    )
+    stop(errorCondition(as.character(detail), class = "abs_fetch_incomplete"))
   }
 
   message(glue("\n✓ Fetched {length(indicator_data)} indicators"))

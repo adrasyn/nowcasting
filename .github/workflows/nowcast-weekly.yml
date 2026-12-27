@@ -24,6 +24,11 @@ on:
         required: false
         type: boolean
         default: false
+      use_committed_abs:
+        description: "Use certified ABS inputs during the 28 December 2026 outage"
+        required: false
+        type: boolean
+        default: false
       replay_as_of:
         description: "Correct a Monday vintage (YYYY-MM-DD); requires replay_data_ref"
         required: false
@@ -128,6 +133,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Verify committed ABS inputs for the December outage
+        if: inputs.use_committed_abs
+        env:
+          FINAL_RETRY: ${{ inputs.finalize }}
+          REPLAY_AS_OF: ${{ inputs.replay_as_of }}
+          REPLAY_DATA_REF: ${{ inputs.replay_data_ref }}
+        run: |
+          sydney_day=$(node -p 'new Intl.DateTimeFormat("sv-SE", {timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date())')
+          if [[ "$sydney_day" != "2026-12-28" || "$FINAL_RETRY" == "true" || -n "$REPLAY_AS_OF" || -n "$REPLAY_DATA_REF" ]]; then
+            echo "::error::Committed ABS inputs are only certified for a live 28 December Sydney run."
+            exit 1
+          fi
+          # The successful 21 December refresh has November labour and October
+          # trade/spending/approvals. Their next releases and CPI are in January,
+          # and the next GDP print is in March. Confirm the files without restoring
+          # them so a conflicting or missing input stops this run.
+          snapshot=35ebf3e825f75d90f3bb412257e2d567649b9e40
+          git fetch --no-tags --depth=1 origin "$snapshot"
+          git diff --exit-code "$snapshot" -- data/latest.json data/gdp.json data/indicators.json \
+            nowcasting_v2/data_raw/{emp,ft_emp,pt_emp,ue,ud,hours,rt,export,building_app,household_spending,household_spending_nominal,household_spending_real,cpi_monthly,rt_dgdp_qtr}.csv
+          echo "::notice::Using the certified ABS snapshot from the 21 December refresh."
+
       - name: Refresh published ANZ Job Ads
         if: inputs.replay_as_of == '' && needs.gate.outputs.final_day == '' && github.event.schedule != '0 21 * 3,6,9,12 2'
         # Keep the previous input if the source is down; the model freshness
@@ -206,7 +233,7 @@ jobs:
 
       - name: Run nowcast pipeline
         id: nowcast
-        if: inputs.replay_as_of == '' && needs.gate.outputs.final_day == ''
+        if: inputs.replay_as_of == '' && needs.gate.outputs.final_day == '' && !inputs.use_committed_abs
         working-directory: pipeline
         run: |
           Rscript --vanilla tests/test_abs_fetch_retry.R
@@ -241,7 +268,7 @@ jobs:
       - name: Refresh v2 panel + nowcast (RBA/ABS data + emit)
         id: v2
         if: success()
-        continue-on-error: ${{ inputs.replay_as_of == '' && needs.gate.outputs.final_day == '' }}
+        continue-on-error: ${{ inputs.replay_as_of == '' && needs.gate.outputs.final_day == '' && !inputs.use_committed_abs }}
         working-directory: nowcasting_v2
         env:
           # v2 scripts source R/_setup.R (prepends the pipeline renv library); set
@@ -249,10 +276,13 @@ jobs:
           R_LIBS: ${{ github.workspace }}/pipeline/renv/library/windows/R-4.5/x86_64-w64-mingw32
           NOWCAST_AS_OF: ${{ inputs.replay_as_of }}
           NOWCAST_FINAL_DAY: ${{ needs.gate.outputs.final_day }}
+          USE_COMMITTED_ABS: ${{ inputs.use_committed_abs }}
         run: |
           Rscript tests/test_emit_clock.R
           if [ -z "$NOWCAST_AS_OF" ]; then
             Rscript R/fetch/fetch_rba_panel.R
+          fi
+          if [[ -z "$NOWCAST_AS_OF" && "$USE_COMMITTED_ABS" != "true" ]]; then
             Rscript R/fetch/fetch_abs_panel.R
             # GDP regressand + target-quarter driver — must refresh or v2 keeps
             # targeting a superseded quarter. A replay uses its recorded CSV.
@@ -377,6 +407,7 @@ jobs:
         if: success() && steps.v2.outcome == 'success' && needs.gate.outputs.final_day == '' && inputs.replay_as_of == '' && github.event.schedule != '0 21 * 3,6,9,12 2'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USE_COMMITTED_ABS: ${{ inputs.use_committed_abs }}
         run: |
           # Windows Git Bash date can return Sunday UTC despite TZ being set.
           # Name the zone explicitly, and verify the model vintage before handing off.
@@ -396,7 +427,11 @@ jobs:
             exit 1
           fi
           echo "Dispatching the combined nowcast for $sydney_day"
-          gh workflow run nowcast-v3-weekly.yml --ref main
+          if [[ "$USE_COMMITTED_ABS" == "true" ]]; then
+            gh workflow run nowcast-v3-weekly.yml --ref main -f use_committed_abs=true
+          else
+            gh workflow run nowcast-v3-weekly.yml --ref main
+          fi
 
       - name: Deploy an explicit replay
         if: success() && steps.commit.outputs.changed == 'true' && inputs.replay_as_of != ''

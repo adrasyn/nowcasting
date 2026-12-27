@@ -52,6 +52,7 @@ from nyfed.au.first_release import load_first_release
 from nyfed.au.finality import monthly_input_coverage, release_slot
 from nyfed.au.freshness import StaleSeriesError
 from nyfed.au.restrict import build_restrict
+from nyfed.au.saved_abs import load_saved_abs
 from nyfed.au.sources import AU_SERIES, SPEC_PATH
 from nyfed.model import Latent, construct_ssm
 from nyfed.nowcast import density_nowcast, point_nowcast
@@ -98,6 +99,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vintage", action="store_true")
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--saved-abs", type=Path, help="Use the published 21 December ABS snapshot")
     ap.add_argument("--final-day", help="Live final vintage (Sydney date)")
     ap.add_argument("--backfill", action="store_true",
                     help="also recompute this quarter's earlier weeks, "
@@ -114,6 +116,8 @@ def main() -> int:
     asof = today_str()
     out = Path(args.out)
     final = None
+    if args.saved_abs and (asof != "2026-12-28" or args.vintage or args.final_day or args.backfill):
+        ap.error("The saved ABS snapshot is for the 28 December weekly run only")
     if args.final_day:
         if args.quick or args.vintage or args.backfill:
             ap.error("A final run must use live inputs and full density")
@@ -123,6 +127,8 @@ def main() -> int:
             ap.error("Not in the final pre-release window")
 
     def write(payload: dict) -> None:
+        if args.saved_abs:
+            payload["abs_input_snapshot"] = "2026-12-21"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(payload, indent=2) + "\n")
         print(f"wrote {out}  status={payload['status']}", flush=True)
@@ -150,9 +156,11 @@ def main() -> int:
         vintage = load_vintage(REPO / "tests/fixtures/au/vintage")
         asof = str(pd.Timestamp(vintage.recorded_at).date())
     else:
-        print("fetching live (ABS x2, RBA, v2 CSVs)...", flush=True)
+        print("fetching RBA and surveys with saved ABS inputs..." if args.saved_abs
+              else "fetching live (ABS x2, RBA, v2 CSVs)...", flush=True)
         try:
-            vintage = fetch_vintage()
+            vintage = (fetch_vintage(saved_abs=load_saved_abs(args.saved_abs))
+                       if args.saved_abs else fetch_vintage())
         except Exception as exc:                                # noqa: BLE001
             print(f"FETCH FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 1

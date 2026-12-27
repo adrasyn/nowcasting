@@ -16,6 +16,7 @@ Approvals under a heading invented for v2's credit aggregates.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -25,6 +26,8 @@ from pathlib import Path
 import pandas as pd
 
 from nyfed.au.build import fetch_vintage, load_vintage
+from nyfed.au.clock import today_str
+from nyfed.au.saved_abs import load_saved_abs
 from nyfed.au.sources import AU_SERIES
 
 REPO = Path(__file__).resolve().parents[1]
@@ -51,11 +54,19 @@ def spending_release_metadata(abs_panel: dict, month: str) -> dict:
 
 
 def main() -> int:
-    if "--vintage" in sys.argv:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--vintage", action="store_true")
+    ap.add_argument("--saved-abs", type=Path)
+    args = ap.parse_args(sys.argv[1:])
+    if args.saved_abs and (today_str() != "2026-12-28" or args.vintage):
+        ap.error("The saved ABS snapshot is for the 28 December weekly run only")
+    if args.vintage:
         vint = load_vintage(REPO / "tests/fixtures/au/vintage")
     else:
-        print("fetching live...", flush=True)
-        vint = fetch_vintage()
+        print("fetching RBA and surveys with saved ABS inputs..." if args.saved_abs
+              else "fetching live...", flush=True)
+        vint = (fetch_vintage(saved_abs=load_saved_abs(args.saved_abs))
+                if args.saved_abs else fetch_vintage())
 
     with SPEC.open(newline="") as fh:
         spec = {r["SeriesID"]: r for r in csv.DictReader(fh)}

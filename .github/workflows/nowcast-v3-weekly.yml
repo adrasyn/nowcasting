@@ -18,6 +18,11 @@ name: Weekly Nowcast (v3)
 on:
   workflow_dispatch:
     inputs:
+      use_committed_abs:
+        description: "Use certified ABS inputs during the 28 December 2026 outage"
+        required: false
+        type: boolean
+        default: false
       final_day:
         type: string
         required: false
@@ -45,6 +50,7 @@ jobs:
       # Monday the payloads are keyed to.
       TZ: Australia/Sydney
       FINAL_DAY: ${{ inputs.final_day }}
+      USE_COMMITTED_ABS: ${{ inputs.use_committed_abs }}
     defaults:
       run:
         working-directory: nowcasting_v3
@@ -52,6 +58,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Load the certified 21 December ABS snapshot
+        if: inputs.use_committed_abs
+        run: |
+          if [[ "$(date +%F)" != "2026-12-28" || -n "$FINAL_DAY" ]]; then
+            echo "::error::Committed ABS inputs are only certified for a live 28 December Sydney run."
+            exit 1
+          fi
+          python - <<'PYRUN'
+          import json
+          from pathlib import Path
+
+          v2 = json.loads(Path("../data/latest_v2.json").read_text())
+          if v2["as_of"] != "2026-12-28":
+              raise SystemExit("A 28 December v2 vintage is required for the outage run")
+          PYRUN
+          snapshot=225b8182eacc232078891e4f7df448a814a24f48
+          git fetch --no-tags --depth=1 origin "$snapshot"
+          git diff --exit-code "$snapshot" -- ../data/gdp.json ../nowcasting_v2/data_raw/cpi_monthly.csv
+          git show "$snapshot:data/indicators_v3.json" > "$RUNNER_TEMP/committed-abs-indicators.json"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -90,6 +116,7 @@ jobs:
       # failure the guards exist to prevent, not a hard stop here. Nothing new
       # to append is a normal week and exits 0.
       - name: Record the first print and the model's miss
+        if: '!inputs.use_committed_abs'
         id: record
         continue-on-error: true
         run: python -u tools/record_first_print.py
@@ -98,10 +125,18 @@ jobs:
         run: |
           args=()
           if [ -n "$FINAL_DAY" ]; then args+=(--final-day "$FINAL_DAY"); fi
+          if [ "$USE_COMMITTED_ABS" = "true" ]; then
+            args+=(--saved-abs "$RUNNER_TEMP/committed-abs-indicators.json")
+          fi
           python -u tools/run_au_nowcast.py "${args[@]}"
 
       - name: Refresh the indicator panel
-        run: python -u tools/emit_indicators.py
+        run: |
+          args=()
+          if [ "$USE_COMMITTED_ABS" = "true" ]; then
+            args+=(--saved-abs "$RUNNER_TEMP/committed-abs-indicators.json")
+          fi
+          python -u tools/emit_indicators.py "${args[@]}"
 
       # The track record is mostly a fixed backtest, but it grows: once the ABS
       # prints a quarter this model called live, that quarter becomes a row.
@@ -114,7 +149,9 @@ jobs:
       # nowcast, refusal payload included, would never reach the site and readers
       # would see last week's number. The job still fails, in the step after the
       # deploy is triggered.
+      # No GDP release falls in the certified outage window.
       - name: Refresh the track record
+        if: '!inputs.use_committed_abs'
         id: track
         continue-on-error: true
         run: python -u tools/emit_backtest_json.py
@@ -155,6 +192,19 @@ jobs:
         run: |
           python -u tools/check_payload.py
           python -u tools/check_payload.py --file ../data/latest_combo.json
+      - name: Verify both models produced the December outage vintage
+        if: inputs.use_committed_abs
+        run: |
+          python - <<'PYRUN'
+          import json
+          from pathlib import Path
+
+          combo = json.loads(Path("../data/latest_combo.json").read_text())
+          if (combo["status"] != "ok" or combo["as_of"] != "2026-12-28"
+                  or combo["components"]["v2"]["run_date"] != combo["as_of"]
+                  or combo["components"]["v3"]["as_of"] != combo["as_of"]):
+              raise SystemExit("The outage run did not produce both 28 December model estimates")
+          PYRUN
 
       # A refusal is a successful run — the runner writes `status: "refused"` and
       # exits 0, and the site renders that rather than last week's number. Say so

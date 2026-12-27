@@ -499,10 +499,15 @@ def _with_retries(label: str, call, *, attempts: int = 3, waits: tuple[int, ...]
     raise last_exc
 
 
-def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES) -> Vintage:
-    """Retrieve every registered series and every deflator tier. Networked."""
-    series = {s.key: _with_retries(s.key, lambda s=s: _fetch_one(s)) for s in sources}
-    release_dates = {}
+def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES, *,
+                  saved_abs: Vintage | None = None) -> Vintage:
+    """Retrieve the panel, reusing certified ABS observations when supplied."""
+    series = {
+        s.key: saved_abs.series[s.key] if saved_abs is not None and s.fetcher == "abs"
+        else _with_retries(s.key, lambda s=s: _fetch_one(s))
+        for s in sources
+    }
+    release_dates = dict(saved_abs.release_dates) if saved_abs is not None else {}
     job_ads_releases = []
     ads_meta = Path(__file__).resolve().parents[3] / "nowcasting_v2" / "data_raw" / "anz_ads.releases.json"
     if "job_ads" in series and ads_meta.exists():
@@ -510,7 +515,7 @@ def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES) -> Vintage:
         release_dates["job_ads"] = metadata["first_released"]
         job_ads_releases = metadata["releases"]
     trade = set(series) & {"exports", "imports"}
-    if trade:
+    if trade and saved_abs is None:
         month, issued = _with_retries("trade release date", fetch_trade_release)
         for key in sorted(trade):
             last = series[key].dropna().index.max()
@@ -521,7 +526,8 @@ def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES) -> Vintage:
         print(f"trade: {month} actually released {issued}", flush=True)
     return Vintage(
         series=series,
-        deflator_sources=_with_retries("deflator tiers", fetch_deflator_sources),
+        deflator_sources=(saved_abs.deflator_sources if saved_abs is not None
+                          else _with_retries("deflator tiers", fetch_deflator_sources)),
         recorded_at=datetime.now(UTC).isoformat(timespec="seconds"),
         release_dates=release_dates,
         job_ads_releases=job_ads_releases,

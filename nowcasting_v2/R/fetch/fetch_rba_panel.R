@@ -207,24 +207,67 @@ fetch_credit_card <- function(src = NULL, write = TRUE) {
   if (write) .write_series_rba(tbl, "credit_card"); tbl
 }
 
+.rba_publication_date <- function(path, series_ids) {
+  lines <- readLines(path, warn = FALSE)
+  sid <- which(startsWith(lines, "Series ID,"))[1L]
+  if (is.na(sid) || sid < 2L) stop("Missing RBA series header: ", path)
+  split <- function(line) trimws(strsplit(line, ",", fixed = TRUE)[[1L]])
+  columns <- match(series_ids, split(lines[sid]))
+  header <- split(lines[sid - 1L])
+  if (!header[1L] %in% c("", "Publication date") || anyNA(columns))
+    stop("Missing RBA publication header or columns: ", path)
+  published <- .parse_rba_date(header[columns])
+  if (anyNA(published)) stop("Invalid RBA publication date: ", path)
+  format(max(published), "%Y-%m-%d")
+}
+
+.rba_release_records <- function(res, d2, c1) {
+  definitions <- list(
+    credit = list("d2", "DLCACSFN"),
+    credit_housing = list("d2", c("DLCACOHN", "DLCACIHN")),
+    credit_business = list("d2", "DLCACSFBN"),
+    credit_card = list("c1", "CCCCSTPVSA")
+  )
+  paths <- c(d2 = d2, c1 = c1)
+  records <- lapply(names(definitions), function(id) {
+    key <- definitions[[id]][[1L]]
+    month <- format(max(res[[id]]$date), "%Y-%m")
+    setNames(list(list(published_at = .rba_publication_date(paths[[key]], definitions[[id]][[2L]]),
+                       source = paste0(RBA_BASE, RBA_TABLES[[key]]))), month)
+  })
+  setNames(records, names(definitions))
+}
+
 # asx200: no free RBA-CSV source (current F7 = business lending rates; the old
 # share-price index table was discontinued). Recorded MISSING in panel_info.
 # Stooq/Yahoo require an API key or are not stable for automation -> Tier-2.
 
 fetch_rba_panel <- function() {
+  d2 <- .get_d2(NULL)
+  c1 <- .get_c1(NULL)
   fns <- list(
-    credit = fetch_credit, credit_housing = fetch_credit_housing,
-    credit_business = fetch_credit_business,
+    credit = function() fetch_credit(d2), credit_housing = function() fetch_credit_housing(d2),
+    credit_business = function() fetch_credit_business(d2),
     fcmygbag3 = fetch_fcmygbag3, fcmygbag5 = fetch_fcmygbag5, fcmygbag10 = fetch_fcmygbag10,
     firmmbab90 = fetch_firmmbab90,
     scrigbag3 = function() fetch_scrigbag3(), scrigbag5 = function() fetch_scrigbag5(),
     scrigbag10 = function() fetch_scrigbag10(),
-    credit_card = fetch_credit_card
+    credit_card = function() fetch_credit_card(c1)
   )
   res <- list()
   for (id in names(fns)) {
-    res[[id]] <- tryCatch(fns[[id]](),
-      error = function(e) { message(sprintf("  !! %s FAILED: %s", id, conditionMessage(e))); NULL })
+    res[id] <- list(tryCatch(fns[[id]](),
+      error = function(e) { message(sprintf("  !! %s FAILED: %s", id, conditionMessage(e))); NULL }))
+  }
+  if (!any(vapply(res, is.null, logical(1)))) {
+    path <- file.path(.data_raw_rba, "rba_releases.json")
+    existing <- if (file.exists(path)) jsonlite::fromJSON(path, simplifyVector = FALSE)$series else list()
+    records <- .rba_release_records(res, d2, c1)
+    for (id in names(records)) {
+      month <- names(records[[id]])
+      existing[[id]][[month]] <- records[[id]][[month]]
+    }
+    jsonlite::write_json(list(series = existing), path, auto_unbox = TRUE, pretty = TRUE)
   }
   invisible(res)
 }

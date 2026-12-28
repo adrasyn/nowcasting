@@ -17,6 +17,12 @@ F2_1 <- fx("rba_f2_1_monthly.csv")
 F1_1 <- fx("rba_f1_1_monthly.csv")
 C1   <- fx("rba_c1.csv")
 
+test_that("D2 and C1 publication dates come from the selected series headers", {
+  expect_identical(.rba_publication_date(D2, c("DLCACOHN", "DLCACIHN")), "2026-06-03")
+  expect_identical(.rba_publication_date(C1, "CCCCSTPVSA"), "2026-05-07")
+  expect_error(.rba_publication_date(C1, "UNKNOWN"), "Missing RBA publication")
+})
+
 basic_checks <- function(out, lo, hi, min_n) {
   expect_named(out, c("date", "value"))
   expect_true(all(diff(out$date) > 0))

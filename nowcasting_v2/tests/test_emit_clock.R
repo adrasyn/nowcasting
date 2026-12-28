@@ -1,6 +1,7 @@
 # Run from nowcasting_v2/: Rscript tests/test_emit_clock.R
 # Load only the calendar/cutoff helpers; no model fit or published-file writes.
 suppressMessages(library(lubridate))
+source("R/release_admission.R")
 helpers <- c("GDP_LAG", ".LAG_ACC", ".lag_acc", ".anz_ads_meta", ".truncate_acc", ".mondays_to_date")
 for (expr in parse("R/emit_v2_json.R")) {
   if (is.call(expr) && identical(expr[[1]], as.name("<-")) &&
@@ -52,3 +53,22 @@ meta <- list(first_released = list(`2026-10-01` = "2026-12-07", `2026-11-01` = "
                `2026-11-01` = list(before = NULL)))))
 stopifnot(identical(.truncate_acc(ads, "2026-12-06", meta)$anz_ads, c(125.3, NA_real_, NA_real_)))
 stopifnot(identical(.truncate_acc(ads, "2026-12-07", meta)$anz_ads, ads$anz_ads))
+
+panel <- data.frame(date = as.Date("2026-11-01"), credit = 4410.8,
+                    credit_card = 44000, building_app = NA_real_)
+calendar <- list(
+  credit = list(`2026-11` = list(published_at = "2026-12-21")),
+  credit_card = list(`2026-11` = list(scheduled_at = "2027-01-12T11:30:00+11:00",
+                                       observed_at = "2027-01-12T11:32:00+11:00")),
+  building_app = list(`2026-11` = list(scheduled_at = "2027-01-11T11:30:00+11:00"))
+)
+before <- .truncate_acc(panel, "2026-12-21", calendar = calendar,
+                        cutoff = .release_instant("2026-12-21T23:59:59+11:00"))
+next_day <- .truncate_acc(panel, "2026-12-22", calendar = calendar)
+stopifnot(is.na(before$credit), identical(next_day$credit, panel$credit))
+at_slot <- .truncate_acc(panel, "2027-01-12", calendar = calendar,
+                         cutoff = .release_instant("2027-01-12T00:30:00Z"))
+observed <- .truncate_acc(panel, "2027-01-12", calendar = calendar,
+                          cutoff = .release_instant("2027-01-12T11:32:00+11:00"))
+stopifnot(is.na(at_slot$credit_card), identical(observed$credit_card, panel$credit_card),
+          is.na(observed$building_app))

@@ -54,6 +54,7 @@ source(file.path(here, "build_mai.R"))
 source(file.path(here, "nowcast_midas.R"))
 source(file.path(here, "run_nowcast_v2.R"))      # get_prev_level() (guarded; no auto-run)
 source(file.path(here, "backtest_v2.R"))         # .truncate_panel(), .truncate_gdp(), .lag_for_id()
+source(file.path(here, "release_admission.R"))
 source(file.path(here, "..", "..", "pipeline", "ci_bands.R"))  # ci_level_band(), load_ci_params()
 suppressMessages({ library(jsonlite) })
 
@@ -85,16 +86,19 @@ CI_QA     <- "../pipeline/seed/ci_params_v2.json"
   if (file.exists(path)) jsonlite::fromJSON(path, simplifyVector = FALSE) else list()
 }
 
-.truncate_acc <- function(wide, as_of_date, anz = .anz_ads_meta()) {
+.truncate_acc <- function(wide, as_of_date, anz = .anz_ads_meta(),
+                          calendar = .release_calendar(), cutoff = NULL) {
   as_of_date <- as.Date(as_of_date)
+  if (is.null(cutoff)) cutoff <- as.POSIXct(as.character(as_of_date), tz = "Australia/Sydney")
   ids <- setdiff(names(wide), "date")
+  key <- format(wide$date, "%Y-%m-%d")
+  periods <- substr(key, 1L, 7L)
   ref_end <- lubridate::ceiling_date(wide$date, unit = "month") - lubridate::days(1)
   out <- wide
   for (id in ids) {
     rel <- ref_end + lubridate::days(.lag_acc(id))
     if (id == "anz_ads") {
       first <- anz$first_released
-      key <- format(wide$date, "%Y-%m-%d")
       hit <- match(names(first), key)
       valid <- !is.na(hit)
       if (any(valid)) rel[hit[valid]] <- as.Date(unlist(first, use.names = FALSE)[valid])
@@ -108,7 +112,12 @@ CI_QA     <- "../pipeline/seed/ci_params_v2.json"
         }
       }
     }
-    out[[id]][rel > as_of_date] <- NA_real_
+    admitted <- rel <= as_of_date
+    entries <- calendar[[id]]
+    for (i in which(periods %in% names(entries))) {
+      admitted[i] <- .released_by(entries[[periods[i]]], cutoff)
+    }
+    out[[id]][!admitted] <- NA_real_
   }
   out
 }
@@ -370,9 +379,24 @@ emit_v2_json <- function(repo_root = "..", mondays = NULL, rebuild_vintages = FA
   # the first weeks of a quarter. That refusal, and only that one, means "no
   # next-quarter nowcast this week"; anything else is a real failure and is
   # re-raised.
+  calendar <- .release_calendar()
+  run_clock <- Sys.time()
+  run_day <- format(run_clock, "%Y-%m-%d", tz = "Australia/Sydney")
+  replay_day <- Sys.getenv("NOWCAST_AS_OF")
+  replay_cutoff <- Sys.getenv("NOWCAST_REPLAY_CUTOFF")
+  if (nzchar(replay_cutoff)) {
+    if (!grepl("T.*(Z|[+-][0-9]{2}:[0-9]{2})$", replay_cutoff))
+      stop("NOWCAST_REPLAY_CUTOFF must include a time and UTC offset")
+    replay_cutoff <- .release_instant(replay_cutoff)
+    if (format(replay_cutoff, "%Y-%m-%d", tz = "Australia/Sydney") != replay_day)
+      stop("NOWCAST_REPLAY_CUTOFF must match NOWCAST_AS_OF in Sydney")
+  } else {
+    replay_cutoff <- NULL
+  }
   run_monday <- function(m_i) {
     as_of_i <- as.Date(m_i)
-    wide_i  <- .truncate_acc(wide_full, as_of_i)
+    cutoff <- if (m_i == replay_day) replay_cutoff else if (m_i == run_day) run_clock
+    wide_i  <- .truncate_acc(wide_full, as_of_i, calendar = calendar, cutoff = cutoff)
     gdp_i   <- .truncate_gdp(gdp_full, as_of_i, gdp_lag = GDP_LAG)
     tfs_i   <- transform_panel(wide_i, "seed/panel_info.csv")
     ids_i   <- setdiff(names(wide_i), "date")

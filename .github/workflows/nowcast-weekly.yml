@@ -431,6 +431,8 @@ jobs:
       - name: Commit updated JSON and vintage index
         id: commit
         if: success()
+        env:
+          REPLAY_AS_OF: ${{ inputs.replay_as_of }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -448,9 +450,9 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # Local date, and TZ is Sydney: the commit is labelled with the
-          # Monday vintage it carries, not the Sunday it fired in UTC.
-          git commit -m "data: weekly nowcast $(date +%Y-%m-%d)"
+          # Windows Git Bash can still report Sunday UTC with TZ set.
+          day=$(node -p 'new Intl.DateTimeFormat("sv-SE", {timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date())')
+          git commit -m "data: weekly nowcast ${REPLAY_AS_OF:-$day}"
           # Name whatever is still dirty BEFORE the rebase. The failure this
           # replaces said only "You have unstaged changes" and cost a diagnosis
           # to turn into a filename; the next one should say it outright.

@@ -579,11 +579,17 @@ emit_v2_json <- function(repo_root = "..", mondays = NULL, rebuild_vintages = FA
     qoq_growth_pct = jlatest$nowcast$qoq_growth_pct, yoy_growth_pct = jlatest$nowcast$yoy_growth_pct,
     gdp_chain_volume_millions = jlatest$nowcast$gdp_chain_volume_millions, source = "data/latest.json") else NULL
 
+  output_cutoff <- if (latest_m == replay_day && !is.null(replay_cutoff)) {
+    replay_cutoff
+  } else if (latest_m == run_day && !nzchar(replay_day)) {
+    run_clock
+  } else {
+    as.POSIXct(latest_m, tz = "Australia/Sydney")
+  }
   out <- list(
     # The vintage remains the Sydney Monday; the generation time is real.
     generated_at   = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-    input_cutoff   = format(if (is.null(replay_cutoff)) run_clock else replay_cutoff,
-                            "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+    input_cutoff   = format(output_cutoff, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
     schema         = "v2-staged-2",
     as_of          = latest_m,
     target_quarter = headline$target_quarter,

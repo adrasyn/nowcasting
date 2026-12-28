@@ -52,7 +52,8 @@ from nyfed.au.first_release import load_first_release
 from nyfed.au.finality import monthly_input_coverage, release_slot
 from nyfed.au.freshness import StaleSeriesError
 from nyfed.au.restrict import build_restrict
-from nyfed.au.saved_abs import load_saved_abs
+from nyfed.au.saved_abs import load_saved_abs, load_saved_commodity_prices
+from nyfed.au.release_timing import SYDNEY
 from nyfed.au.sources import AU_SERIES, SPEC_PATH
 from nyfed.model import Latent, construct_ssm
 from nyfed.nowcast import density_nowcast, point_nowcast
@@ -100,6 +101,8 @@ def main() -> int:
     ap.add_argument("--vintage", action="store_true")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--saved-abs", type=Path, help="Use the published 21 December ABS snapshot")
+    ap.add_argument("--recorded-indicators", type=Path)
+    ap.add_argument("--replay-cutoff", type=datetime.fromisoformat)
     ap.add_argument("--final-day", help="Live final vintage (Sydney date)")
     ap.add_argument("--backfill", action="store_true",
                     help="also recompute this quarter's earlier weeks, "
@@ -114,6 +117,13 @@ def main() -> int:
     # Monday morning in Sydney, and every vintage is keyed on the Monday.
     now = datetime.now(UTC).isoformat(timespec="seconds")
     asof = today_str()
+    cutoff = datetime.fromisoformat(now)
+    if args.recorded_indicators or args.replay_cutoff:
+        if (not args.saved_abs or not args.recorded_indicators or not args.replay_cutoff
+                or args.replay_cutoff.tzinfo is None or args.replay_cutoff > cutoff):
+            ap.error("A correction requires recorded ABS and RBA inputs and their original cutoff")
+        cutoff = args.replay_cutoff
+        asof = cutoff.astimezone(SYDNEY).date().isoformat()
     out = Path(args.out)
     final = None
     if args.saved_abs and (asof != "2026-12-28" or args.vintage or args.final_day or args.backfill):
@@ -127,6 +137,8 @@ def main() -> int:
             ap.error("Not in the final pre-release window")
 
     def write(payload: dict) -> None:
+        if args.replay_cutoff:
+            payload["input_cutoff"] = cutoff.isoformat()
         if args.saved_abs:
             payload["abs_input_snapshot"] = "2026-12-21"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -159,15 +171,19 @@ def main() -> int:
         print("fetching RBA and surveys with saved ABS inputs..." if args.saved_abs
               else "fetching live (ABS x2, RBA, v2 CSVs)...", flush=True)
         try:
-            vintage = (fetch_vintage(saved_abs=load_saved_abs(args.saved_abs))
-                       if args.saved_abs else fetch_vintage())
+            if args.saved_abs:
+                saved_rba = (load_saved_commodity_prices(args.recorded_indicators)
+                             if args.recorded_indicators else None)
+                vintage = fetch_vintage(saved_abs=load_saved_abs(args.saved_abs), saved_rba=saved_rba)
+            else:
+                vintage = fetch_vintage()
         except Exception as exc:                                # noqa: BLE001
             print(f"FETCH FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 1
 
     # ---- build (may refuse) ---------------------------------------------
     try:
-        panel = build_panel(asof=asof, vintage=vintage)
+        panel = build_panel(asof=asof, vintage=vintage, cutoff=None if args.vintage else cutoff)
     except StaleSeriesError as exc:
         names = {s.key: s.name for s in AU_SERIES}
 

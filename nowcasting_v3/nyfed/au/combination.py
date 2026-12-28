@@ -744,6 +744,9 @@ def fill_next_release(indicators: list[dict], *,
     official date. For CPI only, a known official date for the last observation
     also corrects the displayed `last_release_date`, not model vintage data.
     """
+    from nyfed.au.release_timing import apply_display_dates, release_calendar
+
+    calendar = release_calendar()
     by_id = {e["id"]: e for e in indicators}
     out = []
     for entry in indicators:
@@ -752,7 +755,8 @@ def fill_next_release(indicators: list[dict], *,
         cpi_latest = _last_series_month(entry) if id_ == "cpi" else None
         if cpi_latest in _CPI_ABS_RELEASE_DATES:
             merged["last_release_date"] = _CPI_ABS_RELEASE_DATES[cpi_latest]
-        if entry.get("next_release_estimate"):
+        apply_display_dates(merged, calendar)
+        if merged.get("next_release_estimate"):
             out.append(merged)
             continue
         est: str | None = None
@@ -787,6 +791,7 @@ def fill_next_release(indicators: list[dict], *,
         if est:
             merged["next_release_estimate"] = est
             merged["next_release_basis"] = basis
+        apply_display_dates(merged, calendar)
         out.append(merged)
     return out
 

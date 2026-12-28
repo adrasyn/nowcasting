@@ -54,9 +54,9 @@ def test_recorded_release_dates_survive_save_load_and_first_print_build(tmp_path
     assert json.loads((tmp_path / "manifest.json").read_text())["release_dates"] == dates
     # The first-print GDP substitution must not drop the trade release dates.
     original = build.Vintage.as_of
-    def check_dates(self, asof):
+    def check_dates(self, asof, *, cutoff=None):
         assert self.release_dates == dates
-        return original(self, asof)
+        return original(self, asof, cutoff=cutoff)
     monkeypatch.setattr(build.Vintage, "as_of", check_dates)
     panel = build.build_panel(asof="2026-08-06", vintage=loaded)
     row = panel.series_id.index("exports")
@@ -65,7 +65,7 @@ def test_recorded_release_dates_survive_save_load_and_first_print_build(tmp_path
 
 def test_official_abs_metadata_pairs_reference_month_with_publication_date():
     from nyfed.au.fetch_abs import parse_trade_release
-    assert parse_trade_release(FIXTURE.read_text()) == ("2026-08-01", "2026-10-01")
+    assert parse_trade_release(FIXTURE.read_text()) == ("2026-08-01", "2026-10-01T11:30:00+10:00")
 
 
 @pytest.mark.parametrize("html", ["<html></html>",

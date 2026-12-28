@@ -154,8 +154,9 @@ from nyfed.au.deflator import (
     long_monthly_cpi,
     real_household_spending,
 )
-from nyfed.au.fetch_abs import fetch_abs_series, fetch_trade_release
+from nyfed.au.fetch_abs import ABS_RELEASES, fetch_abs_release, fetch_abs_series, fetch_trade_release
 from nyfed.au.fetch_rba import fetch_rba_series
+from nyfed.au.release_timing import ALIASES, SYDNEY, cutoff_bound, release_calendar
 from nyfed.au.fetch_v2 import read_v2_series
 from nyfed.au.first_release import first_release_index, load_first_release
 from nyfed.au.freshness import check_freshness
@@ -433,7 +434,7 @@ class Vintage:
     release_dates: dict[str, dict[str, str]] = field(default_factory=dict)
     job_ads_releases: list[dict] = field(default_factory=list)
 
-    def as_of(self, asof) -> "Vintage":
+    def as_of(self, asof, *, cutoff=None) -> "Vintage":
         """This vintage as it stood on ``asof``, cut by RELEASE date.
 
         Public because the cut is a claim worth checking from outside, not an
@@ -449,11 +450,12 @@ class Vintage:
             series=_as_of(
                 series, asof,
                 {s.key: s.publication_lag_days for s in AU_SERIES},
-                self.release_dates,
+                self.release_dates, cutoff=cutoff,
             ),
             deflator_sources=_as_of(
                 self.deflator_sources, asof,
                 {d.key: d.publication_lag_days for d in DEFLATOR_SOURCES},
+                self.release_dates, cutoff=cutoff,
             ),
             recorded_at=self.recorded_at,
             release_dates=self.release_dates,
@@ -500,10 +502,12 @@ def _with_retries(label: str, call, *, attempts: int = 3, waits: tuple[int, ...]
 
 
 def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES, *,
-                  saved_abs: Vintage | None = None) -> Vintage:
+                  saved_abs: Vintage | None = None,
+                  saved_rba: pd.Series | None = None) -> Vintage:
     """Retrieve the panel, reusing certified ABS observations when supplied."""
     series = {
         s.key: saved_abs.series[s.key] if saved_abs is not None and s.fetcher == "abs"
+        else saved_rba if saved_rba is not None and s.key == "commodity_prices"
         else _with_retries(s.key, lambda s=s: _fetch_one(s))
         for s in sources
     }
@@ -524,6 +528,39 @@ def fetch_vintage(sources: tuple[SeriesSource, ...] = AU_SERIES, *,
                                  f"match spreadsheet month {last}; retry the fetch")
             release_dates[key] = {month: issued}
         print(f"trade: {month} actually released {issued}", flush=True)
+    catalog = release_calendar()
+    for source in sources:
+        key = source.key
+        known = catalog.get(ALIASES.get(key, key), {})
+        for month, event in known.items():
+            value = event.get("published_at") or event.get("scheduled_at")
+            if value and pd.Timestamp(month) in series[key].index:
+                release_dates.setdefault(key, {}).setdefault(f"{month}-01", value)
+        published = series[key].attrs.get("published_at")
+        if published and source.fetcher == "rba":
+            period = series[key].dropna().index.max().date().isoformat()
+            existing = release_dates.setdefault(key, {}).get(period)
+            release_dates[key][period] = max(filter(None, (published, existing)), key=cutoff_bound)
+
+    if saved_abs is None:
+        for catalogue in sorted({s.locator.split(":")[0] for s in sources
+                                 if s.fetcher == "abs"} & (ABS_RELEASES.keys() - {"5368.0"})):
+            try:
+                month, issued = fetch_abs_release(catalogue)
+            except (ValueError, OSError) as exc:
+                print(f"  {catalogue}: no verified ABS release metadata ({exc}); retaining calendar/lag")
+                continue
+            for source in sources:
+                key = source.key
+                if (source.fetcher == "abs" and source.locator.startswith(catalogue + ":")
+                        and series[key].dropna().index.max() == pd.Timestamp(month)):
+                    release_dates.setdefault(key, {})[month] = issued
+    if "cpi" in release_dates:
+        release_dates["cpi_monthly_live"] = dict(release_dates["cpi"])
+        release_dates["cpi_quarterly"] = {
+            month: published for month, published in release_dates["cpi"].items()
+            if int(month[5:7]) % 3 == 0
+        }
     return Vintage(
         series=series,
         deflator_sources=(saved_abs.deflator_sources if saved_abs is not None
@@ -663,6 +700,7 @@ def _as_of(
     asof: pd.Timestamp,
     lags: dict[str, int],
     release_dates: dict[str, dict[str, str]] | None = None,
+    *, cutoff=None,
 ) -> dict[str, pd.Series]:
     """Drop every observation not yet RELEASED at ``asof``.
 
@@ -677,14 +715,22 @@ def _as_of(
             "computed without one, and cutting on the observation date instead "
             "would silently admit unreleased data"
         )
+    instant = pd.Timestamp(cutoff) if cutoff is not None else asof.tz_localize(SYDNEY)
+    if instant.tzinfo is None:
+        raise ValueError("A publication cutoff must have a timezone")
     cut = {}
     for key, s in series.items():
         released = pd.Series(s.index + pd.Timedelta(days=lags[key]), index=s.index)
-        for month, date in (release_dates or {}).get(key, {}).items():
+        eligible = released <= asof
+        for month, published in (release_dates or {}).get(key, {}).items():
             period = pd.Timestamp(month)
-            if period in released.index:
-                released.loc[period] = pd.Timestamp(date)
-        cut[key] = s[released <= asof]
+            if period in eligible.index:
+                if len(published) == 10 and cutoff is None:
+                    # Keep the original date-only interpretation of frozen backtests.
+                    eligible.loc[period] = pd.Timestamp(published) <= asof
+                else:
+                    eligible.loc[period] = cutoff_bound(published) <= instant
+        cut[key] = s[eligible]
     return cut
 
 
@@ -694,6 +740,7 @@ def build_panel(
     start: str = DEFAULT_START,
     vintage: str | Path | Vintage | None = None,
     target: str = "first_print",
+    cutoff=None,
 ) -> Panel:
     """Fetch every registered series, refuse if any is stale, and assemble.
 
@@ -739,7 +786,7 @@ def build_panel(
                     recorded_at=v.recorded_at, release_dates=v.release_dates,
                     job_ads_releases=v.job_ads_releases)
 
-    vintage_asof = v.as_of(asof_ts)
+    vintage_asof = v.as_of(asof_ts, cutoff=cutoff)
     series, deflator_sources = vintage_asof.series, vintage_asof.deflator_sources
 
     # THE DEFLATED SERIES IS WHAT ENTERS THE PANEL, NOT THE NOMINAL ONE.

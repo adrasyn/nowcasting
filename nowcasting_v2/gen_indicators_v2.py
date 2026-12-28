@@ -27,6 +27,9 @@ from scrapers.anz_monthly import read_csv as read_anz_csv, update_indicator as u
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "nowcasting_v3"))
+from nyfed.au.release_timing import apply_display_dates, release_calendar
+
 IND = os.path.join(ROOT, "data", "indicators_v2.json")
 V1_IND = os.path.join(ROOT, "data", "indicators.json")
 RAW = os.path.join(ROOT, "nowcasting_v2", "data_raw")
@@ -173,6 +176,7 @@ def load_v1_abs_dates():
 def main():
     doc = json.loads(Path(IND).read_text())
     v1_dates = load_v1_abs_dates()
+    calendar = release_calendar()
     today = datetime.date.today()
     advanced = []
     abs_synced = []
@@ -193,6 +197,9 @@ def main():
             continue
         new_latest = new[-1]["date"]
         adv = month_idx(new_latest) - month_idx(old_latest)
+        if adv:
+            for field in ("last_release_at", "next_release_at", "release_date_source", "next_release_basis"):
+                ind.pop(field, None)
 
         # "Updated this run" = this series carries a newer reference month than it
         # did in the previously-committed JSON — i.e. it is one of the inputs that
@@ -229,7 +236,9 @@ def main():
             # authoritative ABS release dates (falls back to the heuristic above
             # when v1 is missing or a field is null).
             src = ABS_DATE_MAP.get(sid)
-            if src and src in v1_dates:
+            if src and src in v1_dates and (
+                v1_dates[src].get("series") or [{}]
+            )[-1].get("date", "")[:7] == new_latest:
                 for k in ("last_release_date", "next_release_estimate"):
                     v = v1_dates[src].get(k)
                     if v:
@@ -238,6 +247,7 @@ def main():
         if sid == "household_spending":
             ind["name"] = MHSI_NAME
         ind["series"] = new
+        apply_display_dates(ind, calendar)
 
     Path(IND).write_text(json.dumps(doc, indent=2))
     print(f"indicators_v2.json regenerated ({len(doc['indicators'])} indicators).")

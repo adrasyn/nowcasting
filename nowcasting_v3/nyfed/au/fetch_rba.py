@@ -66,5 +66,18 @@ def fetch_rba_series(locator: str) -> pd.Series:
     import readabs as ra  # imported lazily: tests never need it
 
     table, column = locator.split(":", 1)
-    frame, _meta = ra.read_rba_table(table)
-    return parse_rba_frame(frame, column)
+    frame, metadata = ra.read_rba_table(table)
+    series = parse_rba_frame(frame, column)
+    labels = {str(label).strip().lower(): label for label in metadata.columns}
+    if column in metadata.index and "publication date" in labels:
+        raw_date = metadata.at[column, labels["publication date"]]
+        if isinstance(raw_date, str):
+            for fmt in ("%d/%m/%Y", "%d-%b-%Y", "%Y-%m-%d"):
+                date = pd.to_datetime(raw_date.strip(), format=fmt, errors="coerce")
+                if pd.notna(date):
+                    break
+        else:
+            date = pd.Timestamp(raw_date)
+        if pd.notna(date):
+            series.attrs["published_at"] = date.date().isoformat()
+    return series

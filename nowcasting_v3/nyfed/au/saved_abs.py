@@ -54,3 +54,19 @@ def load_saved_abs(indicators_path: Path) -> Vintage:
         },
         release_dates=release_dates,
     )
+
+
+def load_saved_commodity_prices(indicators_path: Path) -> pd.Series:
+    """Load the original Monday's I2 observations and same-series history."""
+    snapshot = json.loads(indicators_path.read_text())
+    if snapshot["schema"] != "v3-indicators-1":
+        raise ValueError("Expected the Monday v3 indicator snapshot")
+    row, = [row for row in snapshot["indicators"]
+            if row["id"] == "commodity_prices" and row["source"] == "RBA"]
+    dates = pd.to_datetime([item["date"] for item in row["series"]], format="%Y-%m")
+    values = pd.Series([item["value"] for item in row["series"]], index=dates, dtype=float)
+    history = load_vintage(RECORDED).series["commodity_prices"].dropna()
+    if (dates.has_duplicates or not dates.is_monotonic_increasing or values.isna().any()
+            or not dates.isin(history.index).any() or dates[-1] != pd.Timestamp("2026-12-01")):
+        raise ValueError("Expected the December 2026 I2 observation in the Monday snapshot")
+    return values.combine_first(history).sort_index()

@@ -12,14 +12,25 @@ from html.parser import HTMLParser
 
 import pandas as pd
 
+from nyfed.au.release_timing import SYDNEY
+
 TRADE_RELEASE_URL = (
     "https://www.abs.gov.au/statistics/economy/international-trade"
     "/international-trade-goods/latest-release"
 )
 
 
-def parse_trade_release(html: str) -> tuple[str, str]:
-    """Read the reference month and actual issue date from ABS Dublin Core tags."""
+ABS_RELEASES = {
+    "5368.0": TRADE_RELEASE_URL,
+    "8731.0": "https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/latest-release",
+    "5682.0": "https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator/latest-release",
+    "6401.0": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
+    "6202.0": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
+}
+
+
+def parse_abs_release(html: str, catalogue: str) -> tuple[str, str]:
+    """Read the reference month and actual Sydney publication instant."""
     class Metadata(HTMLParser):
         def __init__(self):
             super().__init__()
@@ -34,25 +45,33 @@ def parse_trade_release(html: str) -> tuple[str, str]:
     parser.feed(html)
     meta = parser.values
     try:
-        if meta.get("dcterms.isPartOf") != "5368.0":
-            raise ValueError("not the International Trade in Goods release")
+        if meta.get("dcterms.isPartOf") != catalogue:
+            raise ValueError(f"not the ABS {catalogue} release")
         month = datetime.strptime(meta["dcterms.temporal"], "%B %Y").date()
         issued = datetime.strptime(meta["dcterms.issued"].split(", ", 1)[1],
-                                   "%d/%m/%Y - %H:%M").date()
-        if issued <= month:
+                                   "%d/%m/%Y - %H:%M").replace(tzinfo=SYDNEY)
+        if issued.date() <= month:
             raise ValueError("issue date precedes its reference month")
     except (KeyError, IndexError, ValueError) as exc:
-        raise ValueError(f"ABS trade release metadata is missing or invalid: {exc}") from exc
+        raise ValueError(f"ABS release metadata is missing or invalid: {exc}") from exc
     return month.isoformat(), issued.isoformat()
 
 
-def fetch_trade_release() -> tuple[str, str]:
-    """Fetch one authoritative date for both exports and imports; no guessed fallback."""
+def parse_trade_release(html: str) -> tuple[str, str]:
+    return parse_abs_release(html, "5368.0")
+
+
+def fetch_abs_release(catalogue: str) -> tuple[str, str]:
+    """Fetch the release instant from the matching publisher page."""
     import requests
 
-    response = requests.get(TRADE_RELEASE_URL, timeout=60)
+    response = requests.get(ABS_RELEASES[catalogue], timeout=15)
     response.raise_for_status()
-    return parse_trade_release(response.text)
+    return parse_abs_release(response.text, catalogue)
+
+
+def fetch_trade_release() -> tuple[str, str]:
+    return fetch_abs_release("5368.0")
 
 # Catalogues ABS has CEASED, mapped to the frozen landing page that still serves
 # their final release.

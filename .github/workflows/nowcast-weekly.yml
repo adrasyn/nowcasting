@@ -29,6 +29,11 @@ on:
         required: false
         type: boolean
         default: false
+      replay_both:
+        description: "Correct both models from the recorded 28 December outage inputs"
+        required: false
+        type: boolean
+        default: false
       replay_as_of:
         description: "Correct a Monday vintage (YYYY-MM-DD); requires replay_data_ref"
         required: false
@@ -168,10 +173,13 @@ jobs:
         env:
           REPLAY_AS_OF: ${{ inputs.replay_as_of }}
           REPLAY_DATA_REF: ${{ inputs.replay_data_ref }}
+          REPLAY_BOTH: ${{ inputs.replay_both }}
         run: |
           python - <<'PY'
           import datetime, os, re
           day, ref = os.environ['REPLAY_AS_OF'], os.environ['REPLAY_DATA_REF']
+          if os.getenv('REPLAY_BOTH') == 'true':
+              assert (day, ref) == ('2026-12-28', 'a8ec4324b211b1a48b30737ee245eda86d129889'), 'The paired correction requires the certified outage run'
           if day or ref:
               cutoff = datetime.date.fromisoformat(day)
               assert cutoff.isoformat() == day and cutoff.weekday() == 0, 'Replay date must be a Monday'
@@ -244,7 +252,11 @@ jobs:
         env:
           REPLAY_DATA_REF: ${{ inputs.replay_data_ref }}
           REPLAY_AS_OF: ${{ inputs.replay_as_of }}
+          REPLAY_BOTH: ${{ inputs.replay_both }}
         run: |
+          if [ "$REPLAY_BOTH" = "true" ]; then
+            python -m pip install tzdata
+          fi
           git fetch --no-tags origin "$REPLAY_DATA_REF"
           git restore --source="$REPLAY_DATA_REF" --worktree -- nowcasting_v2/data_raw data/latest.json data/gdp.json data/indicators_v2.json
           python - <<'PY'
@@ -254,6 +266,14 @@ jobs:
           snapshot = json.loads(subprocess.check_output(['git', 'show', f'{ref}:data/latest_v3.json']))
           assert snapshot['as_of'] == os.environ['REPLAY_AS_OF'], 'Snapshot must contain the requested Monday v3 run'
           assert v3 == snapshot, 'v3 has changed since the recorded Monday; stop rather than mix vintages'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          ts = datetime.fromisoformat(snapshot['generated_at'])
+          # Only the paired recovery uses the original intraday cutoff.
+          if os.getenv('REPLAY_BOTH') == 'true':
+              assert ts.astimezone(ZoneInfo('Australia/Sydney')).date().isoformat() == snapshot['as_of']
+              with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as out:
+                  print(f'NOWCAST_REPLAY_CUTOFF={ts.isoformat()}', file=out)
           PY
 
       # v2 (RBA MAI + MIDAS). RBA/ABS are gov sources (no WAF) and the emit is the
@@ -301,11 +321,12 @@ jobs:
             python gen_performance_v2.py
           fi
 
-      - name: Replace the Monday combination using its existing v3 run
+      - name: Replace the recorded Monday combination
         if: inputs.replay_as_of != '' && steps.v2.outcome == 'success'
         env:
           NOWCAST_AS_OF: ${{ inputs.replay_as_of }}
           REPLAY_DATA_REF: ${{ inputs.replay_data_ref }}
+          REPLAY_BOTH: ${{ inputs.replay_both }}
         run: |
           # Retain Monday's indicator metadata and update badges. Regenerating
           # them against the same Monday files would clear this week's updates
@@ -321,15 +342,54 @@ jobs:
           path.write_text(json.dumps(v2, indent=2) + '\n')
           PY
           python -m pip install -e nowcasting_v3
-          python nowcasting_v3/tools/emit_combination.py --asof "$NOWCAST_AS_OF"
+          if [ "$REPLAY_BOTH" = "true" ]; then
+            abs_snapshot=225b8182eacc232078891e4f7df448a814a24f48
+            git fetch --no-tags --depth=1 origin "$abs_snapshot"
+            git show "$abs_snapshot:data/indicators_v3.json" > "$RUNNER_TEMP/abs-indicators.json"
+            git show "$REPLAY_DATA_REF:data/indicators_v3.json" > "$RUNNER_TEMP/recorded-indicators.json"
+            python nowcasting_v3/tools/run_au_nowcast.py --saved-abs "$RUNNER_TEMP/abs-indicators.json" \
+              --recorded-indicators "$RUNNER_TEMP/recorded-indicators.json" --replay-cutoff "$NOWCAST_REPLAY_CUTOFF"
+            python nowcasting_v3/tools/check_payload.py --file data/latest_v3.json
+            python nowcasting_v3/tools/emit_combination.py
+          else
+            python nowcasting_v3/tools/emit_combination.py --asof "$NOWCAST_AS_OF"
+          fi
           git restore --source="$REPLAY_DATA_REF" --worktree -- data/indicators_combo.json
+          if [ "$REPLAY_BOTH" = "true" ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          from nyfed.au.release_timing import apply_display_dates, release_calendar
+
+          catalog = release_calendar()
+          for name in ('indicators_v2', 'indicators_v3', 'indicators_combo'):
+              path = Path(f'data/{name}.json')
+              panel = json.loads(path.read_text())
+              for indicator in panel['indicators']:
+                  apply_display_dates(indicator, catalog)
+              path.write_text(json.dumps(panel, indent=2) + '\n', encoding='utf-8')
+          PY
+          fi
           python nowcasting_v3/tools/check_payload.py --file data/latest_combo.json
           python - <<'PY'
           import json, os, pathlib
           day = os.environ['NOWCAST_AS_OF']
           v2 = json.loads(pathlib.Path('data/latest_v2.json').read_text())
           combo = json.loads(pathlib.Path('data/latest_combo.json').read_text())
-          assert v2['as_of'] == combo['as_of'] == day
+          assert combo['status'] == 'ok' and v2['as_of'] == combo['as_of'] == day
+          if os.getenv('REPLAY_BOTH') == 'true':
+              import subprocess
+              assert combo['components']['v3']['as_of'] == day
+              key = lambda r: (r['run_date'], r['target_quarter'], r.get('horizon', 'current'))
+              ref = os.environ['REPLAY_DATA_REF']
+              for path, field in [('data/latest_combo.json', 'vintages'),
+                                  ('data/latest_v2.json', 'vintages'),
+                                  ('data/nowcast_history_v3.json', 'runs')]:
+                  before = json.loads(subprocess.check_output(['git', 'show', f'{ref}:{path}']))
+                  after = json.loads(pathlib.Path(path).read_text())
+                  assert {key(r): r for r in before[field] if r['run_date'] < day} == {
+                      key(r): r for r in after[field] if r['run_date'] < day
+                  }, f'Correction changed earlier rows in {path}'
           assert combo['components']['v2']['run_date'] == day and combo['components']['v2'].get('stale_days', 0) == 0
           rows = [r for r in combo['vintages'] if r['run_date'] == day and r['target_quarter'] == combo['target_quarter']]
           assert len(rows) == 1 and rows[0]['v2_run_date'] == day, 'Correction must replace the Monday row'

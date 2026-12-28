@@ -784,8 +784,8 @@ def test_household_spending_can_use_a_same_month_sibling_date():
 
 
 def test_household_spending_does_not_borrow_from_an_older_release():
-    rows = [_row("household_spending", series=["2026-10"]),
-            _row("household_spending_nominal", series=["2026-09"],
+    rows = [_row("household_spending", series=["2026-08"]),
+            _row("household_spending_nominal", series=["2026-07"],
                  next_release_estimate="2026-11-30")]
     nominal, _ = fill_next_release(rows, next_gdp_release_date=None)
     assert "next_release_estimate" not in nominal
@@ -836,7 +836,7 @@ def test_cpi_official_release_dates_follow_the_reference_month(
     latest, last_release, next_release
 ):
     row = _row("cpi", series=[latest], last_release_date="2026-10-29")
-    other = _row("nab_conf", series=[latest], last_release_date="2026-10-29")
+    other = _row("employment", series=[latest], last_release_date="2026-10-29")
     out, out_other = fill_next_release([row, other], next_gdp_release_date=None)
     assert out["last_release_date"] == last_release
     assert out["next_release_estimate"] == next_release

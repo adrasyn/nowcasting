@@ -28,6 +28,7 @@ import pandas as pd
 from nyfed.au.build import fetch_vintage, load_vintage
 from nyfed.au.clock import today_str
 from nyfed.au.saved_abs import load_saved_abs
+from nyfed.au.release_timing import apply_display_dates, display_date, release_calendar
 from nyfed.au.sources import AU_SERIES
 
 REPO = Path(__file__).resolve().parents[1]
@@ -73,6 +74,7 @@ def main() -> int:
 
     abs_panel = json.loads(ABS_PANEL.read_text()) if ABS_PANEL.exists() else {}
     indicators = []
+    calendar = release_calendar()
     for s in AU_SERIES:
         obs = vint.series.get(s.key)
         if obs is None or obs.dropna().empty:
@@ -99,10 +101,11 @@ def main() -> int:
             display["name"] = MHSI_NAME
             display.update(spending_release_metadata(abs_panel, last.strftime("%Y-%m")))
         else:
-            display["last_release_date"] = str(
+            display["last_release_date"] = display_date(
                 vint.release_dates.get(s.key, {}).get(
                     last.strftime("%Y-%m-%d"),
                     str((last + pd.Timedelta(days=s.publication_lag_days)).date())))
+        apply_display_dates(display, calendar)
         indicators.append(display)
         print(f"  {s.key:22s} {len(obs):3d} pts through {last.date()}", flush=True)
 

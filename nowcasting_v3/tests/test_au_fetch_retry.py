@@ -49,6 +49,9 @@ def test_with_retries_reraises_after_exhausting_attempts(monkeypatch):
 
 def test_fetch_vintage_retries_a_failing_series_fetch(monkeypatch):
     _recording_sleep(monkeypatch)
+    import pandas as pd
+
+    observed = pd.Series([1.0], index=pd.to_datetime(["2026-08-01"]))
     calls = {"n": 0}
     one_source = (AU_SERIES[0],)
 
@@ -56,13 +59,14 @@ def test_fetch_vintage_retries_a_failing_series_fetch(monkeypatch):
         calls["n"] += 1
         if calls["n"] == 1:
             raise RuntimeError("transient")
-        return "series-data"
+        return observed
 
     monkeypatch.setattr(build, "_fetch_one", fake_fetch_one)
     monkeypatch.setattr(build, "fetch_deflator_sources", lambda: {})
 
+    monkeypatch.setattr(build, "fetch_abs_release", lambda _cat: ("2026-08-01", "2026-09-17T11:30:00+10:00"))
     vintage = build.fetch_vintage(sources=one_source)
 
-    assert vintage.series == {AU_SERIES[0].key: "series-data"}
+    assert vintage.series[AU_SERIES[0].key].equals(observed)
     assert vintage.deflator_sources == {}
     assert calls["n"] == 2

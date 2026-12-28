@@ -172,17 +172,17 @@ fetch_mhsi_real <- function(write = TRUE) {
 fetch_abs_panel <- function(ids = names(ABS_PANEL_IDS)) {
   res <- list()
   for (id in ids) {
-    res[[id]] <- tryCatch(
+    res[id] <- list(tryCatch(
       fetch_abs_id(id, ABS_PANEL_IDS[[id]]),
       error = function(e) {
         message(sprintf("  !! %s FAILED: %s", id, conditionMessage(e)))
         NULL
       }
-    )
+    ))
   }
-  res[["household_spending"]] <- tryCatch(
+  res["household_spending"] <- list(tryCatch(
     fetch_mhsi_real(),
-    error = function(e) { message(sprintf("  !! MHSI real FAILED: %s", conditionMessage(e))); NULL })
+    error = function(e) { message(sprintf("  !! MHSI real FAILED: %s", conditionMessage(e))); NULL }))
   invisible(res)
 }
 

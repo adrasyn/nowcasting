@@ -1,9 +1,11 @@
 .release_calendar <- function(path = "../release_calendar.json",
-                              rba_path = "data_raw/rba_releases.json") {
+                              rba_path = "data_raw/rba_releases.json",
+                              abs_path = "data_raw/abs_releases.json") {
   read_series <- function(file) {
     if (file.exists(file)) jsonlite::fromJSON(file, simplifyVector = FALSE)$series else list()
   }
-  utils::modifyList(read_series(path), read_series(rba_path))
+  calendar <- utils::modifyList(read_series(path), read_series(rba_path))
+  utils::modifyList(calendar, read_series(abs_path))
 }
 
 .release_instant <- function(value) {

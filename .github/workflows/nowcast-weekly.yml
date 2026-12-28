@@ -304,6 +304,11 @@ jobs:
           fi
           if [[ -z "$NOWCAST_AS_OF" && "$USE_COMMITTED_ABS" != "true" ]]; then
             Rscript R/fetch/fetch_abs_panel.R
+            if python -c 'from zoneinfo import ZoneInfo; ZoneInfo("Australia/Sydney")' || python -m pip install tzdata; then
+              python record_abs_releases.py
+            else
+              echo "::warning::ABS release metadata unavailable without Sydney timezone data; retaining prior dates."
+            fi
             # GDP regressand + target-quarter driver — must refresh or v2 keeps
             # targeting a superseded quarter. A replay uses its recorded CSV.
             Rscript R/fetch_rt_gdp.R

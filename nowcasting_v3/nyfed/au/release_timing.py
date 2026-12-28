@@ -9,22 +9,26 @@ SYDNEY = ZoneInfo("Australia/Sydney")
 ROOT = Path(__file__).resolve().parents[3]
 CALENDAR = ROOT / "release_calendar.json"
 RBA_METADATA = ROOT / "nowcasting_v2/data_raw/rba_releases.json"
+ABS_METADATA = ROOT / "nowcasting_v2/data_raw/abs_releases.json"
 ALIASES = {
     "building_approvals": "building_app", "exports": "export", "imports": "export",
+    "employment": "emp", "unemployment_rate": "ue",
     "job_ads": "anz_ads", "nab_conditions": "nab_cond", "cpi_monthly_live": "cpi",
 }
 
 
 def release_calendar():
     calendar = json.loads(CALENDAR.read_text())["series"]
-    if RBA_METADATA.exists():
-        for key, months in json.loads(RBA_METADATA.read_text())["series"].items():
+    for path in (RBA_METADATA, ABS_METADATA):
+        if not path.exists():
+            continue
+        for key, months in json.loads(path.read_text())["series"].items():
             entries = calendar.setdefault(key, {})
             for month, entry in months.items():
                 old = entries.get(month, {})
                 # A later table can revise a value. Its date is retained as
                 # retrieval evidence, never made the original release date.
-                entries[month] = {**entry, **old}
+                entries[month] = {**old, **entry} if path == ABS_METADATA else {**entry, **old}
     return calendar
 
 

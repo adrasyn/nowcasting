@@ -115,7 +115,13 @@ CI_QA     <- "../pipeline/seed/ci_params_v2.json"
     admitted <- rel <= as_of_date
     entries <- calendar[[id]]
     for (i in which(periods %in% names(entries))) {
-      admitted[i] <- .released_by(entries[[periods[i]]], cutoff)
+      entry <- entries[[periods[i]]]
+      # ANZ's input vintage identifies the first-release day for each edition.
+      # A curated date-only display entry cannot tighten that recorded history.
+      if (id == "anz_ads" && key[i] %in% names(first) &&
+          !any(grepl("T", c(entry$published_at, entry$scheduled_at, entry$observed_at))))
+        next
+      admitted[i] <- .released_by(entry, cutoff)
     }
     out[[id]][!admitted] <- NA_real_
   }

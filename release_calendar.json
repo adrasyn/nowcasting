@@ -1,0 +1,187 @@
+{
+  "series": {
+    "credit": {
+      "2026-11": {
+        "published_at": "2026-12-21",
+        "source": "https://www.rba.gov.au/statistics/frequency/fin-agg/2026/fin-agg-1126.html"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-29T11:30:00+11:00",
+        "source": "https://www.rba.gov.au/schedules-events/"
+      }
+    },
+    "credit_housing": {
+      "2026-11": {
+        "published_at": "2026-12-21",
+        "source": "https://www.rba.gov.au/statistics/frequency/fin-agg/2026/fin-agg-1126.html"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-29T11:30:00+11:00",
+        "source": "https://www.rba.gov.au/schedules-events/"
+      }
+    },
+    "credit_business": {
+      "2026-11": {
+        "published_at": "2026-12-21",
+        "source": "https://www.rba.gov.au/statistics/frequency/fin-agg/2026/fin-agg-1126.html"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-29T11:30:00+11:00",
+        "source": "https://www.rba.gov.au/schedules-events/"
+      }
+    },
+    "credit_card": {
+      "2026-10": {
+        "published_at": "2026-12-07",
+        "source": "https://www.rba.gov.au/statistics/tables/csv/c1-data.csv"
+      },
+      "2026-11": {
+        "scheduled_at": "2027-01-12T11:30:00+11:00",
+        "source": "https://www.rba.gov.au/schedules-events/"
+      }
+    },
+    "commodity_prices": {
+      "2026-12": {
+        "published_at": "2026-12-18",
+        "source": "https://www.rba.gov.au/statistics/frequency/commodity-prices/2026/icp-1226.html",
+        "provisional": true
+      },
+      "2027-01": {
+        "scheduled_at": "2027-02-01T16:30:00+11:00",
+        "source": "https://www.rba.gov.au/schedules-events/"
+      }
+    },
+    "building_app": {
+      "2026-10": {
+        "published_at": "2026-12-08",
+        "source": "https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/oct-2026"
+      },
+      "2026-11": {
+        "scheduled_at": "2027-01-11T11:30:00+11:00",
+        "source": "https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia"
+      }
+    },
+    "export": {
+      "2026-10": {
+        "published_at": "2026-12-03T11:30:00+11:00",
+        "source": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods/oct-2026"
+      },
+      "2026-11": {
+        "scheduled_at": "2027-01-11T11:30:00+11:00",
+        "source": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods"
+      }
+    },
+    "household_spending": {
+      "2026-10": {
+        "published_at": "2026-11-30",
+        "source": "https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator/oct-2026"
+      },
+      "2026-11": {
+        "scheduled_at": "2027-01-12T11:30:00+11:00",
+        "source": "https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator"
+      }
+    },
+    "cpi": {
+      "2026-10": {
+        "published_at": "2026-11-25",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026"
+      },
+      "2026-11": {
+        "scheduled_at": "2027-01-06T11:30:00+11:00",
+        "source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia"
+      }
+    },
+    "nab_conf": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "nab_cond": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "nab_trade": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "nab_profit": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "nab_emp": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "nab_forward": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "nab_cu": {
+      "2026-11": {
+        "published_at": "2026-12-08",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-25",
+        "source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6"
+      }
+    },
+    "anz_ads": {
+      "2026-11": {
+        "published_at": "2026-12-07",
+        "source": "https://www.anz.com.au/content/dam/anzcomau/mediacentre/images/jobads/2026/december/ANZ_Indeed_Australian_Job_Ads_eased__1.pdf"
+      },
+      "2026-12": {
+        "scheduled_at": "2027-01-18",
+        "source": "https://www.anz.com.au/content/dam/anzcomau/mediacentre/images/jobads/2026/december/ANZ_Indeed_Australian_Job_Ads_eased__1.pdf"
+      }
+    },
+    "aig_pmi": {
+      "2026-11": {
+        "published_at": "2026-12-02T09:00:00+11:00",
+        "source": "https://www.australianindustrygroup.com.au/news-insights/research-economics/australian-industry-index/"
+      }
+    },
+    "wmi_sent": {
+      "2026-12": {
+        "published_at": "2026-12-15",
+        "source": "https://www.westpaciq.com.au/economics/2026/12/consumer-sentiment-december-2026/"
+      }
+    }
+  }
+}

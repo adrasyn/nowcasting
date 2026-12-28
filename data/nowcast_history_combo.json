@@ -623,19 +623,19 @@
       "target_quarter": "2026 Q4",
       "kind": "nowcast",
       "horizon": "current",
-      "qoq_growth_pct": 0.1699,
-      "v2_qoq_growth_pct": 0.1,
+      "qoq_growth_pct": 0.1762,
+      "v2_qoq_growth_pct": 0.11,
       "v2_run_date": "2026-12-28",
-      "v3_qoq_growth_pct": 0.2399,
-      "months_with_data": 2,
-      "data_through": "2026-11",
+      "v3_qoq_growth_pct": 0.2423,
+      "months_with_data": 3,
+      "data_through": "2026-12",
       "complete_months": [
         "2026-10"
       ],
-      "ci_68_low": 0.026,
-      "ci_68_high": 0.3138,
-      "ci_95_low": -0.1814,
-      "ci_95_high": 0.5212
+      "ci_68_low": 0.0323,
+      "ci_68_high": 0.3201,
+      "ci_95_low": -0.1751,
+      "ci_95_high": 0.5275
     }
   ]
 }

@@ -655,10 +655,12 @@
         "v2",
         "v3"
       ],
-      "next_release_estimate": "2027-01-11",
+      "next_release_estimate": "2027-01-18",
       "updated_this_run": false,
       "prev_period": "2026-11",
-      "latest_period": "2026-11"
+      "latest_period": "2026-11",
+      "release_date_source": "https://www.anz.com.au/content/dam/anzcomau/mediacentre/images/jobads/2026/december/ANZ_Indeed_Australian_Job_Ads_eased__1.pdf",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "aig_pmi",
@@ -868,13 +870,13 @@
           "value": -14.4
         }
       ],
-      "last_release_date": "2026-12-05",
+      "last_release_date": "2026-12-02",
       "models": [
         "v3"
       ],
-      "next_release_estimate": "2027-01-05",
-      "next_release_basis": "rule",
-      "updated_this_run": false
+      "updated_this_run": false,
+      "release_date_source": "https://www.australianindustrygroup.com.au/news-insights/research-economics/australian-industry-index/",
+      "last_release_at": "2026-12-02T09:00:00+11:00"
     },
     {
       "id": "nab_conditions",
@@ -1084,15 +1086,17 @@
           "value": -11.0
         }
       ],
-      "last_release_date": "2026-12-14",
+      "last_release_date": "2026-12-08",
       "models": [
         "v2",
         "v3"
       ],
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
-      "latest_period": "2026-11"
+      "latest_period": "2026-11",
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "building_approvals",
@@ -1302,7 +1306,7 @@
           "value": 17336.0
         }
       ],
-      "last_release_date": "2026-12-02",
+      "last_release_date": "2026-12-08",
       "models": [
         "v2",
         "v3"
@@ -1310,7 +1314,10 @@
       "next_release_estimate": "2027-01-11",
       "updated_this_run": false,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-10",
+      "release_date_source": "https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/oct-2026",
+      "next_release_basis": "abs_calendar",
+      "next_release_at": "2027-01-11T11:30:00+11:00"
     },
     {
       "id": "household_spending",
@@ -1525,7 +1532,10 @@
       "models": [
         "v3"
       ],
-      "updated_this_run": false
+      "updated_this_run": false,
+      "release_date_source": "https://www.abs.gov.au/statistics/economy/finance/monthly-household-spending-indicator/oct-2026",
+      "next_release_basis": "abs_calendar",
+      "next_release_at": "2027-01-12T11:30:00+11:00"
     },
     {
       "id": "exports",
@@ -1743,7 +1753,11 @@
       "next_release_estimate": "2027-01-11",
       "updated_this_run": false,
       "prev_period": "2026-10",
-      "latest_period": "2026-10"
+      "latest_period": "2026-10",
+      "release_date_source": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods/oct-2026",
+      "last_release_at": "2026-12-03T11:30:00+11:00",
+      "next_release_basis": "abs_calendar",
+      "next_release_at": "2027-01-11T11:30:00+11:00"
     },
     {
       "id": "imports",
@@ -1958,8 +1972,11 @@
         "v3"
       ],
       "next_release_estimate": "2027-01-11",
-      "next_release_basis": "sibling",
-      "updated_this_run": false
+      "next_release_basis": "abs_calendar",
+      "updated_this_run": false,
+      "release_date_source": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods/oct-2026",
+      "last_release_at": "2026-12-03T11:30:00+11:00",
+      "next_release_at": "2027-01-11T11:30:00+11:00"
     },
     {
       "id": "commodity_prices",
@@ -2166,16 +2183,20 @@
         },
         {
           "date": "2026-12",
-          "value": 109.857512360082
+          "value": 109.857512360082,
+          "provisional": true
         }
       ],
-      "last_release_date": "2027-01-04",
+      "last_release_date": "2026-12-18",
       "models": [
         "v3"
       ],
       "next_release_estimate": "2027-02-01",
-      "next_release_basis": "rule",
-      "updated_this_run": false
+      "next_release_basis": "publisher_calendar",
+      "updated_this_run": false,
+      "release_date_source": "https://www.rba.gov.au/statistics/frequency/commodity-prices/2026/icp-1226.html",
+      "data_note": "Preliminary RBA estimate.",
+      "next_release_at": "2027-02-01T16:30:00+11:00"
     },
     {
       "id": "cpi",
@@ -2315,7 +2336,9 @@
       ],
       "next_release_estimate": "2027-01-06",
       "next_release_basis": "abs_calendar",
-      "updated_this_run": false
+      "updated_this_run": false,
+      "release_date_source": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026",
+      "next_release_at": "2027-01-06T11:30:00+11:00"
     },
     {
       "id": "unit_labour_cost",
@@ -4374,14 +4397,17 @@
           "value": 4410.8
         }
       ],
-      "last_release_date": "2026-12-30",
-      "next_release_estimate": "2027-01-30",
+      "last_release_date": "2026-12-21",
+      "next_release_estimate": "2027-01-29",
       "updated_this_run": true,
       "prev_period": "2026-10",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.rba.gov.au/statistics/frequency/fin-agg/2026/fin-agg-1126.html",
+      "next_release_basis": "publisher_calendar",
+      "next_release_at": "2027-01-29T11:30:00+11:00"
     },
     {
       "id": "credit_housing",
@@ -4611,14 +4637,17 @@
           "value": 2666.8
         }
       ],
-      "last_release_date": "2026-12-30",
-      "next_release_estimate": "2027-01-30",
+      "last_release_date": "2026-12-21",
+      "next_release_estimate": "2027-01-29",
       "updated_this_run": true,
       "prev_period": "2026-10",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.rba.gov.au/statistics/frequency/fin-agg/2026/fin-agg-1126.html",
+      "next_release_basis": "publisher_calendar",
+      "next_release_at": "2027-01-29T11:30:00+11:00"
     },
     {
       "id": "credit_business",
@@ -4848,14 +4877,17 @@
           "value": 1571.4
         }
       ],
-      "last_release_date": "2026-12-30",
-      "next_release_estimate": "2027-01-30",
+      "last_release_date": "2026-12-21",
+      "next_release_estimate": "2027-01-29",
       "updated_this_run": true,
       "prev_period": "2026-10",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.rba.gov.au/statistics/frequency/fin-agg/2026/fin-agg-1126.html",
+      "next_release_basis": "publisher_calendar",
+      "next_release_at": "2027-01-29T11:30:00+11:00"
     },
     {
       "id": "fcmygbag3",
@@ -6740,14 +6772,17 @@
           "value": 42978.0
         }
       ],
-      "last_release_date": "2026-11-30",
-      "next_release_estimate": "2026-12-30",
+      "last_release_date": "2026-12-07",
+      "next_release_estimate": "2027-01-12",
       "updated_this_run": false,
       "prev_period": "2026-10",
       "latest_period": "2026-10",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.rba.gov.au/statistics/tables/csv/c1-data.csv",
+      "next_release_basis": "publisher_calendar",
+      "next_release_at": "2027-01-12T11:30:00+11:00"
     },
     {
       "id": "nab_conf",
@@ -6978,13 +7013,15 @@
         }
       ],
       "last_release_date": "2026-12-08",
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "nab_trade",
@@ -7179,13 +7216,15 @@
         }
       ],
       "last_release_date": "2026-12-08",
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "nab_profit",
@@ -7380,17 +7419,19 @@
         }
       ],
       "last_release_date": "2026-12-08",
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "nab_emp",
-      "name": "Hiring intentions",
+      "name": "NAB Employment",
       "group": "Surveys",
       "unit": "net balance",
       "source": "NAB survey",
@@ -7581,13 +7622,15 @@
         }
       ],
       "last_release_date": "2026-12-08",
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "nab_forward",
@@ -7782,13 +7825,15 @@
         }
       ],
       "last_release_date": "2026-12-08",
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "nab_stocks",
@@ -7947,7 +7992,6 @@
         }
       ],
       "last_release_date": "2026-06-09",
-      "next_release_estimate": "2026-07-14",
       "updated_this_run": false,
       "prev_period": "2026-05",
       "latest_period": "2026-05",
@@ -7957,9 +8001,9 @@
     },
     {
       "id": "nab_cu",
-      "name": "Capacity use",
+      "name": "Capacity utilisation",
       "group": "Surveys",
-      "unit": "net balance",
+      "unit": "%",
       "source": "NAB survey",
       "series": [
         {
@@ -8144,13 +8188,15 @@
         }
       ],
       "last_release_date": "2026-12-08",
-      "next_release_estimate": "2027-01-12",
+      "next_release_estimate": "2027-01-25",
       "updated_this_run": false,
       "prev_period": "2026-11",
       "latest_period": "2026-11",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.nab.com.au/content/dam/nab-email-composer/nabmarketsresearchembargo/economics/pdf/2026m11%20NAB%20Monthly%20Business%20Survey%20sdf.pdf#page=6",
+      "next_release_basis": "publisher_calendar"
     },
     {
       "id": "anz_sent",
@@ -8625,14 +8671,15 @@
           "value": 83.5
         }
       ],
-      "last_release_date": "2026-12-08",
+      "last_release_date": "2026-12-15",
       "next_release_estimate": "2027-01-12",
       "updated_this_run": false,
       "prev_period": "2026-12",
       "latest_period": "2026-12",
       "models": [
         "v2"
-      ]
+      ],
+      "release_date_source": "https://www.westpaciq.com.au/economics/2026/12/consumer-sentiment-december-2026/"
     }
   ]
 }

@@ -3,10 +3,10 @@
   "status": "ok",
   "basis": "abs_first_print",
   "target": "first_print",
-  "generated_at": "2026-12-27T23:31:47+00:00",
+  "generated_at": "2026-12-28T00:54:00+00:00",
   "as_of": "2026-12-28",
   "target_quarter": "2026 Q4",
-  "data_through": "2026-11",
+  "data_through": "2026-12",
   "prev_level": {
     "value": 720867,
     "quarter": "2026 Q3"
@@ -15,16 +15,16 @@
     {
       "quarter": "2026 Q4",
       "kind": "nowcast",
-      "qoq_growth_pct": 0.2399,
-      "model_qoq_growth_pct": 0.3174,
-      "annualised_growth_pct": 1.2758,
-      "ci_68_low": -0.1936,
-      "ci_68_high": 0.6467,
-      "ci_95_low": -0.5872,
-      "ci_95_high": 1.0545,
-      "months_with_data": 2,
+      "qoq_growth_pct": 0.2423,
+      "model_qoq_growth_pct": 0.3198,
+      "annualised_growth_pct": 1.2852,
+      "ci_68_low": -0.189,
+      "ci_68_high": 0.6494,
+      "ci_95_low": -0.5832,
+      "ci_95_high": 1.0557,
+      "months_with_data": 3,
       "release_date": "2027-03-03",
-      "gdp_chain_volume_millions": 722597,
+      "gdp_chain_volume_millions": 722613,
       "complete_months": [
         "2026-10"
       ]
@@ -32,13 +32,13 @@
     {
       "quarter": "2027 Q1",
       "kind": "forecast",
-      "qoq_growth_pct": 0.3858,
-      "model_qoq_growth_pct": 0.4633,
-      "annualised_growth_pct": 1.8661,
-      "ci_68_low": -0.053,
-      "ci_68_high": 0.8246,
-      "ci_95_low": -0.4704,
-      "ci_95_high": 1.303,
+      "qoq_growth_pct": 0.3923,
+      "model_qoq_growth_pct": 0.4698,
+      "annualised_growth_pct": 1.8926,
+      "ci_68_low": -0.0445,
+      "ci_68_high": 0.8338,
+      "ci_95_low": -0.4681,
+      "ci_95_high": 1.3034,
       "months_with_data": 0,
       "release_date": "2027-06-02",
       "complete_months": []
@@ -171,16 +171,16 @@
       "run_date": "2026-12-28",
       "target_quarter": "2026 Q4",
       "kind": "nowcast",
-      "qoq_growth_pct": 0.2399,
-      "model_qoq_growth_pct": 0.3174,
+      "qoq_growth_pct": 0.2423,
+      "model_qoq_growth_pct": 0.3198,
       "bias_correction_pp": 0.0775,
       "target": "first_print",
-      "ci_95_low": -0.5872,
-      "ci_68_low": -0.1936,
-      "ci_68_high": 0.6467,
-      "ci_95_high": 1.0545,
-      "data_through": "2026-11",
-      "months_with_data": 2,
+      "ci_95_low": -0.5832,
+      "ci_68_low": -0.189,
+      "ci_68_high": 0.6494,
+      "ci_95_high": 1.0557,
+      "data_through": "2026-12",
+      "months_with_data": 3,
       "complete_months": [
         "2026-10"
       ],
@@ -232,5 +232,6 @@
     "asof": "2026-12-11",
     "age_days": 17
   },
+  "input_cutoff": "2026-12-27T23:31:47+00:00",
   "abs_input_snapshot": "2026-12-21"
 }
